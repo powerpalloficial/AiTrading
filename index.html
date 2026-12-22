@@ -2,7 +2,7 @@
 <html lang="bg">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
 <title>AI Trading</title>
 <meta name="claude:search" content="A clickable Bulgarian mobile prototype of the AI Trading app. It walks through sign up by phone, SMS code, login by phone or email, account recovery and a passcode keypad on a black interface. Visual demo only.">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
@@ -122,6 +122,17 @@ select{background:#1c1c1e;color:#fff;border:0;border-radius:40px;padding:16px;fo
 .ranges{display:flex;justify-content:space-between;margin-bottom:18px}.ranges button{padding:7px 8px;border-radius:20px;font-size:13px}.ranges .on,.ranges #type{background:#2c2c2e}
 .acts{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;font-size:12px;flex:none}
 .acts button{display:flex;flex-direction:column;align-items:center;gap:6px}.acts i{width:52px;height:52px;border-radius:50%;background:#1c1c1e;display:grid;place-items:center;font-style:normal;font-size:24px}
+html,body,button,input,select,main{touch-action:pan-x pan-y}
+input,select{font-size:max(16px,1em)}
+main{zoom:var(--z,1)}
+.pin .pad button,.pin .pad #del{border:1.5px solid #ffffff55;border-radius:50%}
+.err{position:absolute;inset:0;background:#000;z-index:20;display:flex;align-items:center;justify-content:center;text-align:center;padding:30px;font-size:22px}
+.err .round{position:absolute;top:16px;left:18px;display:grid;place-items:center}
+.glass .sheet{background:#1c1c1e99;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);gap:6px;padding:28px 24px}
+.glass .sheet>b{text-align:center;font-size:21px;margin-bottom:10px}
+.glass .bar{font-size:17px;padding:17px 0;border-bottom:1px solid #ffffff14}.glass .btn{margin-top:14px}
+.dev{display:flex;gap:14px;align-items:center}.dev>div{flex:1;min-width:0}.dev>svg{width:36px;height:36px}
+.dev .end{flex:none;display:grid;justify-items:end;gap:8px}.dev .round{width:34px;height:34px;display:grid;place-items:center}
 </style>
 </head>
 <body>
@@ -222,15 +233,15 @@ export:()=>`<main>${head('Изтеглете информацията си')}<p>
 faq:()=>`<main>${head('ЧЗВ')}${[['Как да сменя PIN кода?','От Профил, Сигурност, Промяна на PIN кода.'],['Как да сменя снимката си?','Натиснете кръга най-горе в профила.'],['Забравих PIN кода си.','Възстановяването още се разработва.'],['Мога ли да търгувам?','Все още не. Приложението е тестова версия.']].map(q=>`<details class="card"><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('')}</main>`,
 crypto:()=>`<main>${head('Криптовалути')}<label class="box" style="flex:none">${ic(I.search)}<input id="cq" placeholder="Търсене"></label><select id="sort" aria-label="Сортиране">${[['cap','По пазарна капитализация'],['up','Най-голям ръст за 24 ч'],['down','Най-голям спад за 24 ч'],['high','Най-висока цена'],['low','Най-ниска цена'],['az','По име A–Z']].map(o=>`<option value="${o[0]}" ${S.sort==o[0]?'selected':''}>${o[1]}</option>`).join('')}</select><div id="coins"></div><button class="btn gray" id="more">Покажи още</button><p>Данни: CoinGecko</p></main>`});
 let coins=[],page=0,busy=false;
-const row=c=>`<button class="item" data-coin="${esc(c.id)}"><img src="${esc(c.image||c.thumb||'')}" alt=""><span class="nm">${esc(c.name)}<small>${esc(c.symbol.toUpperCase())}</small></span><span class="pr">${c.current_price!=null?c.current_price.toLocaleString('bg-BG',{maximumFractionDigits:8})+' €':''}<small style="color:${c.price_change_percentage_24h<0?'#ff5c5c':'#3ddc84'}">${c.price_change_percentage_24h!=null?c.price_change_percentage_24h.toFixed(2)+'%':''}</small></span></button>`;
+const row=c=>`<button class="item" data-coin="${esc(c.id)}"><img src="${esc(c.image||c.thumb||'')}" alt=""><span class="nm">${esc(c.name)}<small>${esc(c.symbol.toUpperCase())}</small></span><span class="pr">${c.current_price!=null?c.current_price.toLocaleString('bg-BG',{maximumFractionDigits:8})+' '+sym():''}<small style="color:${c.price_change_percentage_24h<0?'#ff5c5c':'#3ddc84'}">${c.price_change_percentage_24h!=null?c.price_change_percentage_24h.toFixed(2)+'%':''}</small></span></button>`;
 const sorts={up:(a,b)=>(b.price_change_percentage_24h??-1e9)-(a.price_change_percentage_24h??-1e9),down:(a,b)=>(a.price_change_percentage_24h??1e9)-(b.price_change_percentage_24h??1e9),high:(a,b)=>(b.current_price||0)-(a.current_price||0),low:(a,b)=>(a.current_price??1e12)-(b.current_price??1e12),az:(a,b)=>a.name.localeCompare(b.name)};
 async function coinScreen(){const box=$('#detail');try{const[c]=await api('coins/markets?vs_currency=eur&sparkline=true&ids='+encodeURIComponent(S.coin));if(!box.isConnected)return;
-const f=v=>v==null?'—':v.toLocaleString('bg-BG',{maximumFractionDigits:8})+' €',h=c.sparkline_in_7d?.price||[],lo=Math.min(...h),d=Math.max(...h)-lo||1;
+const f=v=>v==null?'—':v.toLocaleString('bg-BG',{maximumFractionDigits:8})+' '+sym(),h=c.sparkline_in_7d?.price||[],lo=Math.min(...h),d=Math.max(...h)-lo||1;
 box.innerHTML=`<div style="display:grid;gap:12px">${row(c)}<p>Последните 7 дни</p><svg viewBox="0 0 100 50" preserveAspectRatio="none" style="width:100%;height:180px;color:#2f7bff"><polyline vector-effect="non-scaling-stroke" points="${h.map((v,i)=>i/(h.length-1)*100+','+(48-(v-lo)/d*46)).join(' ')}"/></svg>${[['Най-висока за 24 ч',c.high_24h],['Най-ниска за 24 ч',c.low_24h],['Пазарна капитализация',c.market_cap],['Обем за 24 ч',c.total_volume]].map(x=>`<div class="item">${x[0]}<b>${f(x[1])}</b></div>`).join('')}</div>`}catch(e){if(box.isConnected)box.innerHTML='<p>Данните не се заредиха. Изчакайте минута и опитайте пак.</p>'}}
 const api=async u=>{const r=await fetch('https://api.coingecko.com/api/v3/'+u);if(!r.ok)throw 0;return r.json()};
 function cryptoScreen(){const q=$('#cq'),box=$('#coins'),more=$('#more');let wait;
 const draw=(extra=[])=>{const s=q.value.toLowerCase().trim(),list=coins.filter(c=>(c.name+' '+c.symbol).toLowerCase().includes(s)),ids=new Set(list.map(c=>c.id));if(sorts[S.sort])list.sort(sorts[S.sort]);box.innerHTML=list.concat(extra.filter(c=>!ids.has(c.id))).map(row).join('');more.hidden=!!s};
-const load=async()=>{if(busy)return;busy=true;more.textContent='Зареждане...';try{const d=await api(`coins/markets?vs_currency=eur&per_page=250&page=${page+1}`);page++;coins.push(...d);if(box.isConnected){draw();more.textContent='Покажи още';if(d.length<250)more.remove()}}catch(e){toast('Изчакайте минута и опитайте пак');more.textContent='Опитайте пак'}busy=false};
+const load=async()=>{if(busy)return;busy=true;more.textContent='Зареждане...';try{const d=await api(`coins/markets?vs_currency=${S.cur.toLowerCase()}&per_page=250&page=${page+1}`);page++;coins.push(...d);if(box.isConnected){draw();more.textContent='Покажи още';if(d.length<250)more.remove()}}catch(e){toast('Изчакайте минута и опитайте пак');more.textContent='Опитайте пак'}busy=false};
 q.oninput=()=>{draw();clearTimeout(wait);const s=q.value.trim();if(s.length>1)wait=setTimeout(async()=>{try{const d=await api('search?query='+encodeURIComponent(s));if(q.isConnected&&q.value.trim()==s)draw(d.coins)}catch(e){}},900)};
 more.onclick=load;$('#sort').onchange=e=>{S.sort=e.target.value;draw()};box.onclick=e=>{const b=e.target.closest('[data-coin]');if(b){S.coin=b.dataset.coin;go('coin')}};if(coins.length)draw();else load()}
 function pinScreen(){const m=S.pinMode,set=m=='create'||m=='new',dots=app.querySelectorAll('.dots i');let p='',lock=false;
@@ -278,39 +289,39 @@ const score=c=>{if(S.key=='buy')return(c.price_change_percentage_24h>0?1:-1)*(c.
 V.crypto=()=>`<main>${top_}<h1 class="sm">Всички Криптовалути</h1><label class="box thin">${ic(I.search)}<input id="cq" placeholder="Търсене"></label><div class="bar"><span>Криптовалути <b id="count">${total?total.toLocaleString('bg-BG'):'…'}</b></span><button id="sortBtn"></button></div><div id="coins" class="group"></div><button class="btn gray" id="more">Покажи още</button></main>`;
 function cryptoScreen(){const q=$('#cq'),box=$('#coins'),more=$('#more'),sb=$('#sortBtn');let wait;
 const draw=(ex=[])=>{sb.textContent=KEYS.find(k=>k[0]==S.key)[1]+(S.desc?' ↓':' ↑');const s=q.value.toLowerCase().trim(),l=coins.filter(c=>(c.name+' '+c.symbol).toLowerCase().includes(s)).sort((a,b)=>(score(b)-score(a))*(S.desc?1:-1)),ids=new Set(l.map(c=>c.id));box.innerHTML=l.concat(ex.filter(c=>!ids.has(c.id))).map(row).join('');more.hidden=!!s};
-const load=async()=>{if(busy)return;busy=true;more.textContent='Зареждане...';try{const d=await api(`coins/markets?vs_currency=eur&per_page=250&page=${page+1}`);page++;coins.push(...d);if(box.isConnected){draw();more.textContent='Покажи още'}}catch(e){more.textContent='Опитайте пак след минута'}busy=false};
+const load=async()=>{if(busy)return;busy=true;more.textContent='Зареждане...';try{const d=await api(`coins/markets?vs_currency=${S.cur.toLowerCase()}&per_page=250&page=${page+1}`);page++;coins.push(...d);if(box.isConnected){draw();more.textContent='Покажи още'}}catch(e){more.textContent='Опитайте пак след минута'}busy=false};
 q.oninput=()=>{draw();clearTimeout(wait);const s=q.value.trim();if(s.length>1)wait=setTimeout(async()=>{try{const d=await api('search?query='+encodeURIComponent(s));if(q.isConnected&&q.value.trim()==s)draw(d.coins)}catch(e){}},900)};
-sb.onclick=()=>{let key=S.key,desc=S.desc;const v=sheet('');const paint=()=>{v.firstChild.innerHTML=`<b>Сортиране по</b>${KEYS.map(k=>`<button class="bar" data-k="${k[0]}" style="${k[0]==key?'color:#fff':'color:var(--mut)'}"><span>${k[1]}</span><span>${dirT(k[0]==key?desc:true)}</span></button>`).join('')}<button class="btn white" id="apply">Прилагане</button>`};paint();
+sb.onclick=()=>{let key=S.key,desc=S.desc;const v=sheet('');v.classList.add('glass');const paint=()=>{v.firstChild.innerHTML=`<b>Сортиране по</b>${KEYS.map(k=>`<button class="bar" data-k="${k[0]}" style="${k[0]==key?'color:#fff':'color:var(--mut)'}"><span>${k[1]}</span><span>${dirT(k[0]==key?desc:true)}</span></button>`).join('')}<button class="btn white" id="apply">Прилагане</button>`};paint();
 v.firstChild.onclick=e=>{const b=e.target.closest('button');if(!b)return;e.stopPropagation();if(b.id=='apply'){S.key=key;S.desc=desc;v.remove();draw()}else{desc=b.dataset.k==key?!desc:true;key=b.dataset.k;paint()}}};
 box.onclick=e=>{const b=e.target.closest('[data-coin]');if(b){S.coin=b.dataset.coin;go('coin')}};more.onclick=load;
 if(coins.length)draw();else{draw();load()}
 if(!total)api('global').then(d=>{total=d.data.active_cryptocurrencies;const c=$('#count');if(c)c.textContent=total.toLocaleString('bg-BG')}).catch(()=>{})}
 const R=[['1Д',1,'5m',288,'днес'],['1С',7,'1h',168,'за 1 седмица'],['1М',30,'4h',180,'за 1 месец'],['6М',180,'1d',180,'за 6 месеца'],['1Г',365,'1d',365,'за 1 година'],['5Г',1825,'1w',261,'за 5 години'],['Всички',0,'1M',1000,'за целия период']];
 const hist={};
-async function history(c,i){const k=c.id+i;if(hist[k])return hist[k];const[,days,int,lim]=R[i];
-try{const r=await fetch(`https://api.binance.com/api/v3/klines?symbol=${c.symbol.toUpperCase()}EUR&interval=${int}&limit=${lim}`);if(r.ok){const d=(await r.json()).map(x=>({t:x[0],o:+x[1],h:+x[2],l:+x[3],c:+x[4]}));
+async function history(c,i){const k=c.id+i+S.cur;if(hist[k])return hist[k];const[,days,int,lim]=R[i];
+try{const r=await fetch(`https://api.binance.com/api/v3/klines?symbol=${c.symbol.toUpperCase()}${S.cur}&interval=${int}&limit=${lim}`);if(r.ok){const d=(await r.json()).map(x=>({t:x[0],o:+x[1],h:+x[2],l:+x[3],c:+x[4]}));
 if(d.length>1&&Math.abs(d.at(-1).c/c.current_price-1)<.1)return hist[k]=d}}catch(e){}
-if(!days||days>365)throw 0;const{prices}=await api(`coins/${c.id}/market_chart?vs_currency=eur&days=${days}`),n=Math.max(1,Math.floor(prices.length/200));
+if(!days||days>365)throw 0;const{prices}=await api(`coins/${c.id}/market_chart?vs_currency=${S.cur.toLowerCase()}&days=${days}`),n=Math.max(1,Math.floor(prices.length/200));
 return hist[k]=prices.filter((_,j)=>j%n==0||j==prices.length-1).map(p=>({t:p[0],o:p[1],h:p[1],l:p[1],c:p[1]}))}
-const money=v=>v==null?'—':v.toLocaleString('bg-BG',{maximumFractionDigits:Math.abs(v)<1?8:2})+' €';
+const money=v=>v==null?'—':v.toLocaleString('bg-BG',{maximumFractionDigits:Math.abs(v)<1?8:2})+' '+sym();
 const big=v=>v==null?'—':v.toLocaleString('bg-BG',{maximumFractionDigits:0});
 V.coin=()=>`<main>${top_}<div id="detail"><p>Зареждане...</p></div></main>`;
-async function coinScreen(){const el=$('#detail');let c;try{[c]=await api('coins/markets?vs_currency=eur&ids='+encodeURIComponent(S.coin));if(!c)throw 0}catch(e){el.innerHTML='<p>Данните не се заредиха. Опитайте пак след минута.</p>';return}if(!el.isConnected)return;
-el.innerHTML=`<div class="bar"><div><p>${esc(c.symbol.toUpperCase())} - ${esc(c.name)}</p><h1 id="price"></h1><div id="chg"></div></div><img class="logo" src="${esc(c.image)}" alt=""></div><svg id="chart" viewBox="0 0 100 60" preserveAspectRatio="none"></svg><div class="ranges">${R.map((r,i)=>`<button data-r="${i}">${r[0]}</button>`).join('')}<button id="type" aria-label="Вид диаграма">╫</button></div><h1 class="sm">Статистика</h1><div class="group">${[['Пазарна капитализация',money(c.market_cap)],['Ранг по пазарна капитализация',c.market_cap_rank?'#'+c.market_cap_rank:'—'],['Наличност в обращение',big(c.circulating_supply)],['Максимална наличност',big(c.max_supply)],['24-часов обем на търговия',money(c.total_volume)]].map(x=>`<div class="item"><span>${x[0]}</span><b>${x[1]}</b></div>`).join('')}</div>`;
+async function coinScreen(){const el=$('#detail');let c;try{[c]=await api('coins/markets?vs_currency='+S.cur.toLowerCase()+'&ids='+encodeURIComponent(S.coin));if(!c)throw 0}catch(e){el.innerHTML='<p>Данните не се заредиха. Опитайте пак след минута.</p>';return}if(!el.isConnected)return;
+el.innerHTML=`<div class="bar"><div><p>${esc(c.symbol.toUpperCase())} - ${esc(c.name)}</p><h1 id="price"></h1><div id="chg"></div></div><img class="logo" src="${esc(c.image)}" alt=""></div><svg id="chart" viewBox="0 0 100 60" preserveAspectRatio="none"></svg><div class="ranges">${R.map((r,i)=>`<button data-r="${i}">${r[0]}</button>`).join('')}<button id="type" aria-label="Вид диаграма">╫</button></div><h1 class="sm">Статистика</h1><div class="group">${[['Пазарна капитализация',short(c.market_cap)+' '+sym()],['Ранг по пазарна капитализация',c.market_cap_rank?'#'+c.market_cap_rank:'—'],['Наличност в обращение',short(c.circulating_supply)],['Максимална наличност',short(c.max_supply)],['24-часов обем на търговия',short(c.total_volume)+' '+sym()]].map(x=>`<div class="item"><span>${x[0]}</span><b>${x[1]}</b></div>`).join('')}</div>`;
 let d=[],range=0,candle=false,req=0;const svg=$('#chart');
 const head=(j,scrub)=>{const p=d[j],diff=p.c-d[0].o,up=diff>=0,col=up?'#3ddc84':'#ff5c5c';$('#price').textContent=money(p.c);$('#chg').innerHTML=`<span style="color:${col}">${up?'+':'-'}${money(Math.abs(diff))} ${up?'▲':'▼'} ${Math.abs(diff/d[0].o*100).toFixed(2)}%</span> <span style="color:var(--mut)">${scrub?new Date(p.t).toLocaleString('bg-BG',range<2?{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}:{day:'numeric',month:'short',year:'numeric'}):R[range][4]}</span>`};
 const plot=cur=>{const lo=Math.min(...d.map(p=>p.l)),h=Math.max(...d.map(p=>p.h))-lo||1,Y=v=>57-(v-lo)/h*54,X=j=>j/(d.length-1)*100,col=d.at(-1).c>=d[0].o?'#3ddc84':'#ff5c5c';let out;
 const ln=(x1,y1,x2,y2,co,w)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${co}" stroke-width="${w}" vector-effect="non-scaling-stroke"/>`;
 if(candle){const n=Math.ceil(d.length/40);out='';for(let j=0;j<d.length;j+=n){const g=d.slice(j,j+n),o=g[0].o,cl=g.at(-1).c,co=cl>=o?'#3ddc84':'#ff5c5c',x=X(j+(g.length-1)/2);out+=ln(x,Y(Math.max(...g.map(p=>p.h))),x,Y(Math.min(...g.map(p=>p.l))),co,1)+ln(x,Y(o),x,Y(cl)+.3,co,5)}}
 else out=`<polyline points="${d.map((p,j)=>X(j)+','+Y(p.c)).join(' ')}" fill="none" stroke="${col}" stroke-width="2" vector-effect="non-scaling-stroke"/>`;
-svg.innerHTML=out+(cur!=null?ln(X(cur),0,X(cur),60,'#888',1):'')};
+svg.innerHTML=out+(cur!=null?ln(X(cur),0,X(cur),60,'#888',1):'')+`<path d="M${X(cur??d.length-1)} ${Y(d[cur??d.length-1].c)}h.001" stroke="#fff" stroke-width="11" stroke-linecap="round" vector-effect="non-scaling-stroke"/>`};
 const show=async i=>{range=i;const n=++req;el.querySelectorAll('[data-r]').forEach(b=>b.classList.toggle('on',+b.dataset.r==i));d=[];svg.innerHTML='';
 try{const h=await history(c,i);if(n!=req||!svg.isConnected)return;d=h;head(d.length-1);plot()}catch(e){if(n==req){$('#price').textContent=money(c.current_price);$('#chg').textContent='Няма данни за този период'}}};
 const move=e=>{if(!d.length)return;const b=svg.getBoundingClientRect(),j=Math.round(Math.min(1,Math.max(0,(e.clientX-b.left)/b.width))*(d.length-1));head(j,true);plot(j)};
 svg.onpointerdown=e=>{svg.setPointerCapture(e.pointerId);move(e)};svg.onpointermove=e=>{if(e.buttons)move(e)};svg.onpointerup=svg.onpointercancel=()=>{if(d.length){head(d.length-1);plot()}};
 el.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>show(+b.dataset.r));$('#type').onclick=()=>{candle=!candle;if(d.length)plot()};show(0)}
 let txs=[];
-const txRow=t=>`<div class="item"><span>${t.type=='deposit'?'Депозит':'Теглене'}<small>${new Date(t.created_at).toLocaleString('bg-BG')}</small></span><b>${P().hideBalance?'••••':(t.type=='deposit'?'+':'-')+money(+t.amount)}</b></div>`;
+const txRow=t=>`<div class="item"><span>${t.type=='deposit'?'Депозит':'Теглене'}<small>${new Date(t.created_at).toLocaleString('bg-BG')}</small></span><b>${P().hideBalance?dots(money(t.amount*S.rate)):(t.type=='deposit'?'+':'-')+money(t.amount*S.rate)}</b></div>`;
 const act=(a,i,l)=>`<button data-a="${a}"><i>${i}</i>${l}</button>`;
 const acc=V.account;
 V.account=()=>acc().replace('<h1>'+(P().hideBalance?'••••':'0,00 €')+'</h1></div>',`<h1 id="bal">…</h1></div><div class="acts">${act('add','+','Добавяне на пари')}${act('move','⇄','Преместване')}${act('data','≡','Подробни данни')}${act('more','⋯','Още')}</div><div id="tx" class="group"></div>`);
@@ -318,9 +329,41 @@ V.tx=()=>`<main>${top_}<h1 class="sm">Транзакции</h1><label class="box
 const oldExtra=extra;
 extra=name=>{oldExtra(name);
 if(name=='account'){$('.acts').onclick=e=>{const a=e.target.closest('[data-a]')?.dataset.a;if(a=='more'){sheet(['Извлечения','Конвертор','Тема'].map(t=>`<button class="btn gray">${t}</button>`).join('')).firstChild.onclick=()=>toast('Скоро')}else if(a)toast('Скоро')};
-rpc('my_tx',{p_token:S.token}).then(l=>{if(!l||!$('#tx'))return;txs=l;const sum=l.reduce((s,t)=>s+(t.type=='deposit'?1:-1)*t.amount,0);$('#bal').textContent=P().hideBalance?'••••':money(sum);
+rpc('my_tx',{p_token:S.token}).then(l=>{if(!l||!$('#tx'))return;txs=l;const sum=l.reduce((s,t)=>s+(t.type=='deposit'?1:-1)*t.amount,0);$('#bal').textContent=P().hideBalance?dots(money(sum*S.rate)):money(sum*S.rate);
 $('#tx').innerHTML=(l.slice(0,2).map(txRow).join('')||'<div class="item">Все още няма транзакции</div>')+(l.length>2?'<button class="item" data-go="tx">Показване на всички</button>':'')})}
 if(name=='tx')$('#tq').oninput=e=>{const s=e.target.value.toLowerCase();app.querySelectorAll('.group .item').forEach(i=>i.hidden=!i.textContent.toLowerCase().includes(s))}};
+const store={get:k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
+const pref=store.get('look')||{};S.cur=pref.cur||'EUR';S.size=pref.size||1;S.rate=1;
+const dots=v=>'•'.repeat(String(v).length);
+const short=v=>v==null?'—':new Intl.NumberFormat('en-US',{notation:'compact',maximumFractionDigits:2}).format(v);
+const sym=()=>(0).toLocaleString('bg-BG',{style:'currency',currency:S.cur}).replace(/[\d.,\s]/g,'');
+async function rate(){if(S.cur=='EUR')return S.rate=1;try{const{rates}=await api('exchange_rates');S.rate=rates[S.cur.toLowerCase()].value/rates.eur.value}catch(e){S.cur='EUR';S.rate=1}}
+const look=()=>document.documentElement.style.setProperty('--z',S.size);look();
+for(const ev of['gesturestart','gesturechange','dblclick'])document.addEventListener(ev,e=>e.preventDefault(),{passive:false});
+document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
+function toast(t){const ok=/създаден|Запазено|изпратена|сменен|копиран|Скоро/.test(t),d=document.createElement('div');app.querySelector('.err')?.remove();
+if(ok){d.className='toast';d.textContent=t}else{d.className='err';d.setAttribute('role','alert');d.innerHTML=`<button class="round" aria-label="Затвори">${ic(I.x)}</button><b>${esc(t)}</b>`;d.querySelector('button').onclick=()=>d.remove()}
+app.append(d);setTimeout(()=>d.remove(),ok?2500:4000)}
+async function deviceInfo(token){let model=devName,place='';
+try{const h=await navigator.userAgentData?.getHighEntropyValues(['model']);if(h?.model)model=devName+' '+h.model}catch(e){}
+try{const j=await(await fetch('https://ipwho.is/')).json();if(j.success)place=[j.city,j.region].filter(Boolean).join(', ')}catch(e){}
+await db.rpc('set_device_info',{p_token:token,p_model:model,p_place:place});if(S.token==token)await loadMe()}
+async function enter(token,msg){S.token=token;if(!await loadMe())return;S.locked=false;store.set('who',{c:S.c.i,p:S.phone});await rate();stack=['home','account'];render();if(msg)toast(msg);deviceInfo(token)}
+V.info=()=>`<main>${head('Лична информация')}<div class="card"><b>Основна информация</b>${[['name','Име и фамилия'],['username','Username'],['email','Имейл'],['birth','Дата на раждане'],['citizen','Гражданство'],['address','Адрес и пребиваване'],['phone','Телефонен номер']].map(([k,l])=>{let v=k=='phone'?S.me.phone:P()[k]||'';if(k=='birth'&&v)v=v.split('-').reverse().join('.');return`<p>${l}</p><div class="val">${v?(P().hideInfo?dots(v):esc(v)):'—'}</div>`}).join('')}</div></main>`;
+V.devices=()=>`<main>${head('Устройства')}${[...S.me.devices].sort((a,b)=>b.current-a.current).map(d=>`<div class="card dev">${ic('<rect x="7" y="2" width="10" height="20" rx="2.500"/><path d="M11 18h2"/>')}<div><b>${esc(d.device)}</b><p>${esc(d.place||'Неизвестно местоположение')}</p>${d.current?'<p style="color:#34c759">Това устройство</p>':''}</div><div class="end"><p>${new Date(d.seen).toLocaleString('bg-BG',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}</p>${d.current?'':`<button class="round" data-rm="${d.id}" aria-label="Изтриване">${ic(I.x)}</button>`}</div></div>`).join('')}</main>`;
+const prof=V.profile;V.profile=()=>{let h=prof().replace('<button class="item" id="logout">',item('settings','Настройки')+'<button class="item" id="logout">');if(P().hideInfo)h=h.replace('>••••••<','>'+dots(P().name||'Име и фамилия')+'<').replace('@••••','@'+dots(P().username||'username'));return h};
+V.settings=()=>`<main>${head('Настройки')}${item('look','Изглед')}</main>`;
+V.look=()=>`<main>${head('Изглед')}<p>Валута</p><select id="cur">${[['EUR','Евро'],['USD','Щатски долар'],['GBP','Британска лира'],['CHF','Швейцарски франк']].map(c=>`<option value="${c[0]}" ${S.cur==c[0]?'selected':''}>${c[1]} (${c[0]})</option>`).join('')}</select><p>Размер на текста</p>${[[.9,'Малък'],[1,'Нормален'],[1.15,'Голям']].map(s=>`<button class="item" data-size="${s[0]}">${s[1]}<span>${S.size==s[0]?'✓':''}</span></button>`).join('')}</main>`;
+const prevExtra=extra;
+extra=name=>{prevExtra(name);
+if(name=='profile')$('#logout').addEventListener('click',()=>store.del('who'));
+if(name=='look'){const keep=()=>store.set('look',{cur:S.cur,size:S.size});
+$('#cur').onchange=async e=>{S.cur=e.target.value;coins=[];page=0;await rate();e.target.value=S.cur;keep()};
+app.querySelectorAll('[data-size]').forEach(b=>b.onclick=()=>{S.size=+b.dataset.size;look();keep();render()})}
+if(name=='pin'&&S.locked&&S.pinMode=='login'){$('[data-back]').remove();const b=document.createElement('button');b.className='link';b.textContent='Изход от акаунта';b.onclick=()=>{store.del('who');S.locked=false;S.phone='';stack=['home'];render()};$('main').append(b)}};
+function lock(){const w=store.get('who');if(!w)return;S.c=C.find(c=>c.i==w.c)||C[0];S.phone=w.p;S.mode='phone';S.pinMode='login';S.locked=true;S.token=S.me=null;stack=['home','pin']}
+let away=0;document.addEventListener('visibilitychange',()=>{if(document.hidden)away=Date.now();else if(S.token&&away&&Date.now()-away>300000){lock();render()}});
+lock();
 render();
 if(db)db.from('settings').select('value').eq('key','intro_video').maybeSingle().then(({data})=>{if(data?.value){videoUrl=data.value;if(stack.length==1)render()}});
 </script>
