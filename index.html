@@ -59,6 +59,43 @@ h1{font-size:32px;font-weight:800;letter-spacing:-.02em}
 .code i.on{border-color:var(--blue)}
 .sheet{background:#1c1c1ef5;border-color:transparent}
 .sheet .box{background:#2c2c2e}
+main{padding-top:10px}
+h1.sm{font-size:25px;margin-top:-2px}
+.one{font-size:min(13.5px,3.35vw);white-space:nowrap;margin-top:-6px}
+.box,.sheet .box{border-radius:40px;padding:0 18px}
+.link{color:#fff}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.flag{width:26px;height:18px;border-radius:3px;object-fit:cover;background:none;display:block;flex:none}
+#cc{justify-content:center;padding:0 14px}
+.full{position:absolute;inset:0;background:#000;z-index:6;display:flex;flex-direction:column;gap:10px;padding:12px 18px 0}
+.full .row{align-items:center}.full .round{display:grid;place-items:center}
+.list{flex:1;height:auto}
+.list button{display:grid;grid-template-columns:38px 56px 1fr;gap:12px;padding:15px 6px;align-items:center}
+.list .flag{width:38px;height:26px}
+.veil.mid{justify-content:center;padding:22px}
+.mid .sheet{border-radius:28px;text-align:center}
+.who{display:flex;justify-content:center;align-items:center;gap:10px;font-size:20px;overflow-wrap:anywhere}
+.sheet .gray{background:#3a3a3c}
+.opt{display:flex;align-items:center;gap:14px;background:#2c2c2e;text-align:left}
+.code{position:relative;grid-template-columns:repeat(3,1fr) 14px repeat(3,1fr);align-items:center}
+.code i{border:0;background:#1c1c1e}.code b{text-align:center;color:var(--mut)}
+.code:focus-within i.on{background:#3a3a3c}
+.or:before,.or:after{height:1px;border:0;background:var(--line)}
+#swap{display:flex;justify-content:center;align-items:center;gap:10px}
+.pin .dots{margin:22px 0}
+.pin .pad{margin-top:auto;grid-template-columns:repeat(3,74px);gap:20px 32px}
+.pin .pad button{height:74px}
+.pin .link{text-align:center;margin-top:18px}
+.frame{width:190px;height:190px;margin:8px auto;border:2px solid var(--line);border-radius:28px;display:grid;place-items:center;flex:none}
+.frame svg{width:130px;height:130px;stroke-width:1}
+.tip{background:#1c1c1e;border-radius:18px;padding:14px;text-align:center;color:#fff}
+.note{display:flex;gap:12px;align-items:center}
+.top{display:flex;gap:8px;align-items:center}
+.top .round{width:42px;height:42px;display:grid;place-items:center}
+.top .box{flex:1;height:42px;min-width:0;color:var(--mut);gap:8px}
+.tabs{margin-top:auto;display:flex;justify-content:space-around;background:#1c1c1e;border-radius:40px;padding:8px;flex:none}
+.tabs button{width:58px;height:48px;border-radius:30px;display:grid;place-items:center;font-weight:800;font-size:18px}
+.tabs svg{width:26px;height:26px}
 </style>
 </head>
 <body>
@@ -70,7 +107,19 @@ let videoUrl='';
 async function rpc(fn,args){if(!db){toast('Няма връзка със сървъра');return null}
 const{data,error}=await db.rpc(fn,args);if(error){console.error(error);toast('Грешка: '+error.message);return null}return data}
 const C='BG България 359|GR Гърция 30|RO Румъния 40|RS Сърбия 381|MK Северна Македония 389|TR Турция 90|DE Германия 49|GB Великобритания 44|FR Франция 33|IT Италия 39|ES Испания 34|AT Австрия 43|NL Нидерландия 31|BE Белгия 32|CH Швейцария 41|PL Полша 48|CZ Чехия 420|HU Унгария 36|PT Португалия 351|SE Швеция 46|NO Норвегия 47|DK Дания 45|IE Ирландия 353|CY Кипър 357|UA Украйна 380|US САЩ 1|CA Канада 1|AE ОАЕ 971|AU Австралия 61'.split('|').map(s=>{const a=s.split(' ');return{i:a[0],d:'+'+a.pop(),n:a.slice(1).join(' ')}});
-const flag=i=>`<span class="flag">${String.fromCodePoint(...[...i].map(c=>127397+c.charCodeAt()))}</span>`;
+const flag=i=>`<img class="flag" src="https://flagcdn.com/w80/${i.toLowerCase()}.png" alt="${i}">`;
+const ic=p=>`<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
+const I={search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',x:'<path d="M6 6l12 12M18 6 6 18"/>',
+mail:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/>',
+phone:'<path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2"/>',
+sms:'<path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h.1M12 10h.1M16 10h.1"/>',
+user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-5 3.500-7 8-7s8 2 8 7"/>',
+nocam:'<rect x="3" y="7" width="18" height="13" rx="3"/><circle cx="12" cy="12" r="2"/><path d="M8.500 18c1-4 6-4 7 0M9 7l1-3h4l1 3M3 3l18 18"/>',
+shield:'<path d="M12 3 4 6v6c0 5 4 8 8 9 4-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/>',
+bars:'<path d="M6 19v-4M12 19v-9M18 19V5"/>',card:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18M7 15h3"/>',
+coin:'<circle cx="12" cy="12" r="10"/><path d="M9 7h4.500a2.300 2.300 0 0 1 0 5H9h5a2.500 2.500 0 0 1 0 5H9M9.500 7v10M11 5v2M11 17v2"/>',
+doc:'<path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7"/>',wallet:'<path d="M4 7h16v13H4a1 1 0 0 1-1-1V6a2 2 0 0 1 2-2h12v3"/><path d="M15 13.500h5"/>'};
+const mask=()=>{const n=S.phone.replace(/^0+/,'');return S.c.d+' '+'•'.repeat(Math.max(0,n.length-4))+' '+n.slice(-4)};
 const app=document.getElementById('app');
 let S={c:C[0],phone:'',email:'',mode:'phone'},stack=['home'],timer;
 const $=s=>app.querySelector(s);
@@ -84,21 +133,22 @@ const phone=()=>`<div class="row"><button class="box" id="cc" style="flex:none">
 const mail=()=>`<label class="box"><input id="mail" type="email" placeholder="Въведете имейла си" value="${esc(S.email)}"></label>`;
 const V={
 home:()=>`<main class="home">${videoUrl?`<video src="${esc(videoUrl)}" autoplay muted loop playsinline></video>`:''}<h1>AI Trading</h1><div class="b"><button class="btn white" data-go="signup">Създаване на акаунт</button><button class="btn ghost" data-go="login">Влизане</button></div></main>`,
-signup:()=>`<main>${top_}<h1>Създайте сметката си в AI Trading</h1><p>Въведете телефонния си номер, за да започнете</p>${phone()}<button class="link" data-go="login">Вече имате сметка в AI Trading?</button><button class="btn white" id="next" data-ask="phone:otp">Продължаване</button></main>`,
-login:()=>`<main>${top_}<h1>Добре дошли отново</h1><p>${S.mode=='phone'?'Въведете телефонния си номер, свързан с вашата AI Trading сметка':'Въведете имейла, свързан с вашата сметка в AI Trading'}</p>${S.mode=='phone'?phone():mail()}<button class="link" data-go="${S.mode=='phone'?'lostPhone':'lostMail'}">Загубих достъп до ${S.mode=='phone'?'телефонния си номер':'имейла си'}</button><button class="btn white" id="next" data-ask="${S.mode}:pin">Потвърждение</button><div class="or">ИЛИ</div><button class="btn gray" id="swap">${S.mode=='phone'?'✉️ Продължаване с имейл':'📱 Продължаване с телефон'}</button></main>`,
+signup:()=>`<main>${top_}<h1 class="sm">Създайте сметката си в AI Trading</h1><p class="one">Въведете телефонния си номер, за да започнете</p>${phone()}<button class="link" data-go="login">Вече имате сметка в AI Trading?</button><button class="btn white" id="next" data-ask="phone:otp">Продължаване</button></main>`,
+login:()=>`<main>${top_}<h1 class="sm">Добре дошли отново</h1><p>${S.mode=='phone'?'Въведете телефонния си номер, свързан с вашата AI Trading сметка':'Въведете имейла, свързан с вашата сметка в AI Trading'}</p>${S.mode=='phone'?phone():mail()}<button class="link" data-go="${S.mode=='phone'?'lostPhone':'lostMail'}">Загубих достъп до ${S.mode=='phone'?'телефонния си номер':'имейла си'}</button><button class="btn white" id="next" data-ask="${S.mode}:pin">Потвърждение</button><div class="or">ИЛИ</div><button class="btn gray" id="swap">${S.mode=='phone'?ic(I.mail)+'Продължаване с имейл':ic(I.phone)+'Продължаване с телефон'}</button></main>`,
 lostPhone:()=>`<main>${top_}<h1>Въведете телефонния си номер</h1><p>Уверете се, че това е номерът, който използвате за акаунта в AI Trading, до който сте загубили достъп.</p>${phone()}<button class="btn white" id="next" data-ask="phone:pin">Потвърждение</button></main>`,
 lostMail:()=>`<main>${top_}<h1>Въведете имейла си</h1><p>Въведете имейла, който използвате за акаунта си в AI Trading. Можете да възстановите достъпа само ако имейлът ви е потвърден.</p>${mail()}<button class="btn white" id="next" data-ask="email:pin">Продължаване</button></main>`,
-otp:()=>`<main>${top_}<h1>Check your Messages</h1><p>Please enter the code sent to ${full()}</p><label class="code">${'<i></i>'.repeat(6)}<input class="hide" id="code" inputmode="numeric" maxlength="6" autocomplete="one-time-code" aria-label="Код"></label><button class="link" id="resend" disabled></button></main>`,
-account:()=>`<main><h1>Вашият акаунт</h1><p>${full()}</p><button class="btn gray" id="out">Изход</button></main>`,
-pin:()=>`<main>${top_}<h1>Въведете паролата</h1><div class="dots">${'<i></i>'.repeat(6)}</div><div class="pad">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-k="${n}">${n}</button>`).join('')}<span></span><button data-k="0">0</button><button data-k="x" id="del" style="visibility:hidden" aria-label="Изтриване">⌫</button></div><button class="link" data-msg="Възстановяването на парола предстои">Забравили сте паролата си?</button></main>`};
+otp:()=>`<main>${top_}<h1>Check your Messages</h1><p>Please enter the code sent to ${mask()}</p><label class="code">${'<i></i>'.repeat(3)}<b>-</b>${'<i></i>'.repeat(3)}<input class="hide" id="code" inputmode="numeric" maxlength="6" autocomplete="one-time-code" aria-label="Код"></label><button class="link" id="resend" disabled></button></main>`,
+account:()=>`<main><div class="top"><button class="round" aria-label="Профил">${ic(I.user)}</button><div class="box">${ic(I.search)}Търсене</div><button class="round" aria-label="Статистика">${ic(I.bars)}</button><button class="round" aria-label="Карти">${ic(I.card)}</button></div><nav class="tabs"><button>AI</button><button aria-label="Крипто">${ic(I.coin)}</button><button aria-label="Документи">${ic(I.doc)}</button><button aria-label="Портфейл">${ic(I.wallet)}</button></nav></main>`,
+selfie:()=>`<main>${top_}<h1 class="sm">Потвърдете самоличността си с бърза снимка</h1><div class="frame">${ic(I.user)}</div><div class="tip">Поддържайте неутрално изражение и избягвайте да се усмихвате</div><div class="note">${ic(I.nocam)}<p>Няма да е вашата профилна снимка</p></div><div class="note">${ic(I.shield)}<p>Снимката ви е защитена и използвана само за целите на проверката</p></div><button class="btn white">Продължаване</button></main>`,
+pin:()=>`<main class="pin">${top_}<h1>Въведете паролата</h1><div class="dots">${'<i></i>'.repeat(6)}</div><div class="pad">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-k="${n}">${n}</button>`).join('')}<span></span><button data-k="0">0</button><button data-k="x" id="del" style="visibility:hidden" aria-label="Изтриване">⌫</button></div><button class="link" data-go="selfie">Забравили сте паролата си?</button></main>`};
 function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;app.append(d);setTimeout(()=>d.remove(),2500)}
 function sheet(html){const v=document.createElement('div');v.className='veil';v.innerHTML=`<div class="sheet">${html}</div>`;v.onclick=e=>{if(e.target==v)v.remove()};app.append(v);return v}
-function countries(){const v=sheet(`<div class="row"><label class="box" style="flex:1"><input id="q" placeholder="Търсене по държава или код"></label><button class="round" style="align-self:center" aria-label="Търси">🔍</button></div><div class="list"></div>`);
+function countries(){const v=document.createElement('div');v.className='full';v.innerHTML=`<div class="row"><label class="box" style="flex:1">${ic(I.search)}<input id="q" placeholder="Търсене по държава или код"></label><button class="round" id="close" aria-label="Затвори">${ic(I.x)}</button></div><div class="list"></div>`;app.append(v);v.querySelector('#close').onclick=()=>v.remove();
 const q=v.querySelector('#q'),l=v.querySelector('.list');
-const draw=()=>{const s=q.value.toLowerCase().trim();l.innerHTML=C.filter(c=>(c.n+' '+c.d).toLowerCase().includes(s)).map(c=>`<button data-i="${c.i}">${flag(c.i)}<b>${c.d}</b>${c.n}</button>`).join('')||'<p>Няма намерена държава</p>'};
+const draw=()=>{const s=q.value.toLowerCase().trim();l.innerHTML=C.filter(c=>(c.n+' '+c.d).toLowerCase().includes(s)).map(c=>`<button data-i="${c.i}">${flag(c.i)}<b>${c.d}</b><span>${c.n}</span></button>`).join('')||'<p>Няма намерена държава</p>'};
 q.oninput=draw;draw();l.onclick=e=>{const b=e.target.closest('[data-i]');if(b){S.c=C.find(c=>c.i==b.dataset.i);render()}}}
-function confirmBox(kind,next){const ph=kind=='phone';const v=sheet(`<div class="row" style="align-items:center">${ph?flag(S.c.i):'✉️'}<b style="font-size:20px;overflow-wrap:anywhere">${ph?full():esc(S.email)}</b></div><p>${ph?'Верен ли е този номер?':'Това ли е вашият имейл?'}${next=='otp'?' Ще ви изпратим код за потвърждение на него.':''}</p><button class="btn white" id="ok">Потвърждение</button><button class="btn blue" id="no">Назад</button>`);
-const ok=v.querySelector('#ok');ok.onclick=async()=>{if(ph&&next=='pin'){ok.disabled=true;const found=await rpc('account_exists',{p_phone:num()});ok.disabled=false;if(found!==true){if(found===false){v.remove();toast('Няма акаунт с този номер')}return}}go(next)};v.querySelector('#no').onclick=()=>v.remove()}
+function confirmBox(kind,next){const ph=kind=='phone';const v=sheet(`<div class="who">${ph?flag(S.c.i):ic(I.mail)}<b>${ph?full():esc(S.email)}</b></div><p>${ph?'Верен ли е този номер?':'Това ли е вашият имейл?'}${next=='otp'?' Ще ви изпратим код за потвърждение на него.':''}</p><button class="btn white" id="ok">Потвърждение</button><button class="btn gray" id="no">Назад</button>`);
+v.classList.add('mid');const ok=v.querySelector('#ok');ok.onclick=async()=>{if(ph&&next=='pin'){ok.disabled=true;const found=await rpc('account_exists',{p_phone:num()});ok.disabled=false;if(found!==true){if(found===false){v.remove();toast('Няма акаунт с този номер')}return}}go(next)};v.querySelector('#no').onclick=()=>v.remove()}
 async function verify(i){i.disabled=true;const res=await rpc('test_signup',{p_phone:num(),p_code:i.value});
 if(res=='created'){stack=['home','account'];render();toast('Акаунтът е създаден')}
 else if(res=='exists'){stack=['home','login'];S.mode='phone';render();toast('Този номер вече има акаунт')}
@@ -111,8 +161,8 @@ if(ml){const f=()=>{S.email=ml.value.trim();next.disabled=!/^\S+@\S+\.\S+$/.test
 if(name=='otp'){const i=$('#code'),cells=app.querySelectorAll('.code i'),r=$('#resend');
 i.oninput=()=>{i.value=i.value.replace(/\D/g,'');cells.forEach((c,n)=>{c.textContent=i.value[n]||'';c.className=n==i.value.length?'on':''});if(i.value.length==6)verify(i)};i.focus();
 const start=()=>{const end=Date.now()+60000;r.disabled=true;r.style.color='var(--mut)';const tick=()=>{const s=Math.ceil((end-Date.now())/1000);if(s>0)r.textContent=`Повторно изпращане на кода след ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;else{clearInterval(timer);r.textContent='Не получих код?';r.disabled=false;r.style.color='var(--blue)'}};tick();timer=setInterval(tick,500)};start();
-r.onclick=()=>{const v=sheet(`<button class="btn white">Проверка на самоличността чрез SMS</button><button class="btn ghost">Телефонно обаждане</button>`);v.querySelectorAll('button').forEach(b=>b.onclick=()=>{v.remove();start();toast('Тестова версия: не се изпраща код')})}}
-if(name=='account')$('#out').onclick=()=>{S.phone='';stack=['home'];render()};
+r.onclick=()=>{const v=sheet(`<b style="text-align:center">Проверка на самоличността чрез</b><button class="btn opt">${ic(I.sms)}SMS</button><button class="btn opt">${ic(I.phone)}Телефонно обаждане</button>`);v.querySelectorAll('button').forEach(b=>b.onclick=()=>{v.remove();start();toast('Тестова версия: не се изпраща код')})}}
+
 if(name=='pin'){let p='';const dots=app.querySelectorAll('.dots i');$('.pad').onclick=e=>{const k=e.target.dataset.k;if(!k)return;p=k=='x'?p.slice(0,-1):(p+k).slice(0,6);dots.forEach((d,n)=>d.className=n<p.length?'on':'');$('#del').style.visibility=p?'visible':'hidden';if(p.length==6){stack=['home','account'];render()}}}
 }
 app.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
