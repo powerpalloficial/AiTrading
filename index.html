@@ -96,6 +96,18 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 .tabs{margin-top:auto;display:flex;justify-content:space-around;background:#1c1c1e;border-radius:40px;padding:8px;flex:none}
 .tabs button{width:58px;height:48px;border-radius:30px;display:grid;place-items:center;font-weight:800;font-size:18px}
 .tabs svg{width:26px;height:26px}
+.av{overflow:hidden;padding:0}.av img,.big img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.big{width:120px;height:120px;border-radius:50%;background:#ffffff1a;margin:0 auto;display:grid;place-items:center;cursor:pointer;flex:none;font-size:36px;font-weight:800}
+.big>span{grid-area:1/1;transition:opacity .4s}.big .cam,.big.c .ini{opacity:0}.big.c .cam{opacity:1}.big svg{width:40px;height:40px}
+.mid-t{text-align:center;margin-top:-4px}
+.item{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#1c1c1e;border-radius:20px;padding:16px 18px;text-align:left;width:100%;flex:none}
+.item input{width:22px;height:22px;accent-color:var(--blue)}
+.item img{width:32px;height:32px;border-radius:50%}
+.nm{flex:1;min-width:0}.pr{text-align:right}small{display:block;color:var(--mut)}
+#coins{display:grid;gap:8px}
+.card{background:#1c1c1e;border-radius:20px;padding:16px;display:grid;gap:8px;flex:none}
+.card .box{background:#2c2c2e;min-width:0}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -109,7 +121,7 @@ const{data,error}=await db.rpc(fn,args);if(error){console.error(error);toast('Г
 const C='BG България 359|GR Гърция 30|RO Румъния 40|RS Сърбия 381|MK Северна Македония 389|TR Турция 90|DE Германия 49|GB Великобритания 44|FR Франция 33|IT Италия 39|ES Испания 34|AT Австрия 43|NL Нидерландия 31|BE Белгия 32|CH Швейцария 41|PL Полша 48|CZ Чехия 420|HU Унгария 36|PT Португалия 351|SE Швеция 46|NO Норвегия 47|DK Дания 45|IE Ирландия 353|CY Кипър 357|UA Украйна 380|US САЩ 1|CA Канада 1|AE ОАЕ 971|AU Австралия 61'.split('|').map(s=>{const a=s.split(' ');return{i:a[0],d:'+'+a.pop(),n:a.slice(1).join(' ')}});
 const flag=i=>`<img class="flag" src="https://flagcdn.com/w80/${i.toLowerCase()}.png" alt="${i}">`;
 const ic=p=>`<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
-const I={search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',x:'<path d="M6 6l12 12M18 6 6 18"/>',
+const I={camera:'<rect x="3" y="7" width="18" height="13" rx="3"/><circle cx="12" cy="13.500" r="3.500"/><path d="m8 7 1.500-3h5L16 7"/>',search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',x:'<path d="M6 6l12 12M18 6 6 18"/>',
 mail:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/>',
 phone:'<path d="M5 4h4l2 5-2.500 1.500a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2"/>',
 sms:'<path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h.1M12 10h.1M16 10h.1"/>',
@@ -148,11 +160,11 @@ const q=v.querySelector('#q'),l=v.querySelector('.list');
 const draw=()=>{const s=q.value.toLowerCase().trim();l.innerHTML=C.filter(c=>(c.n+' '+c.d).toLowerCase().includes(s)).map(c=>`<button data-i="${c.i}">${flag(c.i)}<b>${c.d}</b><span>${c.n}</span></button>`).join('')||'<p>Няма намерена държава</p>'};
 q.oninput=draw;draw();l.onclick=e=>{const b=e.target.closest('[data-i]');if(b){S.c=C.find(c=>c.i==b.dataset.i);render()}}}
 function confirmBox(kind,next){const ph=kind=='phone';const v=sheet(`<div class="who">${ph?flag(S.c.i):ic(I.mail)}<b>${ph?full():esc(S.email)}</b></div><p>${ph?'Верен ли е този номер?':'Това ли е вашият имейл?'}${next=='otp'?' Ще ви изпратим код за потвърждение на него.':''}</p><button class="btn white" id="ok">Потвърждение</button><button class="btn gray" id="no">Назад</button>`);
-v.classList.add('mid');const ok=v.querySelector('#ok');ok.onclick=async()=>{if(ph&&next=='pin'){ok.disabled=true;const found=await rpc('account_exists',{p_phone:num()});ok.disabled=false;if(found!==true){if(found===false){v.remove();toast('Няма акаунт с този номер')}return}}go(next)};v.querySelector('#no').onclick=()=>v.remove()}
-async function verify(i){i.disabled=true;const res=await rpc('test_signup',{p_phone:num(),p_code:i.value});
-if(res=='created'){stack=['home','account'];render();toast('Акаунтът е създаден')}
-else if(res=='exists'){stack=['home','login'];S.mode='phone';render();toast('Този номер вече има акаунт')}
-else{if(res=='bad_code')toast('Грешен код');i.disabled=false;i.value='';i.oninput();i.focus()}}
+v.classList.add('mid');const ok=v.querySelector('#ok');ok.onclick=async()=>{if(ph&&next=='pin'){ok.disabled=true;const found=await rpc('account_exists',{p_phone:num()});ok.disabled=false;if(found!==true){if(found===false){v.remove();toast('Няма акаунт с този номер')}return}}S.pinMode='login';go(next)};v.querySelector('#no').onclick=()=>v.remove()}
+async function verify(i){i.disabled=true;const res=await rpc('test_signup',{p_phone:num(),p_code:i.value,p_device:dev,p_name:devName});
+if(res?.status=='created'){S.token=res.token;S.pinMode='create';S.first='';S.mode='phone';stack=['home','pin'];render()}
+else if(res?.status=='exists'){S.mode='phone';S.pinMode='login';stack=['home','login'];render();toast('Този номер вече има акаунт')}
+else{if(res)toast('Грешен код');i.disabled=false;i.value='';i.oninput();i.focus()}}
 function render(){clearInterval(timer);const name=stack[stack.length-1];app.innerHTML=V[name]();
 const vid=$('video');if(vid){vid.muted=true;vid.play().catch(()=>{})}
 const next=$('#next'),tel=$('#tel'),ml=$('#mail');
@@ -163,10 +175,66 @@ i.oninput=()=>{i.value=i.value.replace(/\D/g,'');cells.forEach((c,n)=>{c.textCon
 const start=()=>{const end=Date.now()+60000;r.disabled=true;r.style.color='var(--mut)';const tick=()=>{const s=Math.ceil((end-Date.now())/1000);if(s>0)r.textContent=`Повторно изпращане на кода след ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;else{clearInterval(timer);r.textContent='Не получих код?';r.disabled=false;r.style.color='var(--blue)'}};tick();timer=setInterval(tick,500)};start();
 r.onclick=()=>{const v=sheet(`<b style="text-align:center">Проверка на самоличността чрез</b><button class="btn opt">${ic(I.sms)}SMS</button><button class="btn opt">${ic(I.phone)}Телефонно обаждане</button>`);v.querySelectorAll('button').forEach(b=>b.onclick=()=>{v.remove();start();toast('Тестова версия: не се изпраща код')})}}
 
-if(name=='pin'){let p='';const dots=app.querySelectorAll('.dots i');$('.pad').onclick=e=>{const k=e.target.dataset.k;if(!k)return;p=k=='x'?p.slice(0,-1):(p+k).slice(0,6);dots.forEach((d,n)=>d.className=n<p.length?'on':'');$('#del').style.visibility=p?'visible':'hidden';if(p.length==6){stack=['home','account'];render()}}}
+if(name=='pin')pinScreen();
+extra(name);
 }
 app.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
 if('back'in d)back();else if(d.go){if(d.go=='login')S.mode='phone';go(d.go)}else if(d.ask)confirmBox(...d.ask.split(':'));else if(d.msg)toast(d.msg);else if(t.id=='swap'){S.mode=S.mode=='phone'?'email':'phone';render()}});
+let timer2;
+const dev=(()=>{let d;try{d=localStorage.getItem('dev')}catch(e){}if(!d){d=Date.now().toString(36)+Math.random().toString(36).slice(2);try{localStorage.setItem('dev',d)}catch(e){}}return d})();
+const ua=navigator.userAgent,devName=/iPhone/.test(ua)?'iPhone':/iPad/.test(ua)?'iPad':/Android/.test(ua)?'Android телефон':/Mac/.test(ua)?'Mac':/Windows/.test(ua)?'Windows компютър':'Устройство';
+const P=()=>S.me?.profile||{};
+const initials=()=>(P().name||'').trim().split(/\s+/).map(w=>w[0]||'').slice(0,2).join('').toUpperCase()||'AI';
+const face=()=>P().photo?`<img src="${esc(P().photo)}" alt="">`:ic(I.user);
+async function loadMe(){const m=await rpc('me',{p_token:S.token});if(m){S.me=m;return true}return false}
+async function enter(token,msg){S.token=token;if(await loadMe()){stack=['home','account'];render();if(msg)toast(msg)}}
+async function save(data){const m=await rpc('save_profile',{p_token:S.token,p_data:data});if(m===true){Object.assign(S.me.profile,data);return true}return false}
+const head=t=>`${top_}<h1 class="sm">${t}</h1>`;
+const item=(go,t)=>`<button class="item" data-go="${go}">${t}<span>›</span></button>`;
+const field=(k,l,type='text')=>`<p>${l}</p><label class="box"><input data-f="${k}" type="${type}" value="${esc(P()[k]||'')}"></label>`;
+const sw=(k,l)=>`<label class="item">${l}<input type="checkbox" data-sw="${k}" ${P()[k]?'checked':''}></label>`;
+Object.assign(V,{
+account:()=>`<main><div class="top"><button class="round av" data-go="profile" aria-label="Профил">${face()}</button><div class="box">${ic(I.search)}Търсене</div><button class="round" aria-label="Статистика">${ic(I.bars)}</button><button class="round" aria-label="Карти">${ic(I.card)}</button></div><div style="text-align:center;margin-top:30px"><p>Баланс</p><h1>${P().hideBalance?'••••':'0,00 €'}</h1></div><nav class="tabs"><button>AI</button><button data-go="crypto" aria-label="Криптовалути">${ic(I.coin)}</button><button aria-label="Документи">${ic(I.doc)}</button><button aria-label="Портфейл">${ic(I.wallet)}</button></nav></main>`,
+profile:()=>`<main><button class="round" data-back aria-label="Затвори">${ic(I.x)}</button><label class="big" id="big" aria-label="Смяна на снимка">${P().photo?face():`<span class="ini">${initials()}</span><span class="cam">${ic(I.camera)}</span>`}<input class="hide" type="file" accept="image/*" id="photo"></label><h1 class="sm mid-t">${P().hideInfo?'••••••':esc(P().name||'Име и фамилия')}</h1><p class="mid-t">@${P().hideInfo?'••••':esc(P().username||'username')}</p>${item('invite','Поканете приятели')}${item('info','Лична информация')}${item('security','Сигурност')}${item('export','Изтеглете информацията си')}${item('settings','Настройки')}${item('faq','ЧЗВ')}<button class="item" id="logout">Излизане</button></main>`,
+info:()=>`<main>${head('Лична информация')}<div class="card"><b>Основна информация</b>${field('name','Име и фамилия')}${field('username','Username (малки букви)')}${field('birth','Дата на раждане','date')}${field('citizen','Гражданство')}${field('address','Адрес и пребиваване')}<p>Телефонен номер</p><div class="box">${esc(S.me.phone)}</div></div><button class="btn white" id="saveInfo">Запазване</button></main>`,
+security:()=>`<main>${head('Сигурност')}${item('pinchange','Промяна на PIN кода')}${sw('hideBalance','Скриване на баланса')}${sw('hideInfo','Скриване на информацията за сметката')}${item('devices','Устройства')}</main>`,
+pinchange:()=>`<main>${head('Промяна на PIN кода')}<p>Текущ PIN</p><label class="box"><input id="old" type="password" inputmode="numeric" maxlength="6"></label><p>Нов PIN (6 цифри)</p><label class="box"><input id="new" type="password" inputmode="numeric" maxlength="6"></label><button class="btn white" id="changePin">Запазване</button></main>`,
+devices:()=>`<main>${head('Устройства')}${S.me.devices.map(d=>`<div class="card"><b>${esc(d.device)}${d.current?' (това устройство)':''}</b><p>Последен вход: ${new Date(d.seen).toLocaleString('bg-BG')}</p>${d.current?'':`<button class="link" data-rm="${d.id}">Премахване</button>`}</div>`).join('')}</main>`,
+invite:()=>`<main>${head('Поканете приятели')}<p>Споделете AI Trading с приятелите си.</p><button class="btn white" id="share">Споделяне</button></main>`,
+export:()=>`<main>${head('Изтеглете информацията си')}<p>Ще получите файл с данните от профила и списъка с устройствата.</p><button class="btn white" id="dl">Изтегляне</button></main>`,
+settings:()=>`<main>${head('Настройки')}${item('info','Лична информация')}${item('security','Сигурност и поверителност')}<p>Още настройки ще добавим по-късно.</p></main>`,
+faq:()=>`<main>${head('ЧЗВ')}${[['Как да сменя PIN кода?','От Профил, Сигурност, Промяна на PIN кода.'],['Как да сменя снимката си?','Натиснете кръга най-горе в профила.'],['Забравих PIN кода си.','Възстановяването още се разработва.'],['Мога ли да търгувам?','Все още не. Приложението е тестова версия.']].map(q=>`<details class="card"><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('')}</main>`,
+crypto:()=>`<main>${head('Криптовалути')}<label class="box" style="flex:none">${ic(I.search)}<input id="cq" placeholder="Търсене"></label><div id="coins"></div><button class="btn gray" id="more">Покажи още</button><p>Данни: CoinGecko</p></main>`});
+let coins=[],page=0,busy=false;
+const row=c=>`<div class="item"><img src="${esc(c.image||c.thumb||'')}" alt=""><span class="nm">${esc(c.name)}<small>${esc(c.symbol.toUpperCase())}</small></span><span class="pr">${c.current_price!=null?c.current_price.toLocaleString('bg-BG',{maximumFractionDigits:8})+' €':''}<small style="color:${c.price_change_percentage_24h<0?'#ff5c5c':'#3ddc84'}">${c.price_change_percentage_24h!=null?c.price_change_percentage_24h.toFixed(2)+'%':''}</small></span></div>`;
+const api=async u=>{const r=await fetch('https://api.coingecko.com/api/v3/'+u);if(!r.ok)throw 0;return r.json()};
+function cryptoScreen(){const q=$('#cq'),box=$('#coins'),more=$('#more');let wait;
+const draw=(extra=[])=>{const s=q.value.toLowerCase().trim(),list=coins.filter(c=>(c.name+' '+c.symbol).toLowerCase().includes(s)),ids=new Set(list.map(c=>c.id));box.innerHTML=list.concat(extra.filter(c=>!ids.has(c.id))).map(row).join('');more.hidden=!!s};
+const load=async()=>{if(busy)return;busy=true;more.textContent='Зареждане...';try{const d=await api(`coins/markets?vs_currency=eur&per_page=250&page=${page+1}`);page++;coins.push(...d);if(box.isConnected){draw();more.textContent='Покажи още';if(d.length<250)more.remove()}}catch(e){toast('Изчакайте минута и опитайте пак');more.textContent='Опитайте пак'}busy=false};
+q.oninput=()=>{draw();clearTimeout(wait);const s=q.value.trim();if(s.length>1)wait=setTimeout(async()=>{try{const d=await api('search?query='+encodeURIComponent(s));if(q.isConnected&&q.value.trim()==s)draw(d.coins)}catch(e){}},900)};
+more.onclick=load;if(coins.length)draw();else load()}
+function pinScreen(){const create=S.pinMode=='create',dots=app.querySelectorAll('.dots i');let p='',lock=false;
+if(create){$('.pin h1').textContent=S.first?'Повторете PIN кода':'Създайте PIN код';$('.pin .link').remove()}
+const paint=()=>{dots.forEach((d,n)=>d.className=n<p.length?'on':'');$('#del').style.visibility=p?'visible':'hidden'};
+$('.pad').onclick=async e=>{const k=e.target.dataset.k;if(!k||lock)return;p=k=='x'?p.slice(0,-1):(p+k).slice(0,6);paint();if(p.length<6)return;
+if(create){if(!S.first){S.first=p;render();return}
+if(S.first!=p){S.first='';render();toast('Кодовете не съвпадат');return}
+lock=true;const r=await rpc('set_pin',{p_token:S.token,p_old:'',p_new:p});if(r=='ok'){S.pinMode='login';enter(S.token,'Акаунтът е създаден')}else lock=false;return}
+if(S.mode=='email'){toast('Входът с имейл още не работи');p='';paint();return}
+lock=true;const r=await rpc('login',{p_phone:num(),p_pin:p,p_device:dev,p_name:devName});
+if(r?.status=='ok')return enter(r.token);
+if(r)toast(r.status=='locked'?'Твърде много опити. Опитайте след 15 минути':r.status=='none'?'Няма такъв акаунт':'Грешен PIN');p='';paint();lock=false}}
+function extra(name){clearInterval(timer2);
+if(name=='crypto')cryptoScreen();
+if(name=='profile'){const big=$('#big');if(!P().photo)timer2=setInterval(()=>big.classList.toggle('c'),2500);
+$('#photo').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const im=await createImageBitmap(f),m=Math.min(im.width,im.height),c=document.createElement('canvas');c.width=c.height=256;c.getContext('2d').drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,256,256);if(await save({photo:c.toDataURL('image/jpeg',.8)}))render()}catch(x){toast('Снимката не може да се отвори')}};
+$('#logout').onclick=async()=>{await rpc('logout',{p_token:S.token});S.token=S.me=null;S.phone='';stack=['home'];render()}}
+if(name=='info')$('#saveInfo').onclick=async()=>{const d={};app.querySelectorAll('[data-f]').forEach(i=>d[i.dataset.f]=i.value.trim());d.username=d.username.toLowerCase().replace(/\s+/g,'');if(await save(d)){back();toast('Запазено')}};
+if(name=='security')app.querySelectorAll('[data-sw]').forEach(i=>i.onchange=async()=>{if(!await save({[i.dataset.sw]:i.checked}))i.checked=!i.checked});
+if(name=='pinchange')$('#changePin').onclick=async()=>{const n=$('#new').value;if(!/^\d{6}$/.test(n))return toast('Новият PIN трябва да е 6 цифри');const r=await rpc('set_pin',{p_token:S.token,p_old:$('#old').value,p_new:n});if(r=='ok'){back();toast('PIN кодът е сменен')}else if(r)toast(r=='locked'?'Твърде много опити':'Грешен текущ PIN')};
+if(name=='devices')app.querySelectorAll('[data-rm]').forEach(b=>b.onclick=async()=>{await rpc('remove_device',{p_token:S.token,p_id:b.dataset.rm});if(await loadMe())render()});
+if(name=='share'||name=='invite')$('#share').onclick=async()=>{const t='Опитайте AI Trading';try{if(navigator.share)await navigator.share({text:t});else{await navigator.clipboard.writeText(t);toast('Текстът е копиран')}}catch(e){}};
+if(name=='export')$('#dl').onclick=async()=>{if(!await loadMe())return;const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S.me,null,2)],{type:'application/json'}));a.download='ai-trading-danni.json';a.click()}}
 render();
 if(db)db.from('settings').select('value').eq('key','intro_video').maybeSingle().then(({data})=>{if(data?.value){videoUrl=data.value;if(stack.length==1)render()}});
 </script>
