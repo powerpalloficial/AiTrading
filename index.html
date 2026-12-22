@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI Trading</title>
+<meta name="claude:search" content="A clickable Bulgarian mobile prototype of the AI Trading app. It walks through sign up by phone, SMS code, login by phone or email, account recovery and a passcode keypad on a black interface. Visual demo only.">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#000;--fg:#fff;--mut:#ffffff8c;--glass:#ffffff14;--line:#ffffff2e;--sheet:#0c0c0e;--blue:#2f7bff;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--bg);color:var(--fg);font-family:Manrope,system-ui,sans-serif}
+#app{max-width:430px;height:100%;margin:auto;position:relative;overflow:hidden}
+main{height:100%;overflow-y:auto;padding:16px 22px 28px;display:flex;flex-direction:column;gap:14px}
+h1{font-size:29px;line-height:1.2;margin-top:10px}
+p{color:var(--mut);line-height:1.5;font-size:15px}
+button,input{font:inherit;color:inherit;border:0;outline:0}
+button{cursor:pointer;background:none}
+button:focus-visible{outline:2px solid var(--blue)}
+.btn{width:100%;padding:16px;border-radius:40px;font-weight:800;flex:none}
+.white{background:#fff;color:#000}.ghost{border:1px solid var(--line);background:#00000055}.blue{background:var(--blue)}.gray{background:#2a2a2e}
+.btn:disabled{opacity:.3;cursor:default}
+.round{width:46px;height:46px;border-radius:50%;background:var(--glass);font-size:22px;flex:none}
+.link{text-align:left;font-size:15px;font-weight:600;padding:6px 0;color:var(--blue)}
+.row{display:flex;gap:10px}
+.box{background:var(--glass);border:1px solid var(--line);border-radius:18px;padding:0 16px;height:58px;display:flex;align-items:center;gap:8px;transition:.2s}
+.box:focus-within{background:#ffffff30;border-color:#fff}
+.box input{background:none;width:100%;min-width:0}
+.flag{width:28px;height:28px;border-radius:50%;overflow:hidden;display:grid;place-items:center;font-size:40px;line-height:1;flex:none;background:var(--glass)}
+.or{display:flex;align-items:center;gap:12px;font-size:13px;color:var(--mut)}
+.or:before,.or:after{content:"";flex:1;height:4px;border-block:1px solid var(--line)}
+.home{justify-content:space-between;position:relative;padding-top:52px}
+.home video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.home h1{text-align:center;font-size:40px;position:relative}
+.home div.b{position:relative;display:grid;gap:12px}
+.veil{position:absolute;inset:0;background:#000a;display:flex;flex-direction:column;justify-content:flex-end;z-index:5}
+.sheet{background:#0c0c0ef2;border:1px solid var(--line);border-radius:28px 28px 0 0;padding:22px;display:grid;gap:12px;max-height:85%}
+.list{overflow-y:auto;height:50vh}
+.list button{display:flex;gap:12px;align-items:center;width:100%;padding:12px 4px;text-align:left}
+.code{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.code i{height:54px;border-radius:14px;border:1px solid var(--line);background:var(--glass);display:grid;place-items:center;font-style:normal;font-size:22px}
+.code i.on{border-color:#fff}
+.hide{position:absolute;opacity:0;height:1px;width:1px}
+.dots{display:flex;justify-content:center;gap:18px;margin:26px 0}
+.dots i{width:15px;height:15px;border-radius:50%;background:#55555c}
+.dots i.on{background:#fff}
+.pad{display:grid;grid-template-columns:repeat(3,72px);justify-content:center;gap:16px}
+.pad button{height:72px;border-radius:50%;border:1px solid var(--line);font-size:26px}
+.toast{position:absolute;left:22px;right:22px;top:14px;background:#fff;color:#000;border-radius:16px;padding:14px;text-align:center;z-index:9}
+.box{background:#1c1c1e;border-color:transparent;border-radius:16px}
+.box:focus-within{background:#2c2c2e;border-color:transparent}
+h1{font-size:32px;font-weight:800;letter-spacing:-.02em}
+.home h1{font-size:40px}
+.ghost{background:#ffffff1f;border-color:transparent;backdrop-filter:blur(14px)}
+.round{background:#1c1c1e}
+.pad button{border-color:transparent;font-size:30px;font-weight:600}
+.pad button:active{background:#2c2c2e}
+.code i{background:#1c1c1e;border-color:transparent}
+.code i.on{border-color:var(--blue)}
+.sheet{background:#1c1c1ef5;border-color:transparent}
+.sheet .box{background:#2c2c2e}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+const db=window.supabase?supabase.createClient('https://pazdgvwvfxzwvtorecwy.supabase.co','sb_publishable_dz2I_PXUmurDvVuPCx2GIQ_9dlyOHh9'):null;
+let videoUrl='';
+async function rpc(fn,args){if(!db){toast('Няма връзка със сървъра');return null}
+const{data,error}=await db.rpc(fn,args);if(error){console.error(error);toast('Грешка: '+error.message);return null}return data}
+const C='BG България 359|GR Гърция 30|RO Румъния 40|RS Сърбия 381|MK Северна Македония 389|TR Турция 90|DE Германия 49|GB Великобритания 44|FR Франция 33|IT Италия 39|ES Испания 34|AT Австрия 43|NL Нидерландия 31|BE Белгия 32|CH Швейцария 41|PL Полша 48|CZ Чехия 420|HU Унгария 36|PT Португалия 351|SE Швеция 46|NO Норвегия 47|DK Дания 45|IE Ирландия 353|CY Кипър 357|UA Украйна 380|US САЩ 1|CA Канада 1|AE ОАЕ 971|AU Австралия 61'.split('|').map(s=>{const a=s.split(' ');return{i:a[0],d:'+'+a.pop(),n:a.slice(1).join(' ')}});
+const flag=i=>`<span class="flag">${String.fromCodePoint(...[...i].map(c=>127397+c.charCodeAt()))}</span>`;
+const app=document.getElementById('app');
+let S={c:C[0],phone:'',email:'',mode:'phone'},stack=['home'],timer;
+const $=s=>app.querySelector(s);
+const go=v=>{stack.push(v);render()};
+const back=()=>{stack.pop();render()};
+const top_=`<button class="round" data-back aria-label="Назад">←</button>`;
+const esc=s=>s.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';');
+const full=()=>S.c.d+' '+S.phone.replace(/^0+/,'');
+const num=()=>full().replace(' ','');
+const phone=()=>`<div class="row"><button class="box" id="cc" style="flex:none">${flag(S.c.i)} ${S.c.d}</button><label class="box" style="flex:1"><input id="tel" type="tel" inputmode="numeric" maxlength="14" placeholder="Въведете телефона си" value="${S.phone}"></label></div>`;
+const mail=()=>`<label class="box"><input id="mail" type="email" placeholder="Въведете имейла си" value="${esc(S.email)}"></label>`;
+const V={
+home:()=>`<main class="home">${videoUrl?`<video src="${esc(videoUrl)}" autoplay muted loop playsinline></video>`:''}<h1>AI Trading</h1><div class="b"><button class="btn white" data-go="signup">Създаване на акаунт</button><button class="btn ghost" data-go="login">Влизане</button></div></main>`,
+signup:()=>`<main>${top_}<h1>Създайте сметката си в AI Trading</h1><p>Въведете телефонния си номер, за да започнете</p>${phone()}<button class="link" data-go="login">Вече имате сметка в AI Trading?</button><button class="btn white" id="next" data-ask="phone:otp">Продължаване</button></main>`,
+login:()=>`<main>${top_}<h1>Добре дошли отново</h1><p>${S.mode=='phone'?'Въведете телефонния си номер, свързан с вашата AI Trading сметка':'Въведете имейла, свързан с вашата сметка в AI Trading'}</p>${S.mode=='phone'?phone():mail()}<button class="link" data-go="${S.mode=='phone'?'lostPhone':'lostMail'}">Загубих достъп до ${S.mode=='phone'?'телефонния си номер':'имейла си'}</button><button class="btn white" id="next" data-ask="${S.mode}:pin">Потвърждение</button><div class="or">ИЛИ</div><button class="btn gray" id="swap">${S.mode=='phone'?'✉️ Продължаване с имейл':'📱 Продължаване с телефон'}</button></main>`,
+lostPhone:()=>`<main>${top_}<h1>Въведете телефонния си номер</h1><p>Уверете се, че това е номерът, който използвате за акаунта в AI Trading, до който сте загубили достъп.</p>${phone()}<button class="btn white" id="next" data-ask="phone:pin">Потвърждение</button></main>`,
+lostMail:()=>`<main>${top_}<h1>Въведете имейла си</h1><p>Въведете имейла, който използвате за акаунта си в AI Trading. Можете да възстановите достъпа само ако имейлът ви е потвърден.</p>${mail()}<button class="btn white" id="next" data-ask="email:pin">Продължаване</button></main>`,
+otp:()=>`<main>${top_}<h1>Check your Messages</h1><p>Please enter the code sent to ${full()}</p><label class="code">${'<i></i>'.repeat(6)}<input class="hide" id="code" inputmode="numeric" maxlength="6" autocomplete="one-time-code" aria-label="Код"></label><button class="link" id="resend" disabled></button></main>`,
+account:()=>`<main><h1>Вашият акаунт</h1><p>${full()}</p><button class="btn gray" id="out">Изход</button></main>`,
+pin:()=>`<main>${top_}<h1>Въведете паролата</h1><div class="dots">${'<i></i>'.repeat(6)}</div><div class="pad">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-k="${n}">${n}</button>`).join('')}<span></span><button data-k="0">0</button><button data-k="x" id="del" style="visibility:hidden" aria-label="Изтриване">⌫</button></div><button class="link" data-msg="Възстановяването на парола предстои">Забравили сте паролата си?</button></main>`};
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;app.append(d);setTimeout(()=>d.remove(),2500)}
+function sheet(html){const v=document.createElement('div');v.className='veil';v.innerHTML=`<div class="sheet">${html}</div>`;v.onclick=e=>{if(e.target==v)v.remove()};app.append(v);return v}
+function countries(){const v=sheet(`<div class="row"><label class="box" style="flex:1"><input id="q" placeholder="Търсене по държава или код"></label><button class="round" style="align-self:center" aria-label="Търси">🔍</button></div><div class="list"></div>`);
+const q=v.querySelector('#q'),l=v.querySelector('.list');
+const draw=()=>{const s=q.value.toLowerCase().trim();l.innerHTML=C.filter(c=>(c.n+' '+c.d).toLowerCase().includes(s)).map(c=>`<button data-i="${c.i}">${flag(c.i)}<b>${c.d}</b>${c.n}</button>`).join('')||'<p>Няма намерена държава</p>'};
+q.oninput=draw;draw();l.onclick=e=>{const b=e.target.closest('[data-i]');if(b){S.c=C.find(c=>c.i==b.dataset.i);render()}}}
+function confirmBox(kind,next){const ph=kind=='phone';const v=sheet(`<div class="row" style="align-items:center">${ph?flag(S.c.i):'✉️'}<b style="font-size:20px;overflow-wrap:anywhere">${ph?full():esc(S.email)}</b></div><p>${ph?'Верен ли е този номер?':'Това ли е вашият имейл?'}${next=='otp'?' Ще ви изпратим код за потвърждение на него.':''}</p><button class="btn white" id="ok">Потвърждение</button><button class="btn blue" id="no">Назад</button>`);
+const ok=v.querySelector('#ok');ok.onclick=async()=>{if(ph&&next=='pin'){ok.disabled=true;const found=await rpc('account_exists',{p_phone:num()});ok.disabled=false;if(found!==true){if(found===false){v.remove();toast('Няма акаунт с този номер')}return}}go(next)};v.querySelector('#no').onclick=()=>v.remove()}
+async function verify(i){i.disabled=true;const res=await rpc('test_signup',{p_phone:num(),p_code:i.value});
+if(res=='created'){stack=['home','account'];render();toast('Акаунтът е създаден')}
+else if(res=='exists'){stack=['home','login'];S.mode='phone';render();toast('Този номер вече има акаунт')}
+else{if(res=='bad_code')toast('Грешен код');i.disabled=false;i.value='';i.oninput();i.focus()}}
+function render(){clearInterval(timer);const name=stack[stack.length-1];app.innerHTML=V[name]();
+const vid=$('video');if(vid){vid.muted=true;vid.play().catch(()=>{})}
+const next=$('#next'),tel=$('#tel'),ml=$('#mail');
+if(tel){const f=()=>{tel.value=S.phone=tel.value.replace(/\D/g,'');next.disabled=S.phone.length<7};tel.oninput=f;f();$('#cc').onclick=countries}
+if(ml){const f=()=>{S.email=ml.value.trim();next.disabled=!/^\S+@\S+\.\S+$/.test(S.email)};ml.oninput=f;f()}
+if(name=='otp'){const i=$('#code'),cells=app.querySelectorAll('.code i'),r=$('#resend');
+i.oninput=()=>{i.value=i.value.replace(/\D/g,'');cells.forEach((c,n)=>{c.textContent=i.value[n]||'';c.className=n==i.value.length?'on':''});if(i.value.length==6)verify(i)};i.focus();
+const start=()=>{const end=Date.now()+60000;r.disabled=true;r.style.color='var(--mut)';const tick=()=>{const s=Math.ceil((end-Date.now())/1000);if(s>0)r.textContent=`Повторно изпращане на кода след ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;else{clearInterval(timer);r.textContent='Не получих код?';r.disabled=false;r.style.color='var(--blue)'}};tick();timer=setInterval(tick,500)};start();
+r.onclick=()=>{const v=sheet(`<button class="btn white">Проверка на самоличността чрез SMS</button><button class="btn ghost">Телефонно обаждане</button>`);v.querySelectorAll('button').forEach(b=>b.onclick=()=>{v.remove();start();toast('Тестова версия: не се изпраща код')})}}
+if(name=='account')$('#out').onclick=()=>{S.phone='';stack=['home'];render()};
+if(name=='pin'){let p='';const dots=app.querySelectorAll('.dots i');$('.pad').onclick=e=>{const k=e.target.dataset.k;if(!k)return;p=k=='x'?p.slice(0,-1):(p+k).slice(0,6);dots.forEach((d,n)=>d.className=n<p.length?'on':'');$('#del').style.visibility=p?'visible':'hidden';if(p.length==6){stack=['home','account'];render()}}}
+}
+app.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+if('back'in d)back();else if(d.go){if(d.go=='login')S.mode='phone';go(d.go)}else if(d.ask)confirmBox(...d.ask.split(':'));else if(d.msg)toast(d.msg);else if(t.id=='swap'){S.mode=S.mode=='phone'?'email':'phone';render()}});
+render();
+if(db)db.from('settings').select('value').eq('key','intro_video').maybeSingle().then(({data})=>{if(data?.value){videoUrl=data.value;if(stack.length==1)render()}});
+</script>
+</body>
+</html>
