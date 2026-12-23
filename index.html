@@ -166,6 +166,18 @@ input[type=range]{width:100%;accent-color:#fff}
 .faceid{position:absolute;inset:0;background:#000;z-index:15;overflow:hidden}.faceid video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
 .oval{position:absolute;left:14%;width:72%;top:17%;height:50%;border:4px solid #ff5c5c;border-radius:50%;box-shadow:0 0 0 999px #000b}
 .faceid .round{position:absolute;top:14px;left:18px;display:grid;place-items:center}.faceid p{position:absolute;left:20px;right:20px;bottom:12%;text-align:center;color:#fff;font-size:19px;font-weight:600}
+main.black{background:#000}
+.box,.sheet .box,.round,.group,.card,.item,.tabs,.acts i,.gray,.sheet .gray,select,.val,.mod,.tip{background:#ffffff0f;box-shadow:inset 0 0 0 1px #ffffff14;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.group .item{background:none;box-shadow:none;backdrop-filter:none}.sheet{background:#161618d9;backdrop-filter:blur(24px)}
+select option{background:#1c1c1e}.top .box{text-align:left}
+#hm{display:grid;grid-template-columns:1fr 1fr;gap:10px;flex:none}#hm:empty{display:none}#hm>p{grid-column:1/-1}
+#hm .mod{display:grid;gap:4px;align-content:start;cursor:pointer}#hm .wide{grid-column:1/-1}.moving{opacity:.6}
+.tools{display:flex;justify-content:space-between}.tools button{padding:2px 8px;color:var(--mut)}.grip{touch-action:none!important;cursor:grab}
+.spark{width:100%;height:40px;stroke:currentColor;fill:none}.spark polyline{fill:none}.mod svg polyline{fill:none}
+#found{display:grid;gap:10px}.hit{display:flex;justify-content:space-between;gap:12px;width:100%;text-align:left;border-radius:20px;padding:14px;background:#ffffff0f}
+.hit>span{display:grid;gap:4px;min-width:0}.hit strong{font-size:22px}.hit .r{justify-items:end;width:110px;flex:none}.hit img{width:36px;height:36px;border-radius:50%}
+.ci{position:relative;width:36px;height:36px;flex:none}.ci img{width:36px;height:36px}.ci .net{position:absolute;width:18px;height:18px;right:-4px;bottom:-2px;border:2px solid #000}
+.tabs{position:sticky;bottom:0;z-index:4;background:#141416ee}
 </style>
 </head>
 <body>
@@ -320,7 +332,7 @@ const KEYS=[['cap','Пазарна капитализация','market_cap'],['p
 const dirT=d=>d?'От високо към ниско':'От ниско към високо';
 S.key='cap';S.desc=true;let total=null;
 const score=c=>{if(S.key=='buy')return(c.price_change_percentage_24h>0?1:-1)*(c.total_volume||0);if(S.key=='sell')return(c.price_change_percentage_24h<0?1:-1)*(c.total_volume||0);return c[KEYS.find(k=>k[0]==S.key)[2]]||0};
-V.crypto=()=>`<main>${top_}<h1 class="sm">Всички Криптовалути</h1><label class="box thin">${ic(I.search)}<input id="cq" placeholder="Търсене"></label><div class="bar"><span>Криптовалути <b id="count">${total?total.toLocaleString('bg-BG'):'…'}</b></span><button id="sortBtn"></button></div><div id="coins" class="group"></div><button class="btn gray" id="more">Покажи още</button></main>`;
+V.crypto=()=>`<main class="black">${top_}<h1 class="sm">Всички Криптовалути</h1><label class="box thin">${ic(I.search)}<input id="cq" placeholder="Търсене"></label><div class="bar"><span>Криптовалути <b id="count">${total?total.toLocaleString('bg-BG'):'…'}</b></span><button id="sortBtn"></button></div><div id="coins" class="group"></div><button class="btn gray" id="more">Покажи още</button></main>`;
 function cryptoScreen(){const q=$('#cq'),box=$('#coins'),more=$('#more'),sb=$('#sortBtn');let wait;
 const draw=(ex=[])=>{sb.textContent=KEYS.find(k=>k[0]==S.key)[1]+(S.desc?' ↓':' ↑');const s=q.value.toLowerCase().trim(),l=coins.filter(c=>(c.name+' '+c.symbol).toLowerCase().includes(s)).sort((a,b)=>(score(b)-score(a))*(S.desc?1:-1)),ids=new Set(l.map(c=>c.id));box.innerHTML=l.concat(ex.filter(c=>!ids.has(c.id))).map(row).join('');more.hidden=!!s};
 const load=async()=>{if(busy)return;busy=true;more.textContent='Зареждане...';try{const d=await api(`coins/markets?vs_currency=${S.cur.toLowerCase()}&per_page=250&page=${page+1}`);page++;coins.push(...d);if(box.isConnected){draw();more.textContent='Покажи още'}}catch(e){more.textContent='Опитайте пак след минута'}busy=false};
@@ -437,7 +449,7 @@ I.assets='<path d="M5 9h14l1.500 11a1.500 1.500 0 0 1-1.500 1.500H5A1.500 1.500 
 I.candle='<path d="M7 3v4M7 17v4M17 3v2M17 15v5"/><rect x="4.500" y="7" width="5" height="10" rx="1"/><rect x="14.500" y="5" width="5" height="10" rx="1"/>';
 I.line='<path d="M3 17l5-6 4 3 8-9"/><path d="M3 21h18"/>';
 const cr=V.crypto;V.crypto=()=>cr().replace(top_,'<div class="stick">'+top_).replace('<div class="bar">','</div><div class="bar">');
-const cv=V.coin;V.coin=()=>cv().replace(top_,'<div class="stick">'+top_+'</div>');
+const cv0=V.coin;const cv=()=>cv0().replace('<main>','<main class="black">');V.coin=()=>cv().replace(top_,'<div class="stick">'+top_+'</div>');
 const BASE=['BTC Bitcoin','ETH Ethereum','USDT Tether','BNB BNB','SOL Solana','XRP XRP','USDC USDC','DOGE Dogecoin','ADA Cardano','TRX TRON'];
 V.wallet=()=>`<main>${top_}<h1 class="mid-t" translate="no">Balance</h1><h1 class="mid-t" id="wbal">…</h1><p>Валута за теглене</p><select id="wcoin" translate="no">${(coins.length?coins.map(c=>c.symbol.toUpperCase()+' '+c.name):BASE).map(c=>`<option>${esc(c)}</option>`).join('')}</select><p>Крипто адрес на валутата</p><label class="box"><input id="waddr" placeholder="Въведете адрес" autocomplete="off" autocapitalize="off" spellcheck="false" translate="no"></label><button class="btn white" id="wbtn">Теглене</button></main>`;
 const before=extra;extra=name=>{before(name);if(name!='wallet')return;$('#wbtn').onclick=()=>toast('Скоро');
@@ -453,11 +465,11 @@ V.email=()=>`<main>${head('Email Address')}<label class="box"><input id="em" typ
 V.emailcode=()=>{const[a,b]=S.newMail.split('@');return`<main>${top_}<h1 class="sm">Изпратихме ви код за потвърждение</h1><p translate="no">${esc(a[0])}••••@${esc(b)}</p><div class="code">${'<i></i>'.repeat(3)}<b>-</b>${'<i></i>'.repeat(3)}</div><div class="pad num">${[1,2,3,4,5,6,7,8,9,'',0,'⌫'].map(n=>n===''?'<span></span>':`<button data-n="${n}">${n}</button>`).join('')}</div><button class="link" id="nocode">Не сте получили код?</button></main>`};
 V.history=()=>`<main>${head('История на акаунта')}<div id="hist" class="group"></div></main>`;
 const sf=V.selfie;V.selfie=()=>sf().replace('<div class="tip">','<div class="card"><div class="tip">').replace('<button class="btn white">','</div><button class="btn white">');
-V.crypto=()=>`<main><div class="stick">${top_}<label class="box thin">${ic(I.search)}<input id="cq" placeholder="Търсене"></label></div><h1 class="sm">Всички Криптовалути</h1><div class="bar"><span>Криптовалути <b id="count">${total?total.toLocaleString('bg-BG'):'…'}</b></span><button id="sortBtn"></button></div><div id="coins" class="group"></div><button class="btn gray" id="more">Покажи още</button></main>`;
+V.crypto=()=>`<main class="black"><div class="stick">${top_}<label class="box thin">${ic(I.search)}<input id="cq" placeholder="Търсене"></label></div><h1 class="sm">Всички Криптовалути</h1><div class="bar"><span>Криптовалути <b id="count">${total?total.toLocaleString('bg-BG'):'…'}</b></span><button id="sortBtn"></button></div><div id="coins" class="group"></div><button class="btn gray" id="more">Покажи още</button></main>`;
 const ac=V.account;V.account=()=>ac().replace('<nav','<button class="addm" data-go="modules">+ Добавяне на динамичен модул</button><nav');
 V.modules=()=>`<main>${top_}<div id="mods"></div><select id="addc" aria-label="Добавяне на валута"><option value="">+ Добавяне на валута</option>${[['solana','SOL'],['ripple','XRP'],['binancecoin','BNB'],['dogecoin','DOGE'],['cardano','ADA'],['tron','TRX']].map(c=>`<option value="${c[0]}">${c[1]}</option>`).join('')}</select></main>`;
 async function drawMods(){const el=$('#mods');if(!el)return clearInterval(tick);try{const l=await api(`coins/markets?vs_currency=${S.cur.toLowerCase()}&sparkline=true&ids=${mods.join()}`);
-el.innerHTML=mods.map(id=>l.find(c=>c.id==id)).filter(Boolean).map(c=>{const h=c.sparkline_in_7d.price,lo=Math.min(...h),r=Math.max(...h)-lo||1,up=c.price_change_percentage_24h>=0,col=up?'#3ddc84':'#ff5c5c';return`<div class="mod" translate="no"><div class="bar"><b>${esc(c.symbol.toUpperCase())}</b><img src="${esc(c.image)}" alt=""></div><strong>${money(c.current_price)}</strong><span style="color:${col}">${up?'▲':'▼'} ${Math.abs(c.price_change_percentage_24h||0).toFixed(2)}%</span><svg viewBox="0 0 100 30" preserveAspectRatio="none" style="color:${col}"><polyline vector-effect="non-scaling-stroke" points="${h.map((v,i)=>i/(h.length-1)*100+','+(28-(v-lo)/r*26)).join(' ')}"/></svg></div>`}).join('')}catch(e){if(!el.children.length)el.innerHTML='<p>Данните не се заредиха. Нов опит след минута.</p>'}}
+el.innerHTML=mods.map(id=>l.find(c=>c.id==id)).filter(Boolean).map(c=>{const h=c.sparkline_in_7d.price,lo=Math.min(...h),r=Math.max(...h)-lo||1,up=c.price_change_percentage_24h>=0,col=up?'#3ddc84':'#ff5c5c';return`<div class="mod" translate="no" data-id="${esc(c.id)}"><div class="bar"><b>${esc(c.symbol.toUpperCase())}</b><img src="${esc(c.image)}" alt=""></div><strong>${money(c.current_price)}</strong><span style="color:${col}">${up?'▲':'▼'} ${Math.abs(c.price_change_percentage_24h||0).toFixed(2)}%</span><svg viewBox="0 0 100 30" preserveAspectRatio="none" style="color:${col}"><polyline vector-effect="non-scaling-stroke" points="${h.map((v,i)=>i/(h.length-1)*100+','+(28-(v-lo)/r*26)).join(' ')}"/></svg></div>`}).join('')}catch(e){if(!el.children.length)el.innerHTML='<p>Данните не се заредиха. Нов опит след минута.</p>'}}
 const LN='bg Български|gb:en English|de Deutsch|es Español|fr Français|it Italiano|gr:el Ελληνικά|ro Română|tr Türkçe|ru Русский|ua:uk Українська|pl Polski|pt Português|nl Nederlands|rs:sr Српски|mk Македонски|al:sq Shqip|cz:cs Čeština|hu Magyar|se:sv Svenska|dk:da Dansk|no Norsk|fi Suomi|cn:zh-CN 中文|jp:ja 日本語|kr:ko 한국어|in:hi हिन्दी|sa:ar العربية|il:iw עברית'.split('|').map(x=>{const i=x.indexOf(' '),[f,c]=x.slice(0,i).split(':');return{f:f.toUpperCase(),c:c||f,n:x.slice(i+1)}});
 const lk=V.look;V.look=()=>{const l=LN.find(x=>x.c==S.lang)||LN[0];return lk().replace(/<div class="chips lang"[\s\S]*?<\/div>/,`<button class="item" id="lang" translate="no">${flag(l.f)}<span style="flex:1">${l.n}</span></button>`)};
 function langs(){const v=document.createElement('div');v.className='full';v.setAttribute('translate','no');v.innerHTML=`<div class="row"><label class="box" style="flex:1">${ic(I.search)}<input id="lq" placeholder="Търсене"></label><button class="round" aria-label="Затвори">${ic(I.x)}</button></div><div class="list"></div>`;app.append(v);const q=v.querySelector('#lq'),L=v.querySelector('.list');
@@ -505,6 +517,32 @@ if(name=='tf'){let p='',busy=false;const cells=app.querySelectorAll('.code i');$
 const fail=()=>{toast('Грешен код');p='';cells.forEach(c=>c.textContent='');busy=false};busy=true;
 if(!S.tf.sms){if(p!='000000')return fail();S.tf.sms=p;return render()}
 const r=await rpc('login2',{p_phone:S.tf.phone,p_pin:S.tf.pin,p_sms:S.tf.sms,p_mail:p,p_device:dev,p_name:devName});if(r?.status=='ok'){S.tf=null;return enter(r.token)}fail()}}};
+let homeM=store.get('home')||[];const saveHome=()=>store.set('home',homeM);
+const spark=(c,col)=>{const h=c.sparkline_in_7d?.price||[],lo=Math.min(...h),r=Math.max(...h)-lo||1;return`<svg viewBox="0 0 100 30" preserveAspectRatio="none" style="color:${col}" class="spark"><polyline vector-effect="non-scaling-stroke" points="${h.map((v,i)=>i/(h.length-1)*100+','+(28-(v-lo)/r*26)).join(' ')}"/></svg>`};
+const chg=c=>{const v=c.price_change_percentage_24h||0,col=v<0?'#ff5c5c':'#3ddc84';return{col,html:`<span style="color:${col}">${v<0?'▼':'▲'} ${Math.abs(v).toFixed(2)}%</span>`}};
+const markets=ids=>api(`coins/markets?vs_currency=${S.cur.toLowerCase()}&sparkline=true&ids=${ids.join()}`);
+async function drawHome(){const el=$('#hm');if(!el||!el.closest('main:not(.over)')||app.querySelector('.over'))return;if(!homeM.length){el.innerHTML='';return}
+try{const l=await markets(homeM.map(m=>m.id));if(!el.isConnected)return;
+el.innerHTML=homeM.map(m=>{const c=l.find(c=>c.id==m.id);if(!c)return'';const g=chg(c);return`<div class="mod${m.wide?' wide':''}" data-id="${esc(m.id)}" translate="no"><div class="tools"><button class="grip" aria-label="Преместване">⠿</button><button class="size" aria-label="Размер">⤢</button><button class="del" aria-label="Премахване">✕</button></div><div class="bar"><b>${esc(c.symbol.toUpperCase())}</b><img src="${esc(c.image)}" alt=""></div><strong>${money(c.current_price)}</strong>${g.html}${spark(c,g.col)}</div>`}).join('')}catch(e){if(!el.children.length)el.innerHTML='<p>Модулите ще се заредят след малко.</p>'}}
+function homeEvents(){const el=$('#hm');let drag=null;
+el.onclick=e=>{const card=e.target.closest('.mod');if(!card)return;const id=card.dataset.id;
+if(e.target.closest('.del')){homeM=homeM.filter(m=>m.id!=id);saveHome();drawHome()}else if(e.target.closest('.size')){const m=homeM.find(m=>m.id==id);m.wide=!m.wide;saveHome();drawHome()}else if(!e.target.closest('.grip')){S.coin=id;go('coin')}};
+el.onpointerdown=e=>{if(!e.target.closest('.grip'))return;drag=e.target.closest('.mod');el.setPointerCapture(e.pointerId);drag.classList.add('moving')};
+el.onpointermove=e=>{if(!drag)return;const over=document.elementFromPoint(e.clientX,e.clientY)?.closest('#hm .mod');if(over&&over!=drag){const all=[...el.children];el.insertBefore(drag,all.indexOf(drag)<all.indexOf(over)?over.nextSibling:over)}};
+el.onpointerup=el.onpointercancel=()=>{if(!drag)return;drag.classList.remove('moving');drag=null;const order=[...el.children].map(n=>n.dataset.id);homeM.sort((a,b)=>order.indexOf(a.id)-order.indexOf(b.id));saveHome()}}
+const acc3=V.account;V.account=()=>acc3().replace(`<div class="box">${ic(I.search)}Търсене</div>`,`<button class="box" data-go="find">${ic(I.search)}Търсене</button>`).replace('<div id="tx" class="group"></div>','<div id="tx" class="group"></div><div id="hm"></div>');
+V.find=()=>`<main class="black"><div class="row"><label class="box" style="flex:1">${ic(I.search)}<input id="fq" placeholder="Търсене на криптовалута" autocomplete="off"></label><button class="round" data-back aria-label="Затвори">${ic(I.x)}</button></div><div id="found"></div></main>`;
+function findScreen(){const q=$('#fq'),box=$('#found');let wait,n=0;q.focus();
+q.oninput=()=>{clearTimeout(wait);const s=q.value.trim(),my=++n;if(!s){box.innerHTML='';return}box.innerHTML='<p>Търсене...</p>';
+wait=setTimeout(async()=>{try{const f=await api('search?query='+encodeURIComponent(s)),ids=f.coins.slice(0,6).map(c=>c.id),l=ids.length?await markets(ids):[];if(my!=n||!box.isConnected)return;
+box.innerHTML=ids.map(i=>l.find(c=>c.id==i)).filter(Boolean).map(c=>{const g=chg(c);return`<button class="hit" data-coin="${esc(c.id)}" translate="no"><span><b>${esc(c.symbol.toUpperCase())}-${esc(c.name)}</b><strong>${money(c.current_price)}</strong><small>${g.html} днес</small></span><span class="r"><img src="${esc(c.image)}" alt="">${spark(c,g.col)}</span></button>`}).join('')||'<p>Няма намерени криптовалути</p>'}catch(e){if(my==n)box.innerHTML='<p>Твърде много заявки. Опитайте след минута.</p>'}},600)};
+box.onclick=e=>{const b=e.target.closest('[data-coin]');if(b){S.coin=b.dataset.coin;go('coin')}}}
+const CG='https://assets.coingecko.com/coins/images/',IM={btc:CG+'1/small/bitcoin.png',eth:CG+'279/small/ethereum.png',sol:CG+'4128/small/solana.png',bnb:CG+'825/small/bnb-icon2_2x.png',usdt:CG+'325/small/Tether.png',trx:CG+'1094/small/tron-logo.png'};
+V.addmoney=()=>`<main class="black">${top_}<h1 class="sm">Добавяне на пари</h1><div class="group">${[['Bitcoin','btc'],['Ethereum','eth'],['Solana','sol'],['BNB Smart Chain','bnb'],['BEP20-USDT','usdt','bnb'],['TRC20-USDT','usdt','trx'],['ETH-USDT','usdt','eth']].map(([n,c,net])=>`<div class="item"><span class="ci" translate="no"><img src="${IM[c]}" alt="">${net?`<img class="net" src="${IM[net]}" alt="">`:''}</span><span class="nm" translate="no">${n}</span><span>›</span></div>`).join('')}</div></main>`;
+const step=extra;extra=name=>{step(name);
+if(name=='account'){const acts=$('.acts'),old=acts.onclick;acts.onclick=e=>e.target.closest('[data-a="add"]')?go('addmoney'):old(e);homeEvents();drawHome();clearInterval(tick);tick=setInterval(drawHome,60000)}
+if(name=='find')findScreen();
+if(name=='modules')$('#mods').onclick=e=>{const c=e.target.closest('[data-id]');if(!c)return;if(!homeM.some(m=>m.id==c.dataset.id)){homeM.push({id:c.dataset.id,wide:false});saveHome()}back()}};
 lock();
 render();
 if(db)db.from('settings').select('value').eq('key','intro_video').maybeSingle().then(({data})=>{if(data?.value){videoUrl=data.value;if(stack.length==1)render()}});
