@@ -18,7 +18,10 @@ button,input{font:inherit;color:inherit;border:0;outline:0}
 button{cursor:pointer;background:none}
 button:focus-visible{outline:2px solid var(--blue)}
 .btn{width:100%;padding:16px;border-radius:40px;font-weight:800;flex:none}
-.white{background:#fff;color:#000}.ghost{border:1px solid var(--line);background:#00000055}.blue{background:var(--blue)}.gray{background:#2a2a2e}
+.white{background:#fff;color:#000}
+.ghost{border:1px solid var(--line);background:#00000055}
+.blue{background:var(--blue)}
+.gray{background:#2a2a2e}
 .btn:disabled{opacity:.3;cursor:default}
 .round{width:46px;height:46px;border-radius:50%;background:var(--glass);font-size:22px;flex:none}
 .link{text-align:left;font-size:15px;font-weight:600;padding:6px 0;color:var(--blue)}
@@ -68,7 +71,8 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 .flag{width:26px;height:18px;border-radius:3px;object-fit:cover;background:none;display:block;flex:none}
 #cc{justify-content:center;padding:0 14px}
 .full{position:absolute;inset:0;background:#000;z-index:6;display:flex;flex-direction:column;gap:10px;padding:12px 18px 0}
-.full .row{align-items:center}.full .round{display:grid;place-items:center}
+.full .row{align-items:center}
+.full .round{display:grid;place-items:center}
 .list{flex:1;height:auto}
 .list button{display:grid;grid-template-columns:38px 56px 1fr;gap:12px;padding:15px 6px;align-items:center}
 .list .flag{width:38px;height:26px}
@@ -78,7 +82,8 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 .sheet .gray{background:#3a3a3c}
 .opt{display:flex;align-items:center;gap:14px;background:#2c2c2e;text-align:left}
 .code{position:relative;grid-template-columns:repeat(3,1fr) 14px repeat(3,1fr);align-items:center}
-.code i{border:0;background:#1c1c1e}.code b{text-align:center;color:var(--mut)}
+.code i{border:0;background:#1c1c1e}
+.code b{text-align:center;color:var(--mut)}
 .code:focus-within i.on{background:#3a3a3c}
 .or:before,.or:after{height:1px;border:0;background:var(--line)}
 #swap{display:flex;justify-content:center;align-items:center;gap:10px}
@@ -96,131 +101,232 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 .tabs{margin-top:auto;display:flex;justify-content:space-around;background:#1c1c1e;border-radius:40px;padding:8px;flex:none}
 .tabs button{width:58px;height:48px;border-radius:30px;display:grid;place-items:center;font-weight:800;font-size:18px}
 .tabs svg{width:26px;height:26px}
-.av{overflow:hidden;padding:0}.av img,.big img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.av{overflow:hidden;padding:0}
+.av img,.big img{width:100%;height:100%;object-fit:cover;border-radius:50%}
 .big{width:120px;height:120px;border-radius:50%;background:#ffffff1a;margin:0 auto;display:grid;place-items:center;cursor:pointer;flex:none;font-size:36px;font-weight:800}
-.big>span{grid-area:1/1;transition:opacity .4s}.big .cam,.big.c .ini{opacity:0}.big.c .cam{opacity:1}.big svg{width:40px;height:40px}
+.big>span{grid-area:1/1;transition:opacity .4s}
+.big .cam,.big.c .ini{opacity:0}
+.big.c .cam{opacity:1}
+.big svg{width:40px;height:40px}
 .mid-t{text-align:center;margin-top:-4px}
 .item{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#1c1c1e;border-radius:20px;padding:16px 18px;text-align:left;width:100%;flex:none}
 .item input{width:22px;height:22px;accent-color:var(--blue)}
 .item img{width:32px;height:32px;border-radius:50%}
-.nm{flex:1;min-width:0}.pr{text-align:right}small{display:block;color:var(--mut)}
+.nm{flex:1;min-width:0}
+.pr{text-align:right}
+small{display:block;color:var(--mut)}
 #coins{display:grid;gap:8px}
 .card{background:#1c1c1e;border-radius:20px;padding:16px;display:grid;gap:8px;flex:none}
 .card .box{background:#2c2c2e;min-width:0}
 [hidden]{display:none!important}
 .item input[type=checkbox]{appearance:none;width:51px;height:31px;border-radius:31px;background:#39393d;position:relative;cursor:pointer;transition:.25s;flex:none}
 .item input[type=checkbox]:after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 5px #0006;transition:.25s}
-.item input[type=checkbox]:checked{background:#34c759}.item input:checked:after{left:22px}
+.item input[type=checkbox]:checked{background:#34c759}
+.item input:checked:after{left:22px}
 select{background:#1c1c1e;color:#fff;border:0;border-radius:40px;padding:16px;font:inherit;width:100%}
 .val{background:#2c2c2e;border-radius:16px;padding:12px 16px;overflow-wrap:anywhere}
 .box.thin{height:42px;flex:none}
 .bar{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;font-size:14px;padding:4px 0}
 .group{background:#1c1c1e;border-radius:20px;overflow:hidden;flex:none;display:block}
-#coins.group{display:block}.group .item{background:none;border-radius:0}
+#coins.group{display:block}
+.group .item{background:none;border-radius:0}
 .logo{width:64px;height:64px;border-radius:50%}
 #chart{width:100%;height:220px;touch-action:none;margin:12px 0}
-.ranges{display:flex;justify-content:space-between;margin-bottom:18px}.ranges button{padding:7px 8px;border-radius:20px;font-size:13px}.ranges .on,.ranges #type{background:#2c2c2e}
+.ranges{display:flex;justify-content:space-between;margin-bottom:18px}
+.ranges button{padding:7px 8px;border-radius:20px;font-size:13px}
+.ranges .on,.ranges #type{background:#2c2c2e}
 .acts{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;font-size:12px;flex:none}
-.acts button{display:flex;flex-direction:column;align-items:center;gap:6px}.acts i{width:52px;height:52px;border-radius:50%;background:#1c1c1e;display:grid;place-items:center;font-style:normal;font-size:24px}
+.acts button{display:flex;flex-direction:column;align-items:center;gap:6px}
+.acts i{width:52px;height:52px;border-radius:50%;background:#1c1c1e;display:grid;place-items:center;font-style:normal;font-size:24px}
 html,body,button,input,select,main{touch-action:pan-x pan-y}
 input,select{font-size:max(16px,1em)}
 main{zoom:var(--z,1)}
 .pin .pad button,.pin .pad #del{border:1.5px solid #ffffff55;border-radius:50%}
-.err{position:absolute;inset:0;background:#000;z-index:20;display:flex;align-items:center;justify-content:center;text-align:center;padding:30px;font-size:22px}
-.err .round{position:absolute;top:16px;left:18px;display:grid;place-items:center}
 .glass .sheet{background:#1c1c1e99;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);gap:6px;padding:28px 24px}
 .glass .sheet>b{text-align:center;font-size:21px;margin-bottom:10px}
-.glass .bar{font-size:17px;padding:17px 0;border-bottom:1px solid #ffffff14}.glass .btn{margin-top:14px}
-.dev{display:flex;gap:14px;align-items:center}.dev>div{flex:1;min-width:0}.dev>svg{width:36px;height:36px}
-.dev .end{flex:none;display:grid;justify-items:end;gap:8px}.dev .round{width:34px;height:34px;display:grid;place-items:center}
+.glass .bar{font-size:17px;padding:17px 0;border-bottom:1px solid #ffffff14}
+.glass .btn{margin-top:14px}
+.dev{display:flex;gap:14px;align-items:center}
+.dev>div{flex:1;min-width:0}
+.dev>svg{width:36px;height:36px}
+.dev .end{flex:none;display:grid;justify-items:end;gap:8px}
+.dev .round{width:34px;height:34px;display:grid;place-items:center}
 .under{position:absolute;inset:0;opacity:.55;pointer-events:none}
 .over{position:absolute;inset:0;background:#0006;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-.roll{position:relative;overflow:hidden;border:0}.roll>span{grid-area:1/1;width:100%;height:100%;display:grid;place-items:center;transition:transform .5s,opacity .5s}
-.roll .b{transform:translateX(100%);opacity:0}.roll.c .b{transform:none;opacity:1}.roll.c .a{transform:translateX(-100%);opacity:0}
-.over .group{background:#1c1c1ecc}
+.roll{position:relative;overflow:hidden;border:0}
+.roll>span{grid-area:1/1;width:100%;height:100%;display:grid;place-items:center;transition:transform .5s,opacity .5s}
+.roll .b{transform:translateX(100%);opacity:0}
+.roll.c .b{transform:none;opacity:1}
+.roll.c .a{transform:translateX(-100%);opacity:0}
+.over .group{background:#ffffff0d;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
 .mi{display:flex;align-items:center;gap:14px;width:100%;padding:16px 18px;text-align:left}
-.shots{display:flex;gap:10px;overflow-x:auto}.shots button{flex:none;width:104px;height:104px;border-radius:18px;overflow:hidden;background:#2c2c2e;position:relative;border:2px solid transparent}
-.shots .sel{border-color:#fff}.shots img,.shots video{width:100%;height:100%;object-fit:cover}.shots video{transform:scaleX(-1)}
+.shots{display:flex;gap:10px;overflow-x:auto}
+.shots button{flex:none;width:104px;height:104px;border-radius:18px;overflow:hidden;background:#2c2c2e;position:relative;border:2px solid transparent}
+.shots .sel{border-color:#fff}
+.shots img,.shots video{width:100%;height:100%;object-fit:cover}
+.shots video{transform:scaleX(-1)}
 .shots svg{position:absolute;left:36px;top:36px;width:30px;height:30px}
-.chips{display:flex;flex-wrap:wrap;gap:10px}.chips button{width:64px;height:64px;border-radius:50%;background:#1c1c1e;font-size:20px}
-.chips .on{background:#55555c}.chips small{font-size:10px}.chips.lang button{width:auto;height:auto;border-radius:30px;padding:10px 16px;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips button{width:64px;height:64px;border-radius:50%;background:#1c1c1e;font-size:20px}
+.chips .on{background:#55555c}
+.chips small{font-size:10px}
+.chips.lang button{width:auto;height:auto;border-radius:30px;padding:10px 16px;font-size:14px}
 input[type=range]{width:100%;accent-color:#fff}
-#gt,.goog-te-banner-frame,body>.skiptranslate{display:none!important}body{top:0!important}
-.acts i svg{width:25px;height:25px}.acts button:first-child i svg{width:32px;height:32px;stroke-width:2.2}
+#gt,.goog-te-banner-frame,body>.skiptranslate{display:none!important}
+body{top:0!important}
+.acts i svg{width:25px;height:25px}
+.acts button:first-child i svg{width:32px;height:32px;stroke-width:2.2}
 .stick{position:sticky;top:-10px;z-index:3;background:#000;margin-top:-10px;padding:10px 0;display:flex;flex-direction:column;gap:12px;flex:none}
 .stick .round{display:grid;place-items:center}
-.veil.glass{background:#0004}.glass .sheet{background:#1c1c1e80;border:0}
-.glass .sheet>b{font-size:18px}.glass .bar{font-size:14.5px;border:0;outline:0;padding:15px 0;min-height:50px}
+.veil.glass{background:#0004}
+.glass .sheet{background:#1c1c1e80;border:0}
+.glass .sheet>b{font-size:18px}
+.glass .bar{font-size:14.5px;border:0;outline:0;padding:15px 0;min-height:50px}
 .cname{color:#fff;font-size:20px;font-weight:800}
-.sh{font-size:18px}.stats .item{font-size:13px;padding:12px 16px}
-.toast{top:14px;color:#000;font-weight:700}.toast.good{background:#3ddc84}.toast.bad{background:#ff5c5c}
-.stick{flex-direction:row;align-items:center;background:none}.stick .box{flex:1;background:#1c1c1e80;backdrop-filter:blur(12px)}.stick .round{background:#1c1c1e99;flex:none}
-.acts{margin-top:75px}.addm{margin-top:auto;border:1px solid var(--line);background:#ffffff0d;border-radius:30px;padding:14px;flex:none}.addm+.tabs{margin-top:0}
-.pin .pad button{background:#ffffff12}.pin .big{font-size:34px;font-weight:800}
-.big{position:relative;border:0}.badge{position:absolute;right:0;bottom:0;background:#333;border-radius:50%;padding:7px}.badge svg{width:20px;height:20px}
+.sh{font-size:18px}
+.stats .item{font-size:13px;padding:12px 16px}
+.toast{top:14px;color:#000;font-weight:700}
+.toast.good{background:#3ddc84}
+.toast.bad{background:#ff5c5c}
+.stick{flex-direction:row;align-items:center;background:none}
+.stick .box{flex:1;background:#1c1c1e80;backdrop-filter:blur(12px)}
+.stick .round{background:#1c1c1e99;flex:none}
+.acts{margin-top:75px}
+.addm{margin-top:auto;border:1px solid var(--line);background:#ffffff0d;border-radius:30px;padding:14px;flex:none}
+.addm+.tabs{margin-top:0}
+.pin .pad button{background:#ffffff12}
+.pin .big{font-size:34px;font-weight:800}
+.big{position:relative;border:0}
+.badge{position:absolute;right:0;bottom:0;background:#333;border-radius:50%;padding:7px}
+.badge svg{width:20px;height:20px}
 .chips:not(.lang){display:grid;grid-template-columns:repeat(4,1fr);justify-items:center}
-.pad.num{display:grid;grid-template-columns:repeat(3,70px);justify-content:center;gap:14px 28px;margin-top:auto}.num button{height:70px;border-radius:50%;border:1px solid #ffffff55;font-size:26px}
+.pad.num{display:grid;grid-template-columns:repeat(3,70px);justify-content:center;gap:14px 28px;margin-top:auto}
+.num button{height:70px;border-radius:50%;border:1px solid #ffffff55;font-size:26px}
 #tip{grid-template-columns:1fr auto;font-size:13px;gap:4px}
-#mods{display:grid;grid-template-columns:1fr 1fr;gap:10px}.mod{background:#1c1c1ecc;border-radius:20px;padding:12px;display:grid;gap:6px;min-width:0}.mod img{width:24px;height:24px}.mod strong{font-size:19px;overflow-wrap:anywhere}.mod svg{width:100%;height:50px;stroke:currentColor}
-.sw{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.sw button{aspect-ratio:3/4;border-radius:16px}
-.faceid{position:absolute;inset:0;background:#000;z-index:15;overflow:hidden}.faceid video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+#mods{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mod{background:#1c1c1ecc;border-radius:20px;padding:12px;display:grid;gap:6px;min-width:0}
+.mod img{width:24px;height:24px}
+.mod strong{font-size:19px;overflow-wrap:anywhere}
+.mod svg{width:100%;height:50px;stroke:currentColor}
+.sw{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.sw button{aspect-ratio:3/4;border-radius:16px}
+.faceid{position:absolute;inset:0;background:#000;z-index:15;overflow:hidden}
+.faceid video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
 .oval{position:absolute;left:14%;width:72%;top:17%;height:50%;border:4px solid #ff5c5c;border-radius:50%;box-shadow:0 0 0 999px #000b}
-.faceid .round{position:absolute;top:14px;left:18px;display:grid;place-items:center}.faceid p{position:absolute;left:20px;right:20px;bottom:12%;text-align:center;color:#fff;font-size:19px;font-weight:600}
+.faceid .round{position:absolute;top:14px;left:18px;display:grid;place-items:center}
+.faceid p{position:absolute;left:20px;right:20px;bottom:12%;text-align:center;color:#fff;font-size:19px;font-weight:600}
 main.black{background:#000}
 .box,.sheet .box,.round,.group,.card,.item,.tabs,.acts i,.gray,.sheet .gray,select,.val,.mod,.tip{background:#ffffff0f;box-shadow:inset 0 0 0 1px #ffffff14;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-.group .item{background:none;box-shadow:none;backdrop-filter:none}.sheet{background:#161618d9;backdrop-filter:blur(24px)}
-select option{background:#1c1c1e}.top .box{text-align:left}
-#hm{display:grid;grid-template-columns:1fr 1fr;gap:10px;flex:none}#hm:empty{display:none}#hm>p{grid-column:1/-1}
-#hm .mod{display:grid;gap:4px;align-content:start;cursor:pointer}#hm .wide{grid-column:1/-1}.moving{opacity:.6}
-.tools{display:flex;justify-content:space-between}.tools button{padding:2px 8px;color:var(--mut)}.grip{touch-action:none!important;cursor:grab}
-.spark{width:100%;height:40px;stroke:currentColor;fill:none}.spark polyline{fill:none}.mod svg polyline{fill:none}
-#found{display:grid;gap:10px}.hit{display:flex;justify-content:space-between;gap:12px;width:100%;text-align:left;border-radius:20px;padding:14px;background:#ffffff0f}
-.hit>span{display:grid;gap:4px;min-width:0}.hit strong{font-size:22px}.hit .r{justify-items:end;width:110px;flex:none}.hit img{width:36px;height:36px;border-radius:50%}
-.ci{position:relative;width:36px;height:36px;flex:none}.ci img{width:36px;height:36px}.ci .net{position:absolute;width:18px;height:18px;right:-4px;bottom:-2px;border:2px solid #000}
+.group .item{background:none;box-shadow:none;backdrop-filter:none}
+.sheet{background:#161618d9;backdrop-filter:blur(24px)}
+select option{background:#1c1c1e}
+.top .box{text-align:left}
+#hm{display:grid;grid-template-columns:1fr 1fr;gap:10px;flex:none}
+#hm:empty{display:none}
+#hm>p{grid-column:1/-1}
+#hm .mod{display:grid;gap:4px;align-content:start;cursor:pointer}
+#hm .wide{grid-column:1/-1}
+.moving{opacity:.6}
+.spark{width:100%;height:40px;stroke:currentColor;fill:none}
+.spark polyline{fill:none}
+.mod svg polyline{fill:none}
+#found{display:grid;gap:10px}
+.hit{display:flex;justify-content:space-between;gap:12px;width:100%;text-align:left;border-radius:20px;padding:14px;background:#ffffff0f}
+.hit>span{display:grid;gap:4px;min-width:0}
+.hit strong{font-size:22px}
+.hit .r{justify-items:end;width:110px;flex:none}
+.hit img{width:36px;height:36px;border-radius:50%}
+.ci{position:relative;width:36px;height:36px;flex:none}
+.ci img{width:36px;height:36px}
+.ci .net{position:absolute;width:18px;height:18px;right:-4px;bottom:-2px;border:2px solid #000}
 .tabs{position:sticky;bottom:0;z-index:4;background:#141416ee}
-body{background:transparent!important}#bgv{position:fixed;inset:0;margin:auto;width:100%;max-width:430px;height:100%;object-fit:cover;z-index:-1;opacity:.5}
-.cry .chead{position:sticky;top:-10px;z-index:4;margin-top:-10px;padding:10px 0;display:flex;flex-direction:column;gap:12px;flex:none;background:linear-gradient(#000 45%,#0000)}
-.chead .top{min-height:46px}.chead .mini{opacity:0;transition:.2s;font-size:17px}.cry.small .mini{opacity:1}.cry.small .chead h1{display:none}
-.chead .round,.box.glassy,.stick .round{background:#ffffff24;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}.chead .round{display:grid;place-items:center}.box.glassy{flex:none}
-#clr{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#ffffff26}#clr svg{width:16px;height:16px}
-#none{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;min-height:45vh;overflow-wrap:anywhere}#none svg{width:88px;height:88px;stroke-width:1.2;color:#777}
-.item img{width:38px;height:38px}.item.fav .nm:after{content:" ★";color:#ffd60a}
-.stick{justify-content:space-between}.star{display:grid;place-items:center}.star.on{color:#ffd60a}.star.on svg{fill:currentColor}
-#chart{background-image:linear-gradient(#ffffff12 1px,transparent 1px),linear-gradient(90deg,#ffffff12 1px,transparent 1px);background-size:100% 25%,16.66% 100%}
-#chart.draw>*{animation:reveal 1.1s ease-out}@keyframes reveal{from{clip-path:inset(-20% 100% -20% 0)}to{clip-path:inset(-20% 0 -20% 0)}}
-#mods .mod{cursor:pointer}#mods .wide{grid-column:1/-1}#mods .mod:not(.wide){aspect-ratio:1;align-content:space-between}
-#hm,#hm *{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}#hm .mod{position:relative}.rz{display:none}
-#hm.edit .mod{touch-action:none;animation:jig .3s infinite alternate ease-in-out}#hm.edit .mod:nth-child(2n){animation-delay:-.15s}
+body{background:transparent!important}
+#bgv{position:fixed;inset:0;margin:auto;width:100%;max-width:430px;height:100%;object-fit:cover;z-index:-1;opacity:.5}
+.cry.small .mini{opacity:1}
+.box.glassy,.stick .round{background:#ffffff24;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.box.glassy{flex:none}
+#clr{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#ffffff26}
+#clr svg{width:16px;height:16px}
+#none{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;min-height:45vh;overflow-wrap:anywhere}
+#none svg{width:88px;height:88px;stroke-width:1.2;color:#777}
+.item img{width:38px;height:38px}
+.item.fav .nm:after{content:" ★";color:#fff}
+.stick{justify-content:space-between}
+.star{display:grid;place-items:center}
+.star.on{color:#fff}
+.star.on svg{fill:currentColor}
+#chart.draw>*{animation:reveal 1.1s ease-out}
+@keyframes reveal{from{clip-path:inset(-20% 100% -20% 0)}to{clip-path:inset(-20% 0 -20% 0)}}
+#mods .mod{cursor:pointer}
+#mods .wide{grid-column:1/-1}
+#mods .mod:not(.wide){aspect-ratio:1;align-content:space-between}
+#hm,#hm *{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#hm .mod{position:relative}
+.rz{display:none}
+#hm.edit .mod{touch-action:none;animation:jig .3s infinite alternate ease-in-out}
+#hm.edit .mod:nth-child(2n){animation-delay:-.15s}
 #hm.edit .rz{display:block;position:absolute;right:0;bottom:0;width:34px;height:34px;border-right:4px solid #fff;border-bottom:4px solid #fff;border-radius:0 0 20px 0}
 @keyframes jig{from{transform:rotate(-.7deg)}to{transform:rotate(.7deg)}}
-.chead .top{position:relative}.chead .mini{position:absolute;left:50%;top:50%;translate:-50% -50%;white-space:nowrap;font-size:16px}
-.cry .chead h1,.cry.small .chead h1{display:block;font-size:min(30px,7.4vw);white-space:nowrap;margin:0;max-height:44px;overflow:hidden;transition:max-height .25s,opacity .2s,margin .25s}
-.cry.small .chead h1{max-height:0;opacity:0;margin-bottom:-12px}
-.stickrow{position:sticky;top:0;z-index:4;align-items:center;flex:none}.stickrow .round{display:grid;place-items:center;background:#ffffff24}.stickrow .box{min-width:0;background:#222}
-#sclr{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#ffffff26}#sclr svg{width:16px;height:16px}
+.stickrow{position:sticky;top:0;z-index:4;align-items:center;flex:none}
+.stickrow .round{display:grid;place-items:center;background:#ffffff24}
+.stickrow .box{min-width:0;background:#ffffff1a}
+#sclr{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#ffffff26}
+#sclr svg{width:16px;height:16px}
 #found2{display:block}
-#bgv{position:fixed;inset:0;width:100vw;max-width:none;height:100%;opacity:1;z-index:-1}#bgv:after{content:"";position:absolute;inset:0;background:#0003}#bgv video{width:100%;height:100%;object-fit:cover}
+#bgv{position:fixed;inset:0;width:100vw;max-width:none;height:100%;opacity:1;z-index:-1}
+#bgv:after{content:"";position:absolute;inset:0;background:#0003}
+#bgv video{width:100%;height:100%;object-fit:cover}
 .moving{animation:none!important;pointer-events:none;z-index:5;opacity:.85}
-.thead{display:flex;align-items:center;justify-content:center;position:relative;min-height:46px;flex:none}.thead .round{position:absolute;left:0;display:grid;place-items:center}.thead h1{margin:0;font-size:22px}
-.tabs2{display:flex;gap:8px;overflow-x:auto;flex:none}.tabs2 button{flex:none;padding:10px 18px;border-radius:30px;background:#ffffff14}.tabs2 .on{background:#fff;color:#000}
-.sw.big3{grid-template-columns:repeat(3,1fr);flex:none}.sw.big3 button{aspect-ratio:9/16;overflow:hidden;font-size:34px;border:1px solid #ffffff22}.sw video{width:100%;height:100%;object-fit:cover}
-.sheet{background:#161618f7}.glass .sheet{background:#1c1c1eeb;touch-action:none}
+.thead{display:flex;align-items:center;justify-content:center;position:relative;min-height:46px;flex:none}
+.thead .round{position:absolute;left:0;display:grid;place-items:center}
+.thead h1{margin:0;font-size:22px}
+.tabs2{display:flex;gap:8px;overflow-x:auto;flex:none}
+.tabs2 button{flex:none;padding:10px 18px;border-radius:30px;background:#ffffff14}
+.tabs2 .on{background:#fff;color:#000}
+.sw.big3{grid-template-columns:repeat(3,1fr);flex:none}
+.sw.big3 button{aspect-ratio:9/16;overflow:hidden;font-size:34px;border:1px solid #ffffff22}
+.sw video{width:100%;height:100%;object-fit:cover}
+.sheet{background:#161618f7}
+.glass .sheet{background:#1c1c1e73;touch-action:none}
 .grab{display:block;width:44px;height:5px;border-radius:5px;background:#ffffff66;margin:-14px auto 8px}
-.home2{overflow:hidden!important;padding-bottom:12px}.scroll{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:14px;scrollbar-width:none}.scroll>*{flex:none}.home2 .top{flex:none}
-.dock{flex:none;display:flex;flex-direction:column;gap:10px}.dock .tabs{position:static;margin:0;background:#1c1c1e}.dock .addm{margin:0;background:#141416}
-.cry .ctop{position:sticky;top:-10px;z-index:6;margin-top:-10px;padding:10px 0;background:#000;flex:none;display:flex;min-height:66px}.ctop .round{display:grid;place-items:center;background:#ffffff24}
-.cry .mini{position:absolute;left:50%;top:50%;font-size:16px;white-space:nowrap;opacity:var(--p,0);translate:-50% calc(-50% + (1 - var(--p,0))*16px)}
+.home2{overflow:hidden!important;padding-bottom:12px}
+.scroll{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:14px;scrollbar-width:none}
+.scroll>*{flex:none}
+.home2 .top{flex:none}
+.dock{flex:none;display:flex;flex-direction:column;gap:10px}
+.dock .tabs{position:static;margin:0;background:#1c1c1e}
+.dock .addm{margin:0;background:#141416}
+.cry .ctop{position:sticky;top:-10px;z-index:6;margin-top:-10px;padding:10px 0;flex:none;display:flex;min-height:66px;pointer-events:none}
+.ctop>*{pointer-events:auto}
+.ctop .round{display:grid;place-items:center;background:#ffffff1a;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.cry .mini{position:absolute;left:50%;top:50%;font-size:16px;white-space:nowrap;opacity:var(--p,0);translate:-50% calc(-50% + (1 - var(--p,0))*16px);background:#000a;border-radius:20px;padding:7px 14px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);pointer-events:none}
 .ctitle{font-size:min(30px,7.4vw);white-space:nowrap;margin:0;flex:none;opacity:calc(1 - var(--p,0));scale:calc(1 - var(--p,0)*.15)}
-.csbar{position:sticky;top:56px;z-index:5;background:#000;padding:4px 0 8px;flex:none}.csbar .box{width:100%;height:46px}
-.stickrow{background:#000}.stickrow .box{height:42px}.stickrow~#none{justify-content:flex-start;padding-top:48px;min-height:0;flex:none}
-.upg{position:absolute;right:16px;top:112px;background:#fff;color:#000;border-radius:30px;padding:8px 12px;font-size:13px;font-weight:700}
-.nocard{text-align:center;margin-top:60px}.crow{display:flex;gap:12px;overflow-x:auto;flex:none}
-.cthumb{display:grid;gap:6px;width:210px;flex:none;text-align:left}.cthumb.wide{width:100%}
+.csbar{position:sticky;top:56px;z-index:5;padding:4px 0 8px;flex:none}
+.csbar .box{width:100%;height:46px;background:#ffffff1a}
+.stickrow .box{height:42px}
+.stickrow~#none{justify-content:flex-start;padding-top:48px;min-height:0;flex:none}
+.upg{position:absolute;right:22px;top:15px;background:#ffffff1a;border:1px solid #ffffff30;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#fff;border-radius:30px;padding:8px 12px;font-size:13px;font-weight:700}
+.nocard{text-align:center;margin-top:60px}
+.crow{display:flex;gap:12px;overflow-x:auto;flex:none}
+.cthumb{display:grid;gap:6px;width:210px;flex:none;text-align:left}
+.cthumb.wide{width:100%}
 .cthumb img,.cthumb .blank,.flip img,.flip .blank{width:100%;aspect-ratio:1.586;object-fit:cover;border-radius:16px;display:block}
-.blank{position:relative;padding:14px;text-align:left;background:linear-gradient(135deg,#2f7bff,#0b2464)}.blank>span{position:absolute;right:14px;bottom:12px;font-weight:700}.blank i{position:absolute;left:0;right:0;top:20%;height:18%;background:#000a}
-.blank.Premium{background:linear-gradient(135deg,#8a5cff,#25104f)}.blank.Metal{background:linear-gradient(135deg,#aeb3bd,#3b3e46)}.blank.Ultra{background:linear-gradient(135deg,#3a3120,#000);box-shadow:inset 0 0 0 1px #d8b45a}
-.flip{width:100%;perspective:1100px;flex:none;margin:12px 0}.flip .inner{display:grid;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.3,.7,.2,1)}.flip .inner>span{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden}.flip .rear{transform:rotateY(180deg)}.flip.f .inner{transform:rotateY(180deg)}
+.blank{position:relative;padding:14px;text-align:left;background:linear-gradient(135deg,#2f7bff,#0b2464)}
+.blank>span{position:absolute;right:14px;bottom:12px;font-weight:700}
+.blank i{position:absolute;left:0;right:0;top:20%;height:18%;background:#000a}
+.blank.Premium{background:linear-gradient(135deg,#8a5cff,#25104f)}
+.blank.Metal{background:linear-gradient(135deg,#aeb3bd,#3b3e46)}
+.blank.Ultra{background:linear-gradient(135deg,#3a3120,#000);box-shadow:inset 0 0 0 1px #d8b45a}
+.flip{width:100%;perspective:1100px;flex:none;margin:12px 0}
+.flip .inner{display:grid;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.3,.7,.2,1)}
+.flip .inner>span{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.flip .rear{transform:rotateY(180deg)}
+.flip.f .inner{transform:rotateY(180deg)}
 .over .badge{width:36px;height:36px;padding:0;display:grid;place-items:center;align-self:auto;top:auto}
+.dock{margin:0 -22px -12px;padding:8px 22px 12px;background:#000}
+body:not(.bg) #bgv{display:none}
+#bgv{bottom:env(safe-area-inset-bottom,0px);height:auto}
+#chart{overflow:visible}
 </style>
 </head>
 <body>
@@ -263,10 +369,8 @@ login:()=>`<main>${top_}<h1 class="sm">Добре дошли отново</h1><p
 lostPhone:()=>`<main>${top_}<h1>Въведете телефонния си номер</h1><p>Уверете се, че това е номерът, който използвате за акаунта в AI Trading, до който сте загубили достъп.</p>${phone()}<button class="btn white" id="next" data-ask="phone:pin">Потвърждение</button></main>`,
 lostMail:()=>`<main>${top_}<h1>Въведете имейла си</h1><p>Въведете имейла, който използвате за акаунта си в AI Trading. Можете да възстановите достъпа само ако имейлът ви е потвърден.</p>${mail()}<button class="btn white" id="next" data-ask="email:pin">Продължаване</button></main>`,
 otp:()=>`<main>${top_}<h1>Check your Messages</h1><p>Please enter the code sent to ${mask()}</p><label class="code">${'<i></i>'.repeat(3)}<b>-</b>${'<i></i>'.repeat(3)}<input class="hide" id="code" inputmode="numeric" maxlength="6" autocomplete="one-time-code" aria-label="Код"></label><button class="link" id="resend" disabled></button></main>`,
-account:()=>`<main><div class="top"><button class="round" aria-label="Профил">${ic(I.user)}</button><div class="box">${ic(I.search)}Търсене</div><button class="round" aria-label="Статистика">${ic(I.bars)}</button><button class="round" aria-label="Карти">${ic(I.card)}</button></div><nav class="tabs"><button>AI</button><button aria-label="Крипто">${ic(I.coin)}</button><button aria-label="Документи">${ic(I.doc)}</button><button data-go="wallet" aria-label="Портфейл">${ic(I.wallet)}</button></nav></main>`,
-selfie:()=>`<main>${top_}<h1 class="sm">Потвърдете самоличността си с бърза снимка</h1><div class="frame">${ic(I.user)}</div><div class="tip">Поддържайте неутрално изражение и избягвайте да се усмихвате</div><div class="note">${ic(I.nocam)}<p>Няма да е вашата профилна снимка</p></div><div class="note">${ic(I.shield)}<p>Снимката ви е защитена и използвана само за целите на проверката</p></div><button class="btn white">Продължаване</button></main>`,
+selfie:()=>`<main>${top_}<h1 class="sm">Потвърдете самоличността си с бърза снимка</h1><div class="frame">${ic(I.user)}</div><div class="tip">Поддържайте неутрално изражение и избягвайте да се усмихвате</div><div class="note">${ic(I.nocam)}<p>Няма да е вашата профилна снимка</p></div><div class="note">${ic(I.shield)}<p>Снимката ви е защитена и използвана само за целите на проверката</p></div><button class="btn white">Направете снимка</button></main>`,
 pin:()=>`<main class="pin">${top_}<h1>Въведете паролата</h1><div class="dots">${'<i></i>'.repeat(6)}</div><div class="pad">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-k="${n}">${n}</button>`).join('')}<span></span><button data-k="0">0</button><button data-k="x" id="del" style="visibility:hidden" aria-label="Изтриване">⌫</button></div><button class="link" data-go="selfie">Забравен PIN код</button></main>`};
-function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;app.append(d);setTimeout(()=>d.remove(),2500)}
 function sheet(html){const v=document.createElement('div');v.className='veil';v.innerHTML=`<div class="sheet">${html}</div>`;v.onclick=e=>{if(e.target==v)v.remove()};app.append(v);return v}
 function countries(){const v=document.createElement('div');v.className='full';v.innerHTML=`<div class="row"><label class="box" style="flex:1">${ic(I.search)}<input id="q" placeholder="Търсене по държава или код"></label><button class="round" id="close" aria-label="Затвори">${ic(I.x)}</button></div><div class="list"></div>`;app.append(v);v.querySelector('#close').onclick=()=>v.remove();
 const q=v.querySelector('#q'),l=v.querySelector('.list');
@@ -278,7 +382,7 @@ async function verify(i){i.disabled=true;const res=await rpc('check_code',{p_pho
 if(res=='ok'){S.reg={};S.code=i.value;S.mode='phone';stack=['home','register'];render()}
 else if(res=='exists'){S.mode='phone';S.pinMode='login';stack=['home','login'];render();toast('Този номер вече има акаунт')}
 else{if(res)toast('Грешен код');i.disabled=false;i.value='';i.oninput();i.focus()}}
-function render(){clearInterval(timer);const name=stack[stack.length-1];app.innerHTML=V[name]();
+function render(){clearInterval(timer);const name=stack[stack.length-1];app.innerHTML=V[name]();document.body.classList.toggle('bg',['account','profile','pin','theme'].includes(name));
 const vid=$('video');if(vid){vid.muted=true;vid.play().catch(()=>{})}
 const next=$('#next'),tel=$('#tel'),ml=$('#mail');
 if(tel){const f=()=>{tel.value=S.phone=tel.value.replace(/\D/g,'');next.disabled=S.phone.length<7};tel.oninput=f;f();$('#cc').onclick=countries}
@@ -287,7 +391,6 @@ if(name=='otp'){const i=$('#code'),cells=app.querySelectorAll('.code i'),r=$('#r
 i.oninput=()=>{i.value=i.value.replace(/\D/g,'');cells.forEach((c,n)=>{c.textContent=i.value[n]||'';c.className=n==i.value.length?'on':''});if(i.value.length==6)verify(i)};i.focus();
 const start=()=>{const end=Date.now()+60000;r.disabled=true;r.style.color='var(--mut)';const tick=()=>{const s=Math.ceil((end-Date.now())/1000);if(s>0)r.textContent=`Повторно изпращане на кода след ${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;else{clearInterval(timer);r.textContent='Не получих код?';r.disabled=false;r.style.color='var(--blue)'}};tick();timer=setInterval(tick,500)};start();
 r.onclick=()=>{const v=sheet(`<b style="text-align:center">Проверка на самоличността чрез</b><button class="btn opt">${ic(I.sms)}SMS</button><button class="btn opt">${ic(I.phone)}Телефонно обаждане</button>`);v.querySelectorAll('button').forEach(b=>b.onclick=()=>{v.remove();start();toast('Тестова версия: не се изпраща код')})}}
-
 if(name=='pin')pinScreen();
 extra(name);
 }
@@ -300,38 +403,19 @@ const P=()=>S.me?.profile||{};
 const initials=()=>(P().name||'').trim().split(/\s+/).map(w=>w[0]||'').slice(0,2).join('').toUpperCase()||'AI';
 const face=()=>P().photo?`<img src="${esc(P().photo)}" alt="">`:ic(I.user);
 async function loadMe(){const m=await rpc('me',{p_token:S.token});if(m){S.me=m;return true}return false}
-async function enter(token,msg){S.token=token;if(await loadMe()){stack=['home','account'];render();if(msg)toast(msg)}}
 async function save(data){const m=await rpc('save_profile',{p_token:S.token,p_data:data});if(m===true){Object.assign(S.me.profile,data);return true}return false}
 const head=t=>`${top_}<h1 class="sm">${t}</h1>`;
 const item=(go,t)=>`<button class="item" data-go="${go}">${t}<span>›</span></button>`;
-const field=(k,l,type='text')=>`<p>${l}</p><label class="box"><input data-f="${k}" type="${type}" value="${esc(P()[k]||'')}"></label>`;
 const sw=(k,l)=>`<label class="item">${l}<input type="checkbox" data-sw="${k}" ${P()[k]?'checked':''}></label>`;
 Object.assign(V,{
 account:()=>`<main><div class="top"><button class="round av" data-go="profile" aria-label="Профил">${face()}</button><div class="box">${ic(I.search)}Търсене</div><button class="round" aria-label="Статистика">${ic(I.bars)}</button><button class="round" aria-label="Карти">${ic(I.card)}</button></div><div style="text-align:center;margin-top:30px"><p>Баланс</p><h1>${P().hideBalance?'••••':'0,00 €'}</h1></div><nav class="tabs"><button>AI</button><button data-go="crypto" aria-label="Криптовалути">${ic(I.coin)}</button><button aria-label="Документи">${ic(I.doc)}</button><button data-go="wallet" aria-label="Портфейл">${ic(I.wallet)}</button></nav></main>`,
-profile:()=>`<main><button class="round" data-back aria-label="Затвори">${ic(I.x)}</button><label class="big" id="big" aria-label="Смяна на снимка">${P().photo?face():`<span class="ini">${initials()}</span><span class="cam">${ic(I.camera)}</span>`}<input class="hide" type="file" accept="image/*" id="photo"></label><h1 class="sm mid-t">${P().hideInfo?'••••••':esc(P().name||'Име и фамилия')}</h1><p class="mid-t">@${P().hideInfo?'••••':esc(P().username||'username')}</p>${item('invite','Поканете приятели')}${item('info','Лична информация')}${item('security','Сигурност')}${item('export','Изтеглете информацията си')}${item('faq','ЧЗВ')}<button class="item" id="logout">Излизане</button></main>`,
-info:()=>`<main>${head('Лична информация')}<div class="card"><b>Основна информация</b>${[['name','Име и фамилия'],['username','Username'],['email','Имейл'],['birth','Дата на раждане'],['citizen','Гражданство'],['address','Адрес и пребиваване'],['phone','Телефонен номер']].map(([k,l])=>{let v=k=='phone'?S.me.phone:P()[k]||'';if(k=='birth'&&v)v=v.split('-').reverse().join('.');return`<p>${l}</p><div class="val" translate="no">${P().hideInfo?'••••••':esc(v)||'—'}</div>`}).join('')}</div><p>Информацията може да се променя само от администратор.</p></main>`,
-register:()=>`<main>${head('Потвърдете информацията си')}<p>Име и фамилия</p><label class="box"><input id="rn" autocomplete="name" maxlength="60" value="${esc(S.reg.name||'')}"></label><p>Дата на раждане</p><div class="row">${[['rd','Ден',1,31,1],['rm','Месец',1,12,1],['ry','Година',new Date().getFullYear()-18,1920,-1]].map(([id,l,a,b,st])=>`<select id="${id}" aria-label="${l}"><option value="">${l}</option>${Array.from({length:Math.abs(b-a)+1},(_,i)=>`<option>${a+i*st}</option>`).join('')}</select>`).join('')}</div><p>Гражданство</p><label class="box"><input id="rc" maxlength="60" value="${esc(S.reg.citizen||'')}"></label><p>Адрес</p><label class="box"><input id="ra" autocomplete="street-address" maxlength="120" value="${esc(S.reg.address||'')}"></label><button class="btn white" id="regNext">Продължаване</button></main>`,
-coin:()=>`<main>${top_}<div id="detail"><p>Зареждане...</p></div></main>`,
 security:()=>`<main>${head('Сигурност')}<button class="item" id="chg">Промяна на PIN<span>›</span></button>${sw('hideBalance','Скриване на балансите')}${sw('hideInfo','Скриване на информацията за сметката')}${item('devices','Устройства')}</main>`,
-
-devices:()=>`<main>${head('Устройства')}${S.me.devices.map(d=>`<div class="card"><b>${esc(d.device)}${d.current?' (това устройство)':''}</b><p>Последен вход: ${new Date(d.seen).toLocaleString('bg-BG')}</p>${d.current?'':`<button class="link" data-rm="${d.id}">Премахване</button>`}</div>`).join('')}</main>`,
 invite:()=>`<main>${head('Поканете приятели')}<p>Споделете AI Trading с приятелите си.</p><button class="btn white" id="share">Споделяне</button></main>`,
 export:()=>`<main>${head('Изтеглете информацията си')}<p>Ще получите файл с данните от профила и списъка с устройствата.</p><button class="btn white" id="dl">Изтегляне</button></main>`,
-
-faq:()=>`<main>${head('ЧЗВ')}${[['Как да сменя PIN кода?','От Профил, Сигурност, Промяна на PIN кода.'],['Как да сменя снимката си?','Натиснете кръга най-горе в профила.'],['Забравих PIN кода си.','Възстановяването още се разработва.'],['Мога ли да търгувам?','Все още не. Приложението е тестова версия.']].map(q=>`<details class="card"><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('')}</main>`,
-crypto:()=>`<main>${head('Криптовалути')}<label class="box" style="flex:none">${ic(I.search)}<input id="cq" placeholder="Търсене"></label><select id="sort" aria-label="Сортиране">${[['cap','По пазарна капитализация'],['up','Най-голям ръст за 24 ч'],['down','Най-голям спад за 24 ч'],['high','Най-висока цена'],['low','Най-ниска цена'],['az','По име A–Z']].map(o=>`<option value="${o[0]}" ${S.sort==o[0]?'selected':''}>${o[1]}</option>`).join('')}</select><div id="coins"></div><button class="btn gray" id="more">Покажи още</button><p>Данни: CoinGecko</p></main>`});
+faq:()=>`<main>${head('ЧЗВ')}${[['Как да сменя PIN кода?','От Профил, Сигурност, Промяна на PIN кода.'],['Как да сменя снимката си?','Натиснете кръга най-горе в профила.'],['Забравих PIN кода си.','Възстановяването още се разработва.'],['Мога ли да търгувам?','Все още не. Приложението е тестова версия.']].map(q=>`<details class="card"><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('')}</main>`});
 let coins=[],page=0,busy=false;
 const row=c=>`<button class="item" data-coin="${esc(c.id)}"><img src="${esc(c.image||c.thumb||'')}" alt=""><span class="nm">${esc(c.name)}<small>${esc(c.symbol.toUpperCase())}</small></span><span class="pr">${c.current_price!=null?c.current_price.toLocaleString('bg-BG',{maximumFractionDigits:8})+' '+sym():''}<small style="color:${c.price_change_percentage_24h<0?'#ff5c5c':'#3ddc84'}">${c.price_change_percentage_24h!=null?(c.price_change_percentage_24h<0?'▼ ':'▲ ')+Math.abs(c.price_change_percentage_24h).toFixed(2)+'%':''}</small></span></button>`;
-const sorts={up:(a,b)=>(b.price_change_percentage_24h??-1e9)-(a.price_change_percentage_24h??-1e9),down:(a,b)=>(a.price_change_percentage_24h??1e9)-(b.price_change_percentage_24h??1e9),high:(a,b)=>(b.current_price||0)-(a.current_price||0),low:(a,b)=>(a.current_price??1e12)-(b.current_price??1e12),az:(a,b)=>a.name.localeCompare(b.name)};
-async function coinScreen(){const box=$('#detail');try{const[c]=await api('coins/markets?vs_currency=eur&sparkline=true&ids='+encodeURIComponent(S.coin));if(!box.isConnected)return;
-const f=v=>v==null?'—':v.toLocaleString('bg-BG',{maximumFractionDigits:8})+' '+sym(),h=c.sparkline_in_7d?.price||[],lo=Math.min(...h),d=Math.max(...h)-lo||1;
-box.innerHTML=`<div style="display:grid;gap:12px">${row(c)}<p>Последните 7 дни</p><svg viewBox="0 0 100 50" preserveAspectRatio="none" style="width:100%;height:180px;color:#2f7bff"><polyline vector-effect="non-scaling-stroke" points="${h.map((v,i)=>i/(h.length-1)*100+','+(48-(v-lo)/d*46)).join(' ')}"/></svg>${[['Най-висока за 24 ч',c.high_24h],['Най-ниска за 24 ч',c.low_24h],['Пазарна капитализация',c.market_cap],['Обем за 24 ч',c.total_volume]].map(x=>`<div class="item">${x[0]}<b>${f(x[1])}</b></div>`).join('')}</div>`}catch(e){if(box.isConnected)box.innerHTML='<p>Данните не се заредиха. Изчакайте минута и опитайте пак.</p>'}}
 const api=async u=>{const r=await fetch('https://api.coingecko.com/api/v3/'+u);if(!r.ok)throw 0;return r.json()};
-function cryptoScreen(){const q=$('#cq'),box=$('#coins'),more=$('#more');let wait;
-const draw=(extra=[])=>{const s=q.value.toLowerCase().trim(),list=coins.filter(c=>(c.name+' '+c.symbol).toLowerCase().includes(s)),ids=new Set(list.map(c=>c.id));if(sorts[S.sort])list.sort(sorts[S.sort]);box.innerHTML=list.concat(extra.filter(c=>!ids.has(c.id))).map(row).join('');more.hidden=!!s};
-const load=async()=>{if(busy)return;busy=true;more.textContent='Зареждане...';try{const d=await api(`coins/markets?vs_currency=${S.cur.toLowerCase()}&per_page=250&page=${page+1}`);page++;coins.push(...d);if(box.isConnected){draw();more.textContent='Покажи още';if(d.length<250)more.remove()}}catch(e){toast('Изчакайте минута и опитайте пак');more.textContent='Опитайте пак'}busy=false};
-q.oninput=()=>{draw();clearTimeout(wait);const s=q.value.trim();if(s.length>1)wait=setTimeout(async()=>{try{const d=await api('search?query='+encodeURIComponent(s));if(q.isConnected&&q.value.trim()==s)draw(d.coins)}catch(e){}},900)};
-more.onclick=load;$('#sort').onchange=e=>{S.sort=e.target.value;draw()};box.onclick=e=>{const b=e.target.closest('[data-coin]');if(b){S.coin=b.dataset.coin;go('coin')}};if(coins.length)draw();else load()}
 function pinScreen(){const m=S.pinMode,set=m=='create'||m=='new',dots=app.querySelectorAll('.dots i');let p='',lock=false;
 const title={create:S.first?'Повторете PIN кода':'Създайте PIN код',new:S.first?'Повторете новия PIN код':'Въведете новия PIN код',old:'Въведете сегашния PIN код'}[m];
 if(title)$('.pin h1').textContent=title;if(set)$('.pin .link').remove();
@@ -353,38 +437,16 @@ if(r?.status=='2fa')return twofa(num(),p);
 fail(r&&(r.status=='none'?'Няма такъв акаунт':why(r.status)))}}
 function extra(name){clearInterval(timer2);
 if(name=='crypto')cryptoScreen();
-if(name=='profile'){const big=$('#big');if(!P().photo)timer2=setInterval(()=>big.classList.toggle('c'),2500);
-$('#photo').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const im=await createImageBitmap(f),m=Math.min(im.width,im.height),c=document.createElement('canvas');c.width=c.height=256;c.getContext('2d').drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,256,256);if(await save({photo:c.toDataURL('image/jpeg',.8)}))render()}catch(x){toast('Снимката не може да се отвори')}};
-$('#logout').onclick=async()=>{await rpc('logout',{p_token:S.token});S.token=S.me=null;S.phone='';stack=['home'];render()}}
-if(name=='info')$('#saveInfo').onclick=async()=>{const d={};app.querySelectorAll('[data-f]').forEach(i=>d[i.dataset.f]=i.value.trim());d.username=d.username.toLowerCase().replace(/\s+/g,'');if(await save(d)){back();toast('Запазено')}};
 if(name=='security')app.querySelectorAll('[data-sw]').forEach(i=>i.onchange=async()=>{if(!await save({[i.dataset.sw]:i.checked}))i.checked=!i.checked});
 if(name=='security')$('#chg').onclick=()=>{S.pinMode='old';S.first='';go('pin')};
 if(name=='coin')coinScreen();
-if(name=='register')$('#regNext').onclick=()=>{const v=id=>$('#'+id).value.trim(),n=v('rn'),d=+v('rd'),m=+v('rm'),y=+v('ry'),c=v('rc'),a=v('ra');S.reg={name:n,citizen:c,address:a};
-if(!n.includes(' ')||!c||a.length<5)return toast('Попълнете име и фамилия, гражданство и адрес');
-const t=new Date(y,m-1,d);if(!d||!m||!y||t.getDate()!=d)return toast('Невалидна дата на раждане');
-if(new Date(y+18,m-1,d)>new Date())return toast('Трябва да имате навършени 18 години');
-S.reg.birth=`${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`;S.reg.username=n.toLowerCase().replace(/\s+/g,'.');S.pinMode='create';S.first='';go('pin')};
-if(name=='selfie'){const b=$('main .btn'),f=document.createElement('input');f.type='file';f.accept='image/*';f.capture='user';b.textContent='Направете снимка';b.onclick=()=>f.click();
-f.onchange=async()=>{try{const im=await createImageBitmap(f.files[0]),k=Math.min(1,640/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);
-if(await rpc('submit_selfie',{p_phone:S.me?.phone||num(),p_photo:c.toDataURL('image/jpeg',.8)})){back();toast('Снимката е изпратена за проверка')}}catch(e){toast('Снимката не може да се отвори')}}}
 if(name=='devices')app.querySelectorAll('[data-rm]').forEach(b=>b.onclick=async()=>{await rpc('remove_device',{p_token:S.token,p_id:b.dataset.rm});if(await loadMe())render()});
 if(name=='share'||name=='invite')$('#share').onclick=async()=>{const t='Опитайте AI Trading';try{if(navigator.share)await navigator.share({text:t});else{await navigator.clipboard.writeText(t);toast('Текстът е копиран')}}catch(e){}};
 if(name=='export')$('#dl').onclick=async()=>{if(!await loadMe())return;const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S.me,null,2)],{type:'application/json'}));a.download='ai-trading-danni.json';a.click()}}
 const KEYS=[['cap','Пазарна капитализация','market_cap'],['price','Текуща цена','current_price'],['buy','Най-купувани'],['sell','Най-продавани']];
 const dirT=d=>d?'От високо към ниско':'От ниско към високо';
-S.key='cap';S.desc=true;let total=null;
-const score=c=>{if(S.key=='buy')return(c.price_change_percentage_24h>0?1:-1)*(c.total_volume||0);if(S.key=='sell')return(c.price_change_percentage_24h<0?1:-1)*(c.total_volume||0);return c[KEYS.find(k=>k[0]==S.key)[2]]||0};
-V.crypto=()=>`<main class="black">${top_}<h1 class="sm">Всички Криптовалути</h1><label class="box thin">${ic(I.search)}<input id="cq" placeholder="Търсене"></label><div class="bar"><span>Криптовалути <b id="count">${total?total.toLocaleString('bg-BG'):'…'}</b></span><button id="sortBtn"></button></div><div id="coins" class="group"></div><button class="btn gray" id="more">Покажи още</button></main>`;
-function cryptoScreen(){const q=$('#cq'),box=$('#coins'),more=$('#more'),sb=$('#sortBtn');let wait;
-const draw=(ex=[])=>{sb.textContent=KEYS.find(k=>k[0]==S.key)[1]+(S.desc?' ↓':' ↑');const s=q.value.toLowerCase().trim(),l=coins.filter(c=>(c.name+' '+c.symbol).toLowerCase().includes(s)).sort((a,b)=>(score(b)-score(a))*(S.desc?1:-1)),ids=new Set(l.map(c=>c.id));box.innerHTML=l.concat(ex.filter(c=>!ids.has(c.id))).map(row).join('');more.hidden=!!s};
-const load=async()=>{if(busy)return;busy=true;more.textContent='Зареждане...';try{const d=await api(`coins/markets?vs_currency=${S.cur.toLowerCase()}&per_page=250&page=${page+1}`);page++;coins.push(...d);if(box.isConnected){draw();more.textContent='Покажи още'}}catch(e){more.textContent='Опитайте пак след минута'}busy=false};
-q.oninput=()=>{draw();clearTimeout(wait);const s=q.value.trim();if(s.length>1)wait=setTimeout(async()=>{try{const d=await api('search?query='+encodeURIComponent(s));if(q.isConnected&&q.value.trim()==s)draw(d.coins)}catch(e){}},900)};
-sb.onclick=()=>{let key=S.key,desc=S.desc;const v=sheet('');v.classList.add('glass');const paint=()=>{v.firstChild.innerHTML=`<i class="grab"></i><b>Сортиране по</b>${KEYS.map(k=>`<button class="bar" data-k="${k[0]}" style="${k[0]==key?'color:#fff':'color:var(--mut)'}"><span>${k[1]}</span><span>${k[0]==key?dirT(desc)+(desc?' ↓':' ↑'):'↑↓'}</span></button>`).join('')}<button class="btn white" id="apply">Прилагане</button>`};paint();swipe(v);
-v.firstChild.onclick=e=>{const b=e.target.closest('button');if(!b)return;e.stopPropagation();if(b.id=='apply'){S.key=key;S.desc=desc;v.remove();draw()}else{desc=b.dataset.k==key?!desc:true;key=b.dataset.k;paint()}}};
-box.onclick=e=>{const b=e.target.closest('[data-coin]');if(b){S.coin=b.dataset.coin;go('coin')}};more.onclick=load;
-if(coins.length)draw();else{draw();load()}
-if(!total)api('global').then(d=>{total=d.data.active_cryptocurrencies;const c=$('#count');if(c)c.textContent=total.toLocaleString('bg-BG')}).catch(()=>{})}
+S.key=null;S.desc=true;
+const score=c=>{if(S.key=='buy')return(c.price_change_percentage_24h>0?1:-1)*(c.total_volume||0);if(S.key=='sell')return(c.price_change_percentage_24h<0?1:-1)*(c.total_volume||0);return c[KEYS.find(k=>k[0]==(S.key||'cap'))[2]]||0};
 const R=[['1Д',1,'5m',288,'днес'],['1С',7,'1h',168,'за 1 седмица'],['1М',30,'4h',180,'за 1 месец'],['6М',180,'1d',180,'за 6 месеца'],['1Г',365,'1d',365,'за 1 година'],['5Г',1825,'1w',261,'за 5 години'],['Всички',0,'1M',1000,'за целия период']];
 const hist={};
 async function history(c,i){const k=c.id+i+S.cur;if(hist[k])return hist[k];const[,days,int,lim]=R[i];
@@ -393,7 +455,6 @@ if(d.length>1&&Math.abs(d.at(-1).c/c.current_price-1)<.1)return hist[k]=d}}catch
 if(!days||days>365)throw 0;const{prices}=await api(`coins/${c.id}/market_chart?vs_currency=${S.cur.toLowerCase()}&days=${days}`),n=Math.max(1,Math.floor(prices.length/200));
 return hist[k]=prices.filter((_,j)=>j%n==0||j==prices.length-1).map(p=>({t:p[0],o:p[1],h:p[1],l:p[1],c:p[1]}))}
 const money=v=>v==null?'—':v.toLocaleString('bg-BG',{maximumFractionDigits:Math.abs(v)<1?8:2})+' '+sym();
-const big=v=>v==null?'—':v.toLocaleString('bg-BG',{maximumFractionDigits:0});
 V.coin=()=>`<main>${top_}<div id="detail"><p>Зареждане...</p></div></main>`;
 async function coinScreen(){const el=$('#detail');let c;try{[c]=await api('coins/markets?vs_currency='+S.cur.toLowerCase()+'&ids='+encodeURIComponent(S.coin));if(!c)throw 0}catch(e){el.innerHTML='<p>Данните не се заредиха. Опитайте пак след минута.</p>';return}if(!el.isConnected)return;
 el.innerHTML=`<div class="bar"><div><p class="cname" translate="no">${esc(c.symbol.toUpperCase())} - ${esc(c.name)}</p><h1 id="price"></h1><div id="chg"></div></div><img class="logo" src="${esc(c.image)}" alt=""></div><svg id="chart" viewBox="0 0 100 60" preserveAspectRatio="none"></svg><div id="tip" class="card" hidden></div><div class="ranges">${R.map((r,i)=>`<button data-r="${i}">${r[0]}</button>`).join('')}<button id="type" aria-label="Вид диаграма">${ic(I.candle)}</button></div><h2 class="sh">Статистика</h2><div class="group stats">${[['Пазарна капитализация',short(c.market_cap)+' '+sym()],['Ранг по пазарна капитализация',c.market_cap_rank?'#'+c.market_cap_rank:'—'],['Наличност в обращение',short(c.circulating_supply)],['Максимална наличност',short(c.max_supply)],['24-часов обем на търговия',short(c.total_volume)+' '+sym()]].map(x=>`<div class="item"><span>${x[0]}</span><b>${x[1]}</b></div>`).join('')}</div>`;
@@ -403,7 +464,7 @@ const plot=cur=>{const lo=Math.min(...d.map(p=>p.l)),h=Math.max(...d.map(p=>p.h)
 const ln=(x1,y1,x2,y2,co,w)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${co}" stroke-width="${w}" vector-effect="non-scaling-stroke"/>`;
 if(candle){const n=Math.ceil(d.length/40);out='';for(let j=0;j<d.length;j+=n){const g=d.slice(j,j+n),o=g[0].o,cl=g.at(-1).c,co=cl>=o?'#3ddc84':'#ff5c5c',x=X(j+(g.length-1)/2);out+=ln(x,Y(Math.max(...g.map(p=>p.h))),x,Y(Math.min(...g.map(p=>p.l))),co,1)+ln(x,Y(o),x,Y(cl)+.3,co,5)}}
 else out=`<polyline points="${d.map((p,j)=>X(j)+','+Y(p.c)).join(' ')}" fill="none" stroke="${col}" style="filter:drop-shadow(0 7px 7px ${col}) drop-shadow(0 -7px 7px ${col}88)" stroke-width="2" vector-effect="non-scaling-stroke"/>`;
-svg.innerHTML=out+(cur!=null?(candle?ln(X(cur),0,X(cur),60,'#fff',1):`<linearGradient id="fade" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="60"><stop offset="0" stop-color="${col}" stop-opacity="0"/><stop offset=".5" stop-color="${col}"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient><path d="M${X(cur)} 0L${X(cur)+.22} 30L${X(cur)} 60L${X(cur)-.22} 30Z" fill="url(#fade)" stroke="none"/>`):'')+(candle?'':`<path d="M${X(cur??d.length-1)} ${Y(d[cur??d.length-1].c)}h.001" stroke="${col}" stroke-width="11" stroke-linecap="round" vector-effect="non-scaling-stroke"/>`)};
+svg.innerHTML=out+(cur!=null?(candle?ln(X(cur),-4,X(cur),64,'#fff',1):`<linearGradient id="fade" gradientUnits="userSpaceOnUse" x1="0" y1="-4" x2="0" y2="64"><stop offset="0" stop-color="${col}" stop-opacity="0"/><stop offset=".5" stop-color="${col}"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient><path d="M${X(cur)} -4L${X(cur)+.22} 30L${X(cur)} 64L${X(cur)-.22} 30Z" fill="url(#fade)" stroke="none"/>`):'')+(candle?'':`<path d="M${X(cur??d.length-1)} ${Y(d[cur??d.length-1].c)}h.001" stroke="${col}" stroke-width="11" stroke-linecap="round" vector-effect="non-scaling-stroke"/>`)};
 const show=async i=>{range=i;const n=++req;el.querySelectorAll('[data-r]').forEach(b=>b.classList.toggle('on',+b.dataset.r==i));d=[];svg.innerHTML='';
 try{const h=await history(c,i);if(n!=req||!svg.isConnected)return;d=h;head(d.length-1);plot();if(!drawn){drawn=true;svg.classList.add('draw');setTimeout(()=>svg.classList.remove('draw'),1200)}}catch(e){if(n==req){$('#price').textContent=money(c.current_price);$('#chg').textContent='Няма данни за този период'}}};
 const move=e=>{if(!d.length)return;const b=svg.getBoundingClientRect(),j=Math.round(Math.min(1,Math.max(0,(e.clientX-b.left)/b.width))*(d.length-1));head(j,true);plot(j);const t=$('#tip');t.hidden=!candle;if(candle){const n=Math.ceil(d.length/40),a=Math.floor(j/n)*n,g=d.slice(a,a+n),o=g[0].o,c=g.at(-1).c;t.innerHTML=[['Отваряне',money(o)],['Затваряне',money(c)],['Най-високо',money(Math.max(...g.map(x=>x.h)))],['Най-ниско',money(Math.min(...g.map(x=>x.l)))],['Промяна',((c-o)/o*100).toFixed(2)+'%']].map(x=>`<span>${x[0]}</span><b>${x[1]}</b>`).join('')}};
@@ -430,25 +491,15 @@ async function rate(){if(S.cur=='EUR')return S.rate=1;try{const{rates}=await api
 const look=()=>document.documentElement.style.setProperty('--z',S.size);look();
 for(const ev of['gesturestart','gesturechange','dblclick'])document.addEventListener(ev,e=>e.preventDefault(),{passive:false});
 document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
-function toast(t){const ok=/създаден|Запазено|изпратена|сменен|копиран|Скоро/.test(t),d=document.createElement('div');app.querySelector('.err')?.remove();
-if(ok){d.className='toast';d.textContent=t}else{d.className='err';d.setAttribute('role','alert');d.innerHTML=`<button class="round" aria-label="Затвори">${ic(I.x)}</button><b>${esc(t)}</b>`;d.querySelector('button').onclick=()=>d.remove()}
-app.append(d);setTimeout(()=>d.remove(),ok?2500:4000)}
 async function deviceInfo(token){let model=devName,place='';
 try{const h=await navigator.userAgentData?.getHighEntropyValues(['model']);if(h?.model)model=devName+' '+h.model}catch(e){}
 try{const j=await(await fetch('https://ipwho.is/')).json();if(j.success)place=[j.city,j.region].filter(Boolean).join(', ')}catch(e){}
 await db.rpc('set_device_info',{p_token:token,p_model:model,p_place:place});if(S.token==token)await loadMe()}
 async function enter(token,msg){S.token=token;if(!await loadMe())return;S.locked=false;store.set('who',{c:S.c.i,p:S.phone});await rate();stack=['home','account'];render();if(msg)toast(msg);deviceInfo(token)}
-V.info=()=>`<main>${head('Лична информация')}<div class="card"><b>Основна информация</b>${[['name','Име и фамилия'],['username','Username'],['email','Имейл'],['birth','Дата на раждане'],['citizen','Гражданство'],['address','Адрес и пребиваване'],['phone','Телефонен номер']].map(([k,l])=>{let v=k=='phone'?S.me.phone:P()[k]||'';if(k=='birth'&&v)v=v.split('-').reverse().join('.');return`<p>${l}</p><div class="val" translate="no">${v?(P().hideInfo?dots(v):esc(v)):'—'}</div>`}).join('')}</div></main>`;
 V.devices=()=>`<main>${head('Устройства')}${[...S.me.devices].sort((a,b)=>b.current-a.current).map(d=>`<div class="card dev">${ic('<rect x="7" y="2" width="10" height="20" rx="2.500"/><path d="M11 18h2"/>')}<div><b>${esc(d.device)}</b><p>${esc(d.place||'Неизвестно местоположение')}</p>${d.current?'<p style="color:#34c759">Това устройство</p>':''}</div><div class="end"><p>${new Date(d.seen).toLocaleString('bg-BG',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}</p>${d.current?'':`<button class="round" data-rm="${d.id}" aria-label="Изтриване">${ic(I.x)}</button>`}</div></div>`).join('')}</main>`;
-const prof=V.profile;V.profile=()=>{let h=prof().replace('<button class="item" id="logout">',item('settings','Настройки')+'<button class="item" id="logout">');if(P().hideInfo)h=h.replace('>••••••<','>'+dots(P().name||'Име и фамилия')+'<').replace('@••••','@'+dots(P().username||'username'));return h};
 V.settings=()=>`<main>${head('Настройки')}${item('look','Изглед')}</main>`;
-V.look=()=>`<main>${head('Изглед')}<p>Валута</p><select id="cur">${[['EUR','Евро'],['USD','Щатски долар'],['GBP','Британска лира'],['CHF','Швейцарски франк']].map(c=>`<option value="${c[0]}" ${S.cur==c[0]?'selected':''}>${c[1]} (${c[0]})</option>`).join('')}</select><p>Размер на текста</p>${[[.9,'Малък'],[1,'Нормален'],[1.15,'Голям']].map(s=>`<button class="item" data-size="${s[0]}">${s[1]}<span>${S.size==s[0]?'✓':''}</span></button>`).join('')}</main>`;
 const prevExtra=extra;
 extra=name=>{prevExtra(name);
-if(name=='profile')$('#logout').addEventListener('click',()=>store.del('who'));
-if(name=='look'){const keep=()=>store.set('look',{cur:S.cur,size:S.size});
-$('#cur').onchange=async e=>{S.cur=e.target.value;coins=[];page=0;await rate();e.target.value=S.cur;keep()};
-app.querySelectorAll('[data-size]').forEach(b=>b.onclick=()=>{S.size=+b.dataset.size;look();keep();render()})}
 if(name=='pin'&&S.locked&&S.pinMode=='login'){$('[data-back]').remove();const b=document.createElement('button');b.className='link';b.textContent='Изход от акаунта';b.onclick=()=>{store.del('who');S.locked=false;S.phone='';stack=['home'];render()};$('main').append(b)}};
 function lock(){const w=store.get('who');if(!w)return;S.c=C.find(c=>c.i==w.c)||C[0];S.phone=w.p;S.mode='phone';S.pinMode='login';S.locked=true;S.token=S.me=null;stack=['home','pin']}
 let away=0;document.addEventListener('visibilitychange',()=>{if(document.hidden)away=Date.now();else if(S.token&&away&&Date.now()-away>300000){lock();render()}});
@@ -491,7 +542,6 @@ I.plus='<path d="M12 4v16M4 12h16"/>';I.lock='<rect x="5" y="11" width="14" heig
 I.assets='<path d="M5 9h14l1.500 11a1.500 1.500 0 0 1-1.500 1.500H5A1.500 1.500 0 0 1 3.500 20zM8.500 9V6.500a3.500 3.500 0 0 1 7 0V9"/><circle cx="12" cy="15.200" r="4"/><path d="M10.800 13.500h1.700a.85.85 0 0 1 0 1.700h-1.700 1.900a.85.85 0 0 1 0 1.700h-1.900zM11.600 12.700v.8M11.600 16.900v.8"/>';
 I.candle='<path d="M7 3v4M7 17v4M17 3v2M17 15v5"/><rect x="4.500" y="7" width="5" height="10" rx="1"/><rect x="14.500" y="5" width="5" height="10" rx="1"/>';
 I.line='<path d="M3 17l5-6 4 3 8-9"/><path d="M3 21h18"/>';
-const cr=V.crypto;V.crypto=()=>cr().replace(top_,'<div class="stick">'+top_).replace('<div class="bar">','</div><div class="bar">');
 const cv0=V.coin;const cv=()=>cv0().replace('<main>','<main class="black">');V.coin=()=>cv().replace(top_,'<div class="stick">'+top_+'</div>');
 const BASE=['BTC Bitcoin','ETH Ethereum','USDT Tether','BNB BNB','SOL Solana','XRP XRP','USDC USDC','DOGE Dogecoin','ADA Cardano','TRX TRON'];
 V.wallet=()=>`<main>${top_}<h1 class="mid-t" translate="no">Balance</h1><h1 class="mid-t" id="wbal">…</h1><p>Валута за теглене</p><select id="wcoin" translate="no">${(coins.length?coins.map(c=>c.symbol.toUpperCase()+' '+c.name):BASE).map(c=>`<option>${esc(c)}</option>`).join('')}</select><p>Крипто адрес на валутата</p><label class="box"><input id="waddr" placeholder="Въведете адрес" autocomplete="off" autocapitalize="off" spellcheck="false" translate="no"></label><button class="btn white" id="wbtn">Теглене</button></main>`;
@@ -499,7 +549,6 @@ const before=extra;extra=name=>{before(name);if(name!='wallet')return;$('#wbtn')
 rpc('my_tx',{p_token:S.token}).then(l=>{const el=$('#wbal');if(!l||!el)return;const v=money(l.reduce((s,t)=>s+(t.type=='deposit'?1:-1)*t.amount,0)*S.rate);el.textContent=P().hideBalance?dots(v):v})};
 let last=0,mods=store.get('mods')||['bitcoin','ethereum'],tick;
 function toast(t){if(Date.now()-last<3000)return;last=Date.now();const d=document.createElement('div');d.className='toast '+(/създаден|Запазено|изпратен|сменен|копиран|потвърден|Скоро/.test(t)?'good':'bad');d.setAttribute('role','status');d.textContent=t;app.append(d);setTimeout(()=>d.remove(),2800)}
-const theme=()=>{const t=store.get('theme');app.style.background=t?`linear-gradient(#0008,#000b),${t}`:''};theme();
 V.register=()=>`<main>${head('Как се казвате?')}<label class="box"><input id="fn" placeholder="Име" autocomplete="given-name" maxlength="30"></label><label class="box"><input id="ln" placeholder="Фамилия" autocomplete="family-name" maxlength="30"></label><button class="btn white" id="mk">Създаване на акаунт</button></main>`;
 const pr=V.profile;V.profile=()=>pr().replace('big roll','big').replace(/<span class="a"[\s\S]*?<\/button>/,(P().photo?face():`<span translate="no">${initials()}</span><i class="badge">${ic(I.camera)}</i>`)+'</button>');
 V.info=()=>`<main>${head('Лична информация')}<div class="card">${[['Име и фамилия',P().name],['Юзърнейм',P().username],['Телефонен номер',S.me.phone],['Имейл',P().email],['Сметката е създадена',S.me.created&&new Date(S.me.created).toLocaleDateString('bg-BG')]].map(([l,v])=>`<p>${l}</p><div class="val" translate="no">${v?(P().hideInfo?dots(v):esc(v)):'—'}</div>`).join('')}</div></main>`;
@@ -508,18 +557,13 @@ V.email=()=>`<main>${head('Email Address')}<label class="box"><input id="em" typ
 V.emailcode=()=>{const[a,b]=S.newMail.split('@');return`<main>${top_}<h1 class="sm">Изпратихме ви код за потвърждение</h1><p translate="no">${esc(a[0])}••••@${esc(b)}</p><div class="code">${'<i></i>'.repeat(3)}<b>-</b>${'<i></i>'.repeat(3)}</div><div class="pad num">${[1,2,3,4,5,6,7,8,9,'',0,'⌫'].map(n=>n===''?'<span></span>':`<button data-n="${n}">${n}</button>`).join('')}</div><button class="link" id="nocode">Не сте получили код?</button></main>`};
 V.history=()=>`<main>${head('История на акаунта')}<div id="hist" class="group"></div></main>`;
 const sf=V.selfie;V.selfie=()=>sf().replace('<div class="tip">','<div class="card"><div class="tip">').replace('<button class="btn white">','</div><button class="btn white">');
-V.crypto=()=>`<main class="black"><div class="stick">${top_}<label class="box thin">${ic(I.search)}<input id="cq" placeholder="Търсене"></label></div><h1 class="sm">Всички Криптовалути</h1><div class="bar"><span>Криптовалути <b id="count">${total?total.toLocaleString('bg-BG'):'…'}</b></span><button id="sortBtn"></button></div><div id="coins" class="group"></div><button class="btn gray" id="more">Покажи още</button></main>`;
 const ac=V.account;V.account=()=>ac().replace('<nav','<button class="addm" data-go="modules">+ Добавяне на динамичен модул</button><nav');
-V.modules=()=>`<main>${top_}<div id="mods"></div><select id="addc" aria-label="Добавяне на валута"><option value="">+ Добавяне на валута</option>${[['solana','SOL'],['ripple','XRP'],['binancecoin','BNB'],['dogecoin','DOGE'],['cardano','ADA'],['tron','TRX']].map(c=>`<option value="${c[0]}">${c[1]}</option>`).join('')}</select></main>`;
-async function drawMods(){const el=$('#mods');if(!el)return clearInterval(tick);try{const l=await api(`coins/markets?vs_currency=${S.cur.toLowerCase()}&sparkline=true&ids=${mods.join()}`);
-el.innerHTML=mods.map(id=>l.find(c=>c.id==id)).filter(Boolean).map(c=>{const h=c.sparkline_in_7d.price,lo=Math.min(...h),r=Math.max(...h)-lo||1,up=c.price_change_percentage_24h>=0,col=up?'#3ddc84':'#ff5c5c';return`<div class="mod" translate="no" data-id="${esc(c.id)}"><div class="bar"><b>${esc(c.symbol.toUpperCase())}</b><img src="${esc(c.image)}" alt=""></div><strong>${money(c.current_price)}</strong><span style="color:${col}">${up?'▲':'▼'} ${Math.abs(c.price_change_percentage_24h||0).toFixed(2)}%</span><svg viewBox="0 0 100 30" preserveAspectRatio="none" style="color:${col}"><polyline vector-effect="non-scaling-stroke" points="${h.map((v,i)=>i/(h.length-1)*100+','+(28-(v-lo)/r*26)).join(' ')}"/></svg></div>`}).join('')}catch(e){if(!el.children.length)el.innerHTML='<p>Данните не се заредиха. Нов опит след минута.</p>'}}
 const LN='bg Български|gb:en English|de Deutsch|es Español|fr Français|it Italiano|gr:el Ελληνικά|ro Română|tr Türkçe|ru Русский|ua:uk Українська|pl Polski|pt Português|nl Nederlands|rs:sr Српски|mk Македонски|al:sq Shqip|cz:cs Čeština|hu Magyar|se:sv Svenska|dk:da Dansk|no Norsk|fi Suomi|cn:zh-CN 中文|jp:ja 日本語|kr:ko 한국어|in:hi हिन्दी|sa:ar العربية|il:iw עברית'.split('|').map(x=>{const i=x.indexOf(' '),[f,c]=x.slice(0,i).split(':');return{f:f.toUpperCase(),c:c||f,n:x.slice(i+1)}});
 const lk=V.look;V.look=()=>{const l=LN.find(x=>x.c==S.lang)||LN[0];return lk().replace(/<div class="chips lang"[\s\S]*?<\/div>/,`<button class="item" id="lang" translate="no">${flag(l.f)}<span style="flex:1">${l.n}</span></button>`)};
 function langs(){const v=document.createElement('div');v.className='full';v.setAttribute('translate','no');v.innerHTML=`<div class="row"><label class="box" style="flex:1">${ic(I.search)}<input id="lq" placeholder="Търсене"></label><button class="round" aria-label="Затвори">${ic(I.x)}</button></div><div class="list"></div>`;app.append(v);const q=v.querySelector('#lq'),L=v.querySelector('.list');
 const draw=()=>L.innerHTML=LN.filter(l=>l.n.toLowerCase().includes(q.value.toLowerCase())).map(l=>`<button data-l="${l.c}">${flag(l.f)}<span>${l.n}</span></button>`).join('');q.oninput=draw;draw();v.querySelector('.round').onclick=()=>v.remove();
 L.onclick=e=>{const b=e.target.closest('[data-l]');if(!b)return;S.lang=b.dataset.l;store.set('lang',S.lang);if(S.lang=='bg'){document.cookie='googtrans=;max-age=0;path=/';location.reload()}else{render();translate()}}}
 const BG={'Цветове':['#1d3fbf','#7a1fa2','#0b7a5c','#8a1c2b'],'Светлини':['radial-gradient(circle at 30% 20%,#7b5cff,#000 65%)','radial-gradient(circle at 70% 30%,#00c2ff,#001 65%)','radial-gradient(circle at 50% 0,#ff9a3c,#100 70%)'],'Пейзажи':['linear-gradient(#f7a35c,#7b3f8c 55%,#101a3a)','linear-gradient(#6ec3f4,#2a7a5a 60%,#08210f)','linear-gradient(#0b1030,#1f6f78 60%,#02110f)']};
-V.theme=()=>`<main>${top_}<h1 class="sm">Тема</h1><button class="btn gray" id="up">Качване на снимка от галерия</button><input type="file" id="bgf" accept="image/*" hidden>${Object.entries(BG).map(([n,l])=>`<p>${n}</p><div class="sw">${l.map(c=>`<button data-bg="${c}" style="background:${c}" aria-label="${n}"></button>`).join('')}</div>`).join('')}<button class="link" data-bg="">Черен фон по подразбиране</button></main>`;
 const pre=extra;extra=name=>{clearInterval(tick);if(name=='register'){$('#mk').onclick=()=>{const f=$('#fn').value.trim(),l=$('#ln').value.trim();if(!f||!l)return toast('Въведете име и фамилия');S.reg={name:f+' '+l,username:(f+'.'+l).toLowerCase()};S.pinMode='create';S.first='';go('pin')};return}
 pre(name);
 if(name=='account'){const w=store.get('who');if(w)store.set('who',{...w,img:P().photo||'',ini:initials()})}
@@ -531,9 +575,7 @@ if(r=='ok'){await loadMe();stack.splice(-2);render();toast('Имейлът е п
 $('#nocode').onclick=()=>{const v=sheet(`<b>Не сте получили нашия имейл?</b><p>Не забравяйте да проверите входящата си поща, включително папките спам и нежелана поща.</p><button class="btn white">Повторно изпращане на имейл</button>`);v.querySelector('button').onclick=()=>{v.remove();toast('Тестов режим: кодът е изпратен условно (000000)')}}}
 if(name=='history')rpc('my_history',{p_token:S.token}).then(l=>{const el=$('#hist');if(l&&el)el.innerHTML=l.map(h=>`<div class="item"><span>${esc(h.what)}<small>${new Date(h.at).toLocaleString('bg-BG')}</small></span></div>`).join('')||'<div class="item">Няма записи</div>'});
 if(name=='look')$('#lang').onclick=langs;
-if(name=='modules'){drawMods();tick=setInterval(drawMods,60000);$('#addc').onchange=e=>{const v=e.target.value;if(v&&!mods.includes(v)){mods.push(v);store.set('mods',mods);drawMods()}e.target.value=''}}
-if(name=='theme'){const set=v=>{store.set('theme',v);theme();toast('Запазено')};app.querySelectorAll('[data-bg]').forEach(b=>b.onclick=()=>set(b.dataset.bg));$('#up').onclick=()=>$('#bgf').click();
-$('#bgf').onchange=async e=>{try{const im=await createImageBitmap(e.target.files[0]),k=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);set(`url(${c.toDataURL('image/jpeg',.7)}) center/cover`)}catch(x){toast('Снимката не може да се отвори')}}}};
+};
 const MP='https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14';let detector;
 async function faceModel(){if(!detector){const v=await import(MP+'/vision_bundle.mjs');detector=await v.FaceDetector.createFromOptions(await v.FilesetResolver.forVisionTasks(MP+'/wasm'),{baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/face_detector/blaze_face_short_range/float16/1/blaze_face_short_range.tflite'},runningMode:'VIDEO'})}return detector}
 async function faceCamera(){const o=document.createElement('div');o.className='faceid';o.innerHTML=`<video autoplay muted playsinline></video><div class="oval"></div><button class="round" aria-label="Затвори">${ic(I.x)}</button><p id="hint">Зареждане на камерата...</p>`;app.append(o);
@@ -564,15 +606,6 @@ let homeM=store.get('home')||[];const saveHome=()=>store.set('home',homeM);
 const spark=(c,col)=>{const h=c.sparkline_in_7d?.price||[],lo=Math.min(...h),r=Math.max(...h)-lo||1;return`<svg viewBox="0 0 100 30" preserveAspectRatio="none" style="color:${col}" class="spark"><polyline vector-effect="non-scaling-stroke" points="${h.map((v,i)=>i/(h.length-1)*100+','+(28-(v-lo)/r*26)).join(' ')}"/></svg>`};
 const chg=c=>{const v=c.price_change_percentage_24h||0,col=v<0?'#ff5c5c':'#3ddc84';return{col,html:`<span style="color:${col}">${v<0?'▼':'▲'} ${Math.abs(v).toFixed(2)}%</span>`}};
 const markets=ids=>api(`coins/markets?vs_currency=${S.cur.toLowerCase()}&sparkline=true&ids=${ids.join()}`);
-async function drawHome(){const el=$('#hm');if(!el||!el.closest('main:not(.over)')||app.querySelector('.over'))return;if(!homeM.length){el.innerHTML='';return}
-try{const l=await markets(homeM.map(m=>m.id));if(!el.isConnected)return;
-el.innerHTML=homeM.map(m=>{const c=l.find(c=>c.id==m.id);if(!c)return'';const g=chg(c);return`<div class="mod${m.wide?' wide':''}" data-id="${esc(m.id)}" translate="no"><div class="tools"><button class="grip" aria-label="Преместване">⠿</button><button class="size" aria-label="Размер">⤢</button><button class="del" aria-label="Премахване">✕</button></div><div class="bar"><b>${esc(c.symbol.toUpperCase())}</b><img src="${esc(c.image)}" alt=""></div><strong>${money(c.current_price)}</strong>${g.html}${spark(c,g.col)}</div>`}).join('')}catch(e){if(!el.children.length)el.innerHTML='<p>Модулите ще се заредят след малко.</p>'}}
-function homeEvents(){const el=$('#hm');let drag=null;
-el.onclick=e=>{const card=e.target.closest('.mod');if(!card)return;const id=card.dataset.id;
-if(e.target.closest('.del')){homeM=homeM.filter(m=>m.id!=id);saveHome();drawHome()}else if(e.target.closest('.size')){const m=homeM.find(m=>m.id==id);m.wide=!m.wide;saveHome();drawHome()}else if(!e.target.closest('.grip')){S.coin=id;go('coin')}};
-el.onpointerdown=e=>{if(!e.target.closest('.grip'))return;drag=e.target.closest('.mod');el.setPointerCapture(e.pointerId);drag.classList.add('moving')};
-el.onpointermove=e=>{if(!drag)return;const over=document.elementFromPoint(e.clientX,e.clientY)?.closest('#hm .mod');if(over&&over!=drag){const all=[...el.children];el.insertBefore(drag,all.indexOf(drag)<all.indexOf(over)?over.nextSibling:over)}};
-el.onpointerup=el.onpointercancel=()=>{if(!drag)return;drag.classList.remove('moving');drag=null;const order=[...el.children].map(n=>n.dataset.id);homeM.sort((a,b)=>order.indexOf(a.id)-order.indexOf(b.id));saveHome()}}
 const acc3=V.account;V.account=()=>acc3().replace(`<div class="box">${ic(I.search)}Търсене</div>`,`<button class="box" data-go="find">${ic(I.search)}Търсене</button>`).replace('<div id="tx" class="group"></div>','<div id="tx" class="group"></div><div id="hm"></div>');
 V.find=()=>`<main class="black"><div class="row"><label class="box" style="flex:1">${ic(I.search)}<input id="fq" placeholder="Търсене на криптовалута" autocomplete="off"></label><button class="round" data-back aria-label="Затвори">${ic(I.x)}</button></div><div id="found"></div></main>`;
 function findScreen(){const q=$('#fq'),box=$('#found');let wait,n=0;q.focus();
@@ -583,20 +616,21 @@ box.onclick=e=>{const b=e.target.closest('[data-coin]');if(b){S.coin=b.dataset.c
 const CG='https://assets.coingecko.com/coins/images/',IM={btc:CG+'1/small/bitcoin.png',eth:CG+'279/small/ethereum.png',sol:CG+'4128/small/solana.png',bnb:CG+'825/small/bnb-icon2_2x.png',usdt:CG+'325/small/Tether.png',trx:CG+'1094/small/tron-logo.png'};
 V.addmoney=()=>`<main class="black">${top_}<h1 class="sm">Добавяне на пари</h1><div class="group">${[['Bitcoin','btc'],['Ethereum','eth'],['Solana','sol'],['BNB Smart Chain','bnb'],['BEP20-USDT','usdt','bnb'],['TRC20-USDT','usdt','trx'],['ETH-USDT','usdt','eth']].map(([n,c,net])=>`<div class="item"><span class="ci" translate="no"><img src="${IM[c]}" alt="">${net?`<img class="net" src="${IM[net]}" alt="">`:''}</span><span class="nm" translate="no">${n}</span><span>›</span></div>`).join('')}</div></main>`;
 const step=extra;extra=name=>{step(name);
-if(name=='account'){const acts=$('.acts'),old=acts.onclick;acts.onclick=e=>e.target.closest('[data-a="add"]')?go('addmoney'):old(e);homeEvents();drawHome();clearInterval(tick);tick=setInterval(drawHome,60000)}
+if(name=='account'){const acts=$('.acts'),old=acts.onclick;acts.onclick=e=>e.target.closest('[data-a="add"]')?go('addmoney'):e.target.closest('[data-a="move"]')?(lock(),render()):old(e);homeEvents();drawHome();clearInterval(tick);tick=setInterval(drawHome,60000)}
 if(name=='find')findScreen();
-if(name=='modules')$('#mods').onclick=e=>{const c=e.target.closest('[data-id]');if(!c)return;if(!homeM.some(m=>m.id==c.dataset.id)){homeM.push({id:c.dataset.id,wide:false});saveHome()}back()}};
+};
 let favs=store.get('favs')||[],edit=false;
 const STAR='<path d="m12 3 2.700 5.600 6.100.800-4.500 4.200 1.100 6.100L12 16.800l-5.400 2.900 1.100-6.100L3.200 9.400l6.100-.800z"/>';
-V.crypto=()=>`<main class="black cry"><div class="chead"><div class="top">${top_}<b class="mini">Всички криптовалути</b></div><h1>Всички криптовалути</h1><div class="box glassy">${ic(I.search)}<input id="cq" placeholder="Търсене" autocomplete="off"><button id="clr" aria-label="Изчистване" hidden>${ic(I.x)}</button></div></div><div class="bar"><span>Криптовалути <b id="count"></b></span><button id="sortBtn"></button></div><div id="coins" class="group"></div><div id="none" hidden>${ic(I.search)}<b>Няма намерени резултати</b><p></p></div></main>`;
-async function load300(){if(coins.length>=300||busy)return;busy=true;try{const u=`coins/markets?vs_currency=${S.cur.toLowerCase()}&per_page=250&page=`,a=await api(u+1),b=await api(u+2);coins=a.concat(b).slice(0,300)}finally{busy=false}}
+let loading;
+function load300(){if(coins.length>=300)return Promise.resolve();const u=`coins/markets?vs_currency=${S.cur.toLowerCase()}&per_page=250&page=`;
+return loading||=Promise.all([api(u+1),api(u+2)]).then(([a,b])=>{coins=a.concat(b).slice(0,300)}).finally(()=>loading=null)}
 function cryptoScreen(){const q=$('#cq'),box=$('#coins'),sb=$('#sortBtn'),clr=$('#clr'),none=$('#none'),m=$('main');
-const draw=()=>{sb.textContent=KEYS.find(k=>k[0]==S.key)[1]+(S.desc?' ↓':' ↑');const s=q.value.toLowerCase().trim(),l=coins.filter(c=>(c.name+' '+c.symbol).toLowerCase().includes(s)).sort((a,b)=>(score(b)-score(a))*(S.desc?1:-1));
+const draw=()=>{sb.textContent=S.key?KEYS.find(k=>k[0]==S.key)[1]+(S.desc?' ↓':' ↑'):'Сортиране';const s=q.value.toLowerCase().trim(),l=coins.filter(c=>(c.name+' '+c.symbol).toLowerCase().includes(s)).sort((a,b)=>(score(b)-score(a))*(S.desc?1:-1));
 box.innerHTML=l.map(row).join('');box.querySelectorAll('[data-coin]').forEach(e=>{if(favs.includes(e.dataset.coin))e.classList.add('fav')});
 $('#count').textContent=coins.length||'…';clr.hidden=!q.value;const empty=coins.length>0&&!l.length;none.hidden=!empty;box.hidden=empty;none.querySelector('p').textContent=`Не е намерена криптовалута „${q.value.trim()}“`};
 q.oninput=draw;clr.onclick=()=>{q.value='';draw();q.focus()};
 m.onscroll=()=>{if(m.scrollTop>30&&m.scrollHeight-m.clientHeight>120)m.classList.add('small');else if(m.scrollTop<5)m.classList.remove('small')};
-sb.onclick=()=>{let key=S.key,desc=S.desc;const v=sheet('');v.classList.add('glass');const paint=()=>{v.firstChild.innerHTML=`<i class="grab"></i><b>Сортиране по</b>${KEYS.map(k=>`<button class="bar" data-k="${k[0]}" style="color:${k[0]==key?'#fff':'var(--mut)'}"><span>${k[1]}</span><span>${k[0]==key?dirT(desc)+(desc?' ↓':' ↑'):'↑↓'}</span></button>`).join('')}<button class="btn white" id="apply">Прилагане</button>`};paint();swipe(v);
+sb.onclick=()=>{let key=S.key,desc=S.desc;const v=sheet('');v.classList.add('glass');const paint=()=>{v.firstChild.innerHTML=`<i class="grab"></i><b>Сортиране по</b>${KEYS.map(k=>`<button class="bar" data-k="${k[0]}" style="color:${k[0]==key?'#fff':'var(--mut)'}"><span>${k[1]}</span><span>${k[0]==key?dirT(desc)+(desc?' ↓':' ↑'):''}</span></button>`).join('')}<button class="btn white" id="apply">Прилагане</button>`};paint();swipe(v);
 v.firstChild.onclick=e=>{const b=e.target.closest('button');if(!b)return;e.stopPropagation();if(b.id=='apply'){S.key=key;S.desc=desc;v.remove();draw()}else{desc=b.dataset.k==key?!desc:true;key=b.dataset.k;paint()}}};
 box.onclick=e=>{const b=e.target.closest('[data-coin]');if(b){S.coin=b.dataset.coin;go('coin')}};
 draw();load300().then(()=>{if(box.isConnected)draw()}).catch(()=>toast('Данните не се заредиха. Опитайте след минута'))}
@@ -608,22 +642,8 @@ function addMod(id){if(!homeM.some(m=>m.id==id)){homeM.push({id,wide:false});sav
 async function drawHome(){const el=$('#hm');if(!el||app.querySelector('.over'))return;if(!homeM.length){el.innerHTML='';return}
 try{const l=await markets(homeM.map(m=>m.id));if(!el.isConnected||el.querySelector('.moving'))return;el.innerHTML=homeM.map(m=>{const c=l.find(c=>c.id==m.id);return c?card(c,m.wide).replace(/<\/div>$/,'<i class="rz" aria-label="Оголемяване"></i></div>'):''}).join('')}catch(e){if(!el.children.length)el.innerHTML='<p>Модулите ще се заредят след малко.</p>'}}
 function modSheet(id){const m=homeM.find(m=>m.id==id);if(!m)return;const v=sheet(`<button class="btn gray">${m.wide?'Смаляване':'Оголемяване'}</button><button class="btn blue" style="background:#ff453a">Изтриване</button>`),[a,b]=v.querySelectorAll('button');a.onclick=()=>{v.remove();resize(id,!m.wide)};b.onclick=()=>{homeM=homeM.filter(x=>x!=m);saveHome();v.remove();drawHome()}}
-function homeEvents(){const el=$('#hm');let timer,drag,start,used=false,rz;edit=false;
-const set=on=>{edit=on;el.classList.toggle('edit',on)};
-el.oncontextmenu=e=>e.preventDefault();
-el.onpointerdown=e=>{const c=e.target.closest('.mod');if(!c)return;used=false;start={x:e.clientX,y:e.clientY};rz=edit&&e.target.closest('.rz');if(edit){drag=c;el.setPointerCapture(e.pointerId)}
-if(!rz)timer=setTimeout(()=>{used=true;navigator.vibrate?.(30);if(edit){drag=null;c.classList.remove('moving');modSheet(c.dataset.id)}else set(true)},edit?700:450)};
-el.onpointermove=e=>{if(!start||Math.hypot(e.clientX-start.x,e.clientY-start.y)<10)return;clearTimeout(timer);if(!drag||rz)return;used=true;drag.classList.add('moving');const o=document.elementFromPoint(e.clientX,e.clientY)?.closest('#hm .mod');if(o&&o!=drag){const all=[...el.children];el.insertBefore(drag,all.indexOf(drag)<all.indexOf(o)?o.nextSibling:o)}};
-el.onpointerup=el.onpointercancel=e=>{clearTimeout(timer);if(rz&&drag){const m=homeM.find(m=>m.id==drag.dataset.id),dx=e.clientX-start.x;m.wide=Math.abs(dx)<10?!m.wide:dx>0;saveHome();used=true;drag=null;drawHome()}else if(drag){drag.classList.remove('moving');const o=[...el.children].map(n=>n.dataset.id);homeM.sort((a,b)=>o.indexOf(a.id)-o.indexOf(b.id));saveHome();drag=null}start=null};
-el.onclick=e=>{const c=e.target.closest('.mod');if(c&&!used&&!edit){S.coin=c.dataset.id;go('coin')}};
-$('main').addEventListener('click',e=>{if(edit&&!e.target.closest('#hm'))set(false)})}
 let themes=[];
-function applyTheme(){const t=store.get('theme')||'';let v=document.getElementById('bgv');v?.remove();if(t.startsWith('video:')){app.style.background='';v=document.createElement('video');v.id='bgv';v.src=t.slice(6);v.muted=v.loop=v.autoplay=v.playsInline=true;document.body.prepend(v);v.play().catch(()=>{})}else app.style.background=t?`linear-gradient(#0008,#000b),${t}`:''}
 const tile=t=>t.kind=='video'?`<button data-bg="video:${esc(t.url)}"><video src="${esc(t.url)}#t=0.1" muted playsinline preload="metadata"></video></button>`:`<button data-bg="url(&quot;${esc(t.url)}&quot;) center/cover" style="background:url('${esc(t.url)}') center/cover" aria-label="Тема"></button>`;
-V.theme=()=>{const mine=store.get('myBg')||[],cats=[...new Set(themes.map(t=>t.category))];return`<main>${top_}<h1 class="sm">Тема</h1><button class="btn gray" id="up">Качване на снимка от галерия</button><input type="file" id="bgf" accept="image/*" hidden>${mine.length?`<p>Снимки</p><div class="sw">${mine.map((u,i)=>`<button data-mine="${i}" style="background:url(${u}) center/cover" aria-label="Моя снимка"></button>`).join('')}</div>`:''}${cats.map(n=>`<p>${esc(n)}</p><div class="sw">${themes.filter(t=>t.category==n).map(tile).join('')}</div>`).join('')}${Object.entries(BG).map(([n,l])=>`<p>${n}</p><div class="sw">${l.map(c=>`<button data-bg="${c}" style="background:${c}" aria-label="${n}"></button>`).join('')}</div>`).join('')}<button class="link" data-bg="">Черен фон по подразбиране</button></main>`};
-function themeScreen(){const set=v=>{store.set('theme',v);applyTheme()};
-app.querySelectorAll('[data-bg]').forEach(b=>b.onclick=()=>set(b.dataset.bg));app.querySelectorAll('[data-mine]').forEach(b=>b.onclick=()=>set(`url(${store.get('myBg')[b.dataset.mine]}) center/cover`));
-$('#up').onclick=()=>$('#bgf').click();$('#bgf').onchange=async e=>{try{const im=await createImageBitmap(e.target.files[0]),k=Math.min(1,900/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);const u=c.toDataURL('image/jpeg',.7);store.set('myBg',[u,...(store.get('myBg')||[])].slice(0,6));set(`url(${u}) center/cover`);render()}catch(x){toast('Снимката не може да се отвори')}}}
 const last0=extra;extra=name=>{$('.faceid')?.remove();
 if(name=='modules'||name=='theme'){clearInterval(tick);stopCam();if(name=='theme'){themeScreen();if(db)db.from('themes').select('category,kind,url').order('id').then(({data})=>{if(data&&JSON.stringify(data)!=JSON.stringify(themes)){themes=data;if(stack.at(-1)=='theme')render()}})}else{drawMods();$('#msearch').onclick=()=>{S.pick=true;go('find')};$('#mods').onclick=e=>{const c=e.target.closest('[data-id]');if(c){addMod(c.dataset.id);back()}}}return}
 last0(name);
@@ -631,7 +651,6 @@ if(name=='account')S.pick=false;
 if(name=='find'&&S.pick)$('#found').onclick=e=>{const b=e.target.closest('[data-coin]');if(b){addMod(b.dataset.coin);S.pick=false;stack.splice(-2);render()}};
 if(name=='coin'){const b=document.createElement('button');b.className='round star';b.setAttribute('aria-label','Любими');const paint=()=>{const on=favs.includes(S.coin);b.innerHTML=ic(STAR);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)};b.onclick=()=>{favs=favs.includes(S.coin)?favs.filter(f=>f!=S.coin):[...favs,S.coin];store.set('favs',favs);paint()};paint();$('.stick').append(b)}};
 applyTheme();
-const cp=V.crypto;V.crypto=()=>cp().replace(/<div class="box glassy">[\s\S]*?id="clr"[\s\S]*?<\/button><\/div>|<label class="box glassy">[\s\S]*?<\/label>/,`<button class="box glassy" data-go="csearch">${ic(I.search)}Търсене</button><input id="cq" type="hidden"><button id="clr" hidden></button>`);
 V.csearch=()=>`<main class="black"><div class="row stickrow"><label class="box glassy" style="flex:1">${ic(I.search)}<input id="sq" placeholder="Търсене" autocomplete="off" value="${esc(S.sq||'')}"><button id="sclr" aria-label="Изчистване">${ic(I.x)}</button></label><button class="round" data-back aria-label="Затвори">${ic(I.x)}</button></div><div id="found2" class="group"></div><div id="none" hidden>${ic(I.search)}<b>Няма намерени резултати</b><p></p></div></main>`;
 function csearch(){const q=$('#sq'),box=$('#found2'),none=$('#none'),clr=$('#sclr');
 const draw=()=>{const s=q.value.toLowerCase().trim(),l=coins.filter(c=>(c.name+' '+c.symbol).toLowerCase().includes(s));S.sq=q.value;clr.hidden=!q.value;box.innerHTML=l.map(row).join('');box.hidden=!l.length;none.hidden=!coins.length||!!l.length;none.querySelector('p').textContent=`Не е намерена криптовалута „${q.value.trim()}“`};
@@ -683,11 +702,12 @@ const inPlan=p=>{const l=cards.filter(c=>c.plan==p);return l.length?l:[{id:'x'+p
 V.cards=()=>{const mine=cards.filter(c=>(P().cards||[]).includes(c.id));return`<main>${top_}<h1 class="sm">Моите карти</h1>${mine.length?mine.map(c=>`<button class="cthumb wide" data-card="${c.id}">${cardFace(c,'front')}<span>${esc(c.name)}</span></button>`).join(''):'<p class="nocard">Нямате карти</p>'}<button class="btn white" data-go="addcard" style="margin-top:auto">Добавяне на карта</button></main>`};
 V.addcard=()=>`<main>${top_}<h1 class="sm">Добавяне на карта</h1>${PLANS.map(p=>`<h2 translate="no">${p}</h2><p>Безплатна след настройка на плана</p><div class="crow">${inPlan(p).map(c=>`<button class="cthumb" data-card="${c.id}">${cardFace(c,'front')}<span>${esc(c.name)}</span></button>`).join('')}</div>`).join('')}</main>`;
 V.carddetail=()=>{const c=S.card;return`<main>${top_}<h1 class="mid-t" translate="no">${esc(c.plan)}</h1><h2 class="mid-t">${esc(c.name)}</h2><p class="mid-t">${esc(c.info||'')}</p><button class="flip" id="flip" aria-label="Обръщане на картата"><span class="inner"><span>${cardFace(c,'front')}</span><span class="rear">${cardFace(c,'back')}</span></span></button><p class="mid-t">Изисква се план ${esc(c.plan)}</p><button class="btn white" data-go="upgrade">Надстройка до ${esc(c.plan)}</button></main>`};
-V.upgrade=()=>`<main>${top_}<h1 class="sm">Надстройка</h1>${PLANS.map(p=>`<div class="item"><span translate="no">${p}</span><small>Скоро</small></div>`).join('')}</main>`;
+V.upgrade=()=>{const plan=S.plan||PLANS[0];return`<main>${top_}<h1 class="sm">Надстройка</h1><div class="tabs2" translate="no">${PLANS.map(p=>`<button data-plan="${p}" class="${p==plan?'on':''}">${p}</button>`).join('')}</div><div class="card"><b translate="no">${plan}</b><p>Информацията за плана ще бъде добавена скоро.</p></div></main>`};
 function loadCards(){if(db)db.from('cards').select('*').order('id').then(({data})=>{if(data&&JSON.stringify(data)!=JSON.stringify(cards)){cards=data;if(['cards','addcard'].includes(stack.at(-1)))render()}})}
 const last2=extra;extra=name=>{last2(name);
 if(name=='cards'||name=='addcard'){loadCards();app.querySelectorAll('[data-card]').forEach(b=>b.onclick=()=>{S.card=cards.find(c=>c.id==b.dataset.card)||inPlan(b.dataset.card.slice(1))[0];go('carddetail')})}
-if(name=='carddetail')$('#flip').onclick=e=>e.currentTarget.classList.toggle('f');
+if(name=='carddetail'){$('#flip').onclick=e=>e.currentTarget.classList.toggle('f');$('[data-go="upgrade"]').addEventListener('click',()=>S.plan=S.card.plan)}
+if(name=='upgrade')app.querySelectorAll('[data-plan]').forEach(b=>b.onclick=()=>{S.plan=b.dataset.plan;render()});
 if(name=='crypto'){const m=$('main');m.onscroll=()=>m.style.setProperty('--p',Math.min(1,m.scrollTop/56));m.onscroll()}};
 lock();
 render();
