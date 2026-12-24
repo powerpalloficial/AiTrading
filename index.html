@@ -193,6 +193,17 @@ body{background:transparent!important}#bgv{position:fixed;inset:0;margin:auto;wi
 #hm.edit .mod{touch-action:none;animation:jig .3s infinite alternate ease-in-out}#hm.edit .mod:nth-child(2n){animation-delay:-.15s}
 #hm.edit .rz{display:block;position:absolute;right:0;bottom:0;width:34px;height:34px;border-right:4px solid #fff;border-bottom:4px solid #fff;border-radius:0 0 20px 0}
 @keyframes jig{from{transform:rotate(-.7deg)}to{transform:rotate(.7deg)}}
+.chead .top{position:relative}.chead .mini{position:absolute;left:50%;top:50%;translate:-50% -50%;white-space:nowrap;font-size:16px}
+.cry .chead h1,.cry.small .chead h1{display:block;font-size:min(30px,7.4vw);white-space:nowrap;margin:0;max-height:44px;overflow:hidden;transition:max-height .25s,opacity .2s,margin .25s}
+.cry.small .chead h1{max-height:0;opacity:0;margin-bottom:-12px}
+.stickrow{position:sticky;top:0;z-index:4;align-items:center;flex:none}.stickrow .round{display:grid;place-items:center;background:#ffffff24}.stickrow .box{min-width:0;background:#222}
+#sclr{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#ffffff26}#sclr svg{width:16px;height:16px}
+#found2{display:block}
+#bgv{position:fixed;inset:0;width:100vw;max-width:none;height:100%;opacity:1;z-index:-1}#bgv:after{content:"";position:absolute;inset:0;background:#0003}#bgv video{width:100%;height:100%;object-fit:cover}
+.moving{animation:none!important;pointer-events:none;z-index:5;opacity:.85}
+.thead{display:flex;align-items:center;justify-content:center;position:relative;min-height:46px;flex:none}.thead .round{position:absolute;left:0;display:grid;place-items:center}.thead h1{margin:0;font-size:22px}
+.tabs2{display:flex;gap:8px;overflow-x:auto;flex:none}.tabs2 button{flex:none;padding:10px 18px;border-radius:30px;background:#ffffff14}.tabs2 .on{background:#fff;color:#000}
+.sw.big3{grid-template-columns:repeat(3,1fr);flex:none}.sw.big3 button{aspect-ratio:9/16;overflow:hidden;font-size:34px;border:1px solid #ffffff22}.sw video{width:100%;height:100%;object-fit:cover}
 </style>
 </head>
 <body>
@@ -369,15 +380,15 @@ const big=v=>v==null?'—':v.toLocaleString('bg-BG',{maximumFractionDigits:0});
 V.coin=()=>`<main>${top_}<div id="detail"><p>Зареждане...</p></div></main>`;
 async function coinScreen(){const el=$('#detail');let c;try{[c]=await api('coins/markets?vs_currency='+S.cur.toLowerCase()+'&ids='+encodeURIComponent(S.coin));if(!c)throw 0}catch(e){el.innerHTML='<p>Данните не се заредиха. Опитайте пак след минута.</p>';return}if(!el.isConnected)return;
 el.innerHTML=`<div class="bar"><div><p class="cname" translate="no">${esc(c.symbol.toUpperCase())} - ${esc(c.name)}</p><h1 id="price"></h1><div id="chg"></div></div><img class="logo" src="${esc(c.image)}" alt=""></div><svg id="chart" viewBox="0 0 100 60" preserveAspectRatio="none"></svg><div id="tip" class="card" hidden></div><div class="ranges">${R.map((r,i)=>`<button data-r="${i}">${r[0]}</button>`).join('')}<button id="type" aria-label="Вид диаграма">${ic(I.candle)}</button></div><h2 class="sh">Статистика</h2><div class="group stats">${[['Пазарна капитализация',short(c.market_cap)+' '+sym()],['Ранг по пазарна капитализация',c.market_cap_rank?'#'+c.market_cap_rank:'—'],['Наличност в обращение',short(c.circulating_supply)],['Максимална наличност',short(c.max_supply)],['24-часов обем на търговия',short(c.total_volume)+' '+sym()]].map(x=>`<div class="item"><span>${x[0]}</span><b>${x[1]}</b></div>`).join('')}</div>`;
-let d=[],range=0,candle=false,req=0;const svg=$('#chart');
+let d=[],range=0,candle=false,req=0,drawn=false;const svg=$('#chart');
 const head=(j,scrub)=>{const p=d[j],diff=p.c-d[0].o,up=diff>=0,col=up?'#3ddc84':'#ff5c5c';$('#price').textContent=money(p.c);$('#chg').innerHTML=`<span style="color:${col}">${up?'+':'-'}${money(Math.abs(diff))} ${up?'▲':'▼'} ${Math.abs(diff/d[0].o*100).toFixed(2)}%</span> <span style="color:var(--mut)">${scrub?new Date(p.t).toLocaleString('bg-BG',range<2?{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}:{day:'numeric',month:'short',year:'numeric'}):R[range][4]}</span>`};
 const plot=cur=>{const lo=Math.min(...d.map(p=>p.l)),h=Math.max(...d.map(p=>p.h))-lo||1,Y=v=>57-(v-lo)/h*54,X=j=>j/(d.length-1)*100,col=d.at(-1).c>=d[0].o?'#3ddc84':'#ff5c5c';let out;
 const ln=(x1,y1,x2,y2,co,w)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${co}" stroke-width="${w}" vector-effect="non-scaling-stroke"/>`;
 if(candle){const n=Math.ceil(d.length/40);out='';for(let j=0;j<d.length;j+=n){const g=d.slice(j,j+n),o=g[0].o,cl=g.at(-1).c,co=cl>=o?'#3ddc84':'#ff5c5c',x=X(j+(g.length-1)/2);out+=ln(x,Y(Math.max(...g.map(p=>p.h))),x,Y(Math.min(...g.map(p=>p.l))),co,1)+ln(x,Y(o),x,Y(cl)+.3,co,5)}}
 else out=`<polyline points="${d.map((p,j)=>X(j)+','+Y(p.c)).join(' ')}" fill="none" stroke="${col}" style="filter:drop-shadow(0 7px 7px ${col}) drop-shadow(0 -7px 7px ${col}88)" stroke-width="2" vector-effect="non-scaling-stroke"/>`;
-svg.innerHTML=out+(cur!=null?(candle?ln(X(cur),0,X(cur),60,'#fff',1):`<linearGradient id="fade" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="60"><stop offset="0" stop-color="${col}" stop-opacity="0"/><stop offset=".5" stop-color="${col}"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient><path d="M${X(cur)} 0L${X(cur)+.5} 30L${X(cur)} 60L${X(cur)-.5} 30Z" fill="url(#fade)"/>`):'')+(candle?'':`<path d="M${X(cur??d.length-1)} ${Y(d[cur??d.length-1].c)}h.001" stroke="${col}" stroke-width="11" stroke-linecap="round" vector-effect="non-scaling-stroke"/>`)};
+svg.innerHTML=out+(cur!=null?(candle?ln(X(cur),0,X(cur),60,'#fff',1):`<linearGradient id="fade" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="60"><stop offset="0" stop-color="${col}" stop-opacity="0"/><stop offset=".5" stop-color="${col}"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient><path d="M${X(cur)} 0L${X(cur)+.22} 30L${X(cur)} 60L${X(cur)-.22} 30Z" fill="url(#fade)"/>`):'')+(candle?'':`<path d="M${X(cur??d.length-1)} ${Y(d[cur??d.length-1].c)}h.001" stroke="${col}" stroke-width="11" stroke-linecap="round" vector-effect="non-scaling-stroke"/>`)};
 const show=async i=>{range=i;const n=++req;el.querySelectorAll('[data-r]').forEach(b=>b.classList.toggle('on',+b.dataset.r==i));d=[];svg.innerHTML='';
-try{const h=await history(c,i);if(n!=req||!svg.isConnected)return;d=h;head(d.length-1);plot();svg.classList.remove('draw');svg.getBoundingClientRect();svg.classList.add('draw')}catch(e){if(n==req){$('#price').textContent=money(c.current_price);$('#chg').textContent='Няма данни за този период'}}};
+try{const h=await history(c,i);if(n!=req||!svg.isConnected)return;d=h;head(d.length-1);plot();if(!drawn){drawn=true;svg.classList.add('draw');setTimeout(()=>svg.classList.remove('draw'),1200)}}catch(e){if(n==req){$('#price').textContent=money(c.current_price);$('#chg').textContent='Няма данни за този период'}}};
 const move=e=>{if(!d.length)return;const b=svg.getBoundingClientRect(),j=Math.round(Math.min(1,Math.max(0,(e.clientX-b.left)/b.width))*(d.length-1));head(j,true);plot(j);const t=$('#tip');t.hidden=!candle;if(candle){const n=Math.ceil(d.length/40),a=Math.floor(j/n)*n,g=d.slice(a,a+n),o=g[0].o,c=g.at(-1).c;t.innerHTML=[['Отваряне',money(o)],['Затваряне',money(c)],['Най-високо',money(Math.max(...g.map(x=>x.h)))],['Най-ниско',money(Math.min(...g.map(x=>x.l)))],['Промяна',((c-o)/o*100).toFixed(2)+'%']].map(x=>`<span>${x[0]}</span><b>${x[1]}</b>`).join('')}};
 svg.onpointerdown=e=>{svg.setPointerCapture(e.pointerId);move(e)};svg.onpointermove=e=>{if(e.buttons)move(e)};svg.onpointerup=svg.onpointercancel=()=>{$('#tip').hidden=true;if(d.length){head(d.length-1);plot()}};
 el.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>show(+b.dataset.r));$('#type').onclick=()=>{candle=!candle;$('#type').innerHTML=ic(candle?I.line:I.candle);if(d.length)plot()};show(0)}
@@ -579,7 +590,7 @@ async function drawMods(){const el=$('#mods');if(!el)return;try{const l=await ma
 function addMod(id){if(!homeM.some(m=>m.id==id)){homeM.push({id,wide:false});saveHome()}}
 async function drawHome(){const el=$('#hm');if(!el||app.querySelector('.over'))return;if(!homeM.length){el.innerHTML='';return}
 try{const l=await markets(homeM.map(m=>m.id));if(!el.isConnected||el.querySelector('.moving'))return;el.innerHTML=homeM.map(m=>{const c=l.find(c=>c.id==m.id);return c?card(c,m.wide).replace(/<\/div>$/,'<i class="rz" aria-label="Оголемяване"></i></div>'):''}).join('')}catch(e){if(!el.children.length)el.innerHTML='<p>Модулите ще се заредят след малко.</p>'}}
-function modSheet(id){const m=homeM.find(m=>m.id==id);if(!m)return;const v=sheet(`<button class="btn gray">${m.wide?'Смаляване':'Оголемяване'}</button><button class="btn blue" style="background:#ff453a">Изтриване</button>`),[a,b]=v.querySelectorAll('button');a.onclick=()=>{m.wide=!m.wide;saveHome();v.remove();drawHome()};b.onclick=()=>{homeM=homeM.filter(x=>x!=m);saveHome();v.remove();drawHome()}}
+function modSheet(id){const m=homeM.find(m=>m.id==id);if(!m)return;const v=sheet(`<button class="btn gray">${m.wide?'Смаляване':'Оголемяване'}</button><button class="btn blue" style="background:#ff453a">Изтриване</button>`),[a,b]=v.querySelectorAll('button');a.onclick=()=>{v.remove();resize(id,!m.wide)};b.onclick=()=>{homeM=homeM.filter(x=>x!=m);saveHome();v.remove();drawHome()}}
 function homeEvents(){const el=$('#hm');let timer,drag,start,used=false,rz;edit=false;
 const set=on=>{edit=on;el.classList.toggle('edit',on)};
 el.oncontextmenu=e=>e.preventDefault();
@@ -602,6 +613,46 @@ last0(name);
 if(name=='account')S.pick=false;
 if(name=='find'&&S.pick)$('#found').onclick=e=>{const b=e.target.closest('[data-coin]');if(b){addMod(b.dataset.coin);S.pick=false;stack.splice(-2);render()}};
 if(name=='coin'){const b=document.createElement('button');b.className='round star';b.setAttribute('aria-label','Любими');const paint=()=>{const on=favs.includes(S.coin);b.innerHTML=ic(STAR);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)};b.onclick=()=>{favs=favs.includes(S.coin)?favs.filter(f=>f!=S.coin):[...favs,S.coin];store.set('favs',favs);paint()};paint();$('.stick').append(b)}};
+applyTheme();
+const cp=V.crypto;V.crypto=()=>cp().replace(/<div class="box glassy">[\s\S]*?id="clr"[\s\S]*?<\/button><\/div>|<label class="box glassy">[\s\S]*?<\/label>/,`<button class="box glassy" data-go="csearch">${ic(I.search)}Търсене</button><input id="cq" type="hidden"><button id="clr" hidden></button>`);
+V.csearch=()=>`<main class="black"><div class="row stickrow"><label class="box glassy" style="flex:1">${ic(I.search)}<input id="sq" placeholder="Търсене" autocomplete="off" value="${esc(S.sq||'')}"><button id="sclr" aria-label="Изчистване">${ic(I.x)}</button></label><button class="round" data-back aria-label="Затвори">${ic(I.x)}</button></div><div id="found2" class="group"></div><div id="none" hidden>${ic(I.search)}<b>Няма намерени резултати</b><p></p></div></main>`;
+function csearch(){const q=$('#sq'),box=$('#found2'),none=$('#none'),clr=$('#sclr');
+const draw=()=>{const s=q.value.toLowerCase().trim(),l=coins.filter(c=>(c.name+' '+c.symbol).toLowerCase().includes(s));S.sq=q.value;clr.hidden=!q.value;box.innerHTML=l.map(row).join('');box.hidden=!l.length;none.hidden=!coins.length||!!l.length;none.querySelector('p').textContent=`Не е намерена криптовалута „${q.value.trim()}“`};
+q.oninput=draw;clr.onclick=()=>{q.value='';draw();q.focus()};box.onclick=e=>{const b=e.target.closest('[data-coin]');if(b){S.coin=b.dataset.coin;go('coin')}};
+draw();q.focus();load300().then(()=>{if(box.isConnected)draw()}).catch(()=>toast('Данните не се заредиха. Опитайте след минута'))}
+function flip(el,change){const old=new Map([...el.children].map(c=>[c,c.getBoundingClientRect()]));change();
+old.forEach((a,c)=>{if(c.classList.contains('moving'))return;const b=c.getBoundingClientRect(),dx=a.left-b.left,dy=a.top-b.top;
+if(dx||dy||a.width!=b.width)c.animate?.([{translate:`${dx}px ${dy}px`,width:a.width+'px'},{translate:'0px 0px',width:b.width+'px'}],{duration:320,easing:'cubic-bezier(.2,.8,.2,1)'})})}
+function resize(id,wide){const el=$('#hm'),m=homeM.find(m=>m.id==id),c=el&&[...el.children].find(c=>c.dataset.id==id);if(!m||!c||m.wide==wide)return;m.wide=wide;saveHome();flip(el,()=>c.classList.toggle('wide',wide))}
+function homeEvents(){const el=$('#hm');let timer,drag,start,used=false,rz,off,swapped=0;edit=false;
+const set=on=>{edit=on;el.classList.toggle('edit',on)};
+el.oncontextmenu=e=>e.preventDefault();
+el.onpointerdown=e=>{const c=e.target.closest('.mod');if(!c)return;used=false;start={x:e.clientX,y:e.clientY};rz=edit&&e.target.closest('.rz');
+if(edit){drag=c;const r=c.getBoundingClientRect();off={x:e.clientX-r.left,y:e.clientY-r.top};el.setPointerCapture(e.pointerId)}
+if(!rz)timer=setTimeout(()=>{used=true;navigator.vibrate?.(30);if(edit){drag=null;modSheet(c.dataset.id)}else set(true)},edit?700:450)};
+el.onpointermove=e=>{if(!start)return;const dx=e.clientX-start.x;if(Math.hypot(dx,e.clientY-start.y)<10&&!drag?.classList.contains('moving'))return;clearTimeout(timer);if(!drag)return;used=true;
+if(rz){if(Math.abs(dx)>40)resize(drag.dataset.id,dx>0);return}
+drag.classList.add('moving');
+const o=document.elementFromPoint(e.clientX,e.clientY)?.closest('#hm .mod');
+if(o&&o!=drag&&Date.now()-swapped>320){swapped=Date.now();const all=[...el.children];flip(el,()=>el.insertBefore(drag,all.indexOf(drag)<all.indexOf(o)?o.nextSibling:o))}
+drag.style.translate='';const r=drag.getBoundingClientRect();drag.style.translate=`${e.clientX-off.x-r.left}px ${e.clientY-off.y-r.top}px`};
+el.onpointerup=el.onpointercancel=e=>{clearTimeout(timer);const d=drag;drag=null;
+if(rz&&d){if(Math.abs(e.clientX-start.x)<10)resize(d.dataset.id,!d.classList.contains('wide'));used=true}
+else if(d?.classList.contains('moving')){const from=d.style.translate;d.classList.remove('moving');d.style.translate='';d.animate?.([{translate:from},{translate:'0px 0px'}],{duration:250,easing:'ease-out'});const o=[...el.children].map(n=>n.dataset.id);homeM.sort((a,b)=>o.indexOf(a.id)-o.indexOf(b.id));saveHome()}start=null};
+el.onclick=e=>{const c=e.target.closest('.mod');if(c&&!used&&!edit){S.coin=c.dataset.id;go('coin')}};
+$('main').addEventListener('click',e=>{if(edit&&!e.target.closest('#hm'))set(false)})}
+function applyTheme(){const t=store.get('theme')||'';document.getElementById('bgv')?.remove();app.style.background='';if(!t)return;const d=document.createElement('div');d.id='bgv';
+if(t.startsWith('video:')){const v=document.createElement('video');v.src=t.slice(6);v.muted=v.loop=v.autoplay=v.playsInline=true;d.append(v);setTimeout(()=>v.play().catch(()=>{}))}else d.style.background=t;document.body.prepend(d)}
+const themeList=()=>themes.length?themes:Object.entries(BG).flatMap(([category,l])=>l.map(url=>({category,kind:'css',url})));
+const tile2=t=>t.kind=='css'?`<button data-bg="${esc(t.url)}" style="background:${esc(t.url)}" aria-label="Фон"></button>`:tile(t);
+V.theme=()=>{const all=themeList(),cats=['Снимки',...new Set(all.map(t=>t.category))],cat=cats.includes(S.cat)?S.cat:cats[1]||cats[0],mine=store.get('myBg')||[];
+return`<main><div class="thead"><button class="round" data-back aria-label="Затвори">${ic(I.x)}</button><h1>Фон</h1></div><div class="tabs2">${cats.map(c=>`<button data-cat="${esc(c)}" class="${c==cat?'on':''}">${esc(c)}</button>`).join('')}</div><div class="sw big3">${cat=='Снимки'?`<button id="up" aria-label="Качване от галерия">+</button>${mine.map((u,i)=>`<button data-mine="${i}" style="background:url(${u}) center/cover" aria-label="Моя снимка"></button>`).join('')}`:all.filter(t=>t.category==cat).map(tile2).join('')}</div><input type="file" id="bgf" accept="image/*" hidden><button class="link" data-bg="">Черен фон по подразбиране</button></main>`};
+function themeScreen(){const set=v=>{store.set('theme',v);applyTheme()};
+app.querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>{S.cat=b.dataset.cat;render()});
+app.querySelectorAll('[data-bg]').forEach(b=>b.onclick=()=>set(b.dataset.bg));app.querySelectorAll('[data-mine]').forEach(b=>b.onclick=()=>set(`url(${store.get('myBg')[b.dataset.mine]}) center/cover`));
+const up=$('#up');if(up)up.onclick=()=>$('#bgf').click();
+$('#bgf').onchange=async e=>{try{const im=await createImageBitmap(e.target.files[0]),k=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);const u=c.toDataURL('image/jpeg',.85);store.set('myBg',[u,...(store.get('myBg')||[])].slice(0,4));set(`url(${u}) center/cover`);render()}catch(x){toast('Снимката не може да се отвори')}}}
+const last1=extra;extra=name=>{last1(name);if(name=='csearch')csearch()};
 applyTheme();
 lock();
 render();
