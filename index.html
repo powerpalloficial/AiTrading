@@ -327,6 +327,8 @@ body{background:transparent!important}
 body:not(.bg) #bgv{display:none}
 #bgv{bottom:env(safe-area-inset-bottom,0px);height:auto}
 #chart{overflow:visible}
+.blocked{align-items:center;justify-content:center;text-align:center;gap:24px}.blocked svg{width:96px;height:96px;stroke-width:1.3}.blocked p{color:#fff;font-size:19px;overflow-wrap:anywhere}
+main>*{flex-shrink:0}
 </style>
 </head>
 <body>
@@ -336,7 +338,7 @@ body:not(.bg) #bgv{display:none}
 const db=window.supabase?supabase.createClient('https://pazdgvwvfxzwvtorecwy.supabase.co','sb_publishable_dz2I_PXUmurDvVuPCx2GIQ_9dlyOHh9'):null;
 let videoUrl='';
 async function rpc(fn,args){if(!db){toast('Няма връзка със сървъра');return null}
-const{data,error}=await db.rpc(fn,args);if(error){console.error(error);toast('Грешка: '+error.message);return null}return data}
+const{data,error}=await db.rpc(fn,args);if(error){console.error(error);/блокиран/.test(error.message)?checkBlock():toast('Грешка: '+error.message);return null}return data}
 const C='BG България 359|GR Гърция 30|RO Румъния 40|RS Сърбия 381|MK Северна Македония 389|TR Турция 90|DE Германия 49|GB Великобритания 44|FR Франция 33|IT Италия 39|ES Испания 34|AT Австрия 43|NL Нидерландия 31|BE Белгия 32|CH Швейцария 41|PL Полша 48|CZ Чехия 420|HU Унгария 36|PT Португалия 351|SE Швеция 46|NO Норвегия 47|DK Дания 45|IE Ирландия 353|CY Кипър 357|UA Украйна 380|US САЩ 1|CA Канада 1|AE ОАЕ 971|AU Австралия 61'.split('|').map(s=>{const a=s.split(' ');return{i:a[0],d:'+'+a.pop(),n:a.slice(1).join(' ')}});
 const flag=i=>`<img class="flag" src="https://flagcdn.com/w80/${i.toLowerCase()}.png" alt="${i}">`;
 const ic=p=>`<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
@@ -379,7 +381,7 @@ q.oninput=draw;draw();l.onclick=e=>{const b=e.target.closest('[data-i]');if(b){S
 function confirmBox(kind,next){const ph=kind=='phone';const v=sheet(`<div class="who" translate="no">${ph?flag(S.c.i):ic(I.mail)}<b>${ph?full():esc(S.email)}</b></div><p>${ph?'Верен ли е този номер?':'Това ли е вашият имейл?'}${next=='otp'?' Ще ви изпратим код за потвърждение на него.':''}</p><button class="btn white" id="ok">Потвърждение</button><button class="btn gray" id="no">Назад</button>`);
 v.classList.add('mid');const ok=v.querySelector('#ok');ok.onclick=async()=>{S.mode=kind;if(!ph&&next=='pin'){const f=await rpc('account_by_email',{p_email:S.email});if(f!==true){if(f===false){v.remove();toast('Имейлът не е свързан с профил')}return}}if(ph&&next=='pin'){ok.disabled=true;const found=await rpc('account_exists',{p_phone:num()});ok.disabled=false;if(found!==true){if(found===false){v.remove();toast('Няма акаунт с този номер')}return}}S.pinMode='login';go(next)};v.querySelector('#no').onclick=()=>v.remove()}
 async function verify(i){i.disabled=true;const res=await rpc('check_code',{p_phone:num(),p_code:i.value});
-if(res=='ok'){S.reg={};S.code=i.value;S.mode='phone';stack=['home','register'];render()}
+if(res=='ok'){S.reg={};S.need=false;S.code=i.value;S.mode='phone';stack=['home','register'];render()}
 else if(res=='exists'){S.mode='phone';S.pinMode='login';stack=['home','login'];render();toast('Този номер вече има акаунт')}
 else{if(res)toast('Грешен код');i.disabled=false;i.value='';i.oninput();i.focus()}}
 function render(){clearInterval(timer);const name=stack[stack.length-1];app.innerHTML=V[name]();document.body.classList.toggle('bg',['account','profile','pin','theme'].includes(name));
@@ -402,7 +404,7 @@ const ua=navigator.userAgent,devName=/iPhone/.test(ua)?'iPhone':/iPad/.test(ua)?
 const P=()=>S.me?.profile||{};
 const initials=()=>(P().name||'').trim().split(/\s+/).map(w=>w[0]||'').slice(0,2).join('').toUpperCase()||'AI';
 const face=()=>P().photo?`<img src="${esc(P().photo)}" alt="">`:ic(I.user);
-async function loadMe(){const m=await rpc('me',{p_token:S.token});if(m){S.me=m;return true}return false}
+async function loadMe(){const m=await rpc('me',{p_token:S.token});if(m?.blocked){showBlock(m.blocked);return false}if(m){S.me=m;return true}return false}
 async function save(data){const m=await rpc('save_profile',{p_token:S.token,p_data:data});if(m===true){Object.assign(S.me.profile,data);return true}return false}
 const head=t=>`${top_}<h1 class="sm">${t}</h1>`;
 const item=(go,t)=>`<button class="item" data-go="${go}">${t}<span>›</span></button>`;
@@ -425,14 +427,15 @@ const why=r=>r=='locked'?'Твърде много опити. Опитайте �
 $('.pad').onclick=async e=>{const k=e.target.dataset.k;if(!k||lock)return;p=k=='x'?p.slice(0,-1):(p+k).slice(0,6);paint();if(p.length<6)return;
 if(set&&!S.first){S.first=p;render();return}
 if(set&&S.first!=p){S.first='';render();toast('Кодовете не съвпадат');return}
-if(S.mode=='email'&&m=='login'){lock=true;const r=await rpc('login_email',{p_email:S.email,p_pin:p,p_device:dev,p_name:devName});if(r?.status=='ok'){S.c=C.find(c=>r.phone.startsWith(c.d))||C[0];S.phone=r.phone.slice(S.c.d.length);return enter(r.token)}if(r?.status=='2fa'){S.c=C.find(c=>r.phone.startsWith(c.d))||C[0];S.phone=r.phone.slice(S.c.d.length);return twofa(r.phone,p)}return fail(r&&(r.status=='locked'?'Твърде много опити':'Грешен PIN'))}
+if(S.mode=='email'&&m=='login'){lock=true;const r=await rpc('login_email',{p_email:S.email,p_pin:p,p_device:dev,p_name:devName});if(r?.status=='ok'){S.c=C.find(c=>r.phone.startsWith(c.d))||C[0];S.phone=r.phone.slice(S.c.d.length);return enter(r.token)}if(r?.status=='blocked')return showBlock(r.message);if(r?.status=='2fa'){S.c=C.find(c=>r.phone.startsWith(c.d))||C[0];S.phone=r.phone.slice(S.c.d.length);return twofa(r.phone,p)}return fail(r&&(r.status=='locked'?'Твърде много опити':'Грешен PIN'))}
 lock=true;
 if(m=='create'){const r=await rpc('register',{p_phone:num(),p_code:S.code,p_info:S.reg,p_pin:p,p_device:dev,p_name:devName});
-if(r?.status=='created')return enter(r.token,'Акаунтът е създаден');return fail(r&&'Номерът вече е регистриран')}
+if(r?.status=='created')return enter(r.token,'Акаунтът е създаден');if(r?.status=='email_used'){back();return toast('Имейлът е свързан с друг профил')}return fail(r&&'Номерът вече е регистриран')}
 if(m=='old'){const r=await rpc('verify_pin',{p_token:S.token,p_pin:p});if(r=='ok'){S.oldPin=p;S.pinMode='new';render()}else fail(r&&why(r));return}
 if(m=='new'){const r=await rpc('set_pin',{p_token:S.token,p_old:S.oldPin,p_new:p});if(r=='ok'){back();toast('PIN кодът е сменен')}else fail(r&&why(r));return}
 const r=await rpc('login',{p_phone:num(),p_pin:p,p_device:dev,p_name:devName});
 if(r?.status=='ok')return enter(r.token);
+if(r?.status=='blocked')return showBlock(r.message);
 if(r?.status=='2fa')return twofa(num(),p);
 fail(r&&(r.status=='none'?'Няма такъв акаунт':why(r.status)))}}
 function extra(name){clearInterval(timer2);
@@ -471,7 +474,8 @@ const move=e=>{if(!d.length)return;const b=svg.getBoundingClientRect(),j=Math.ro
 svg.onpointerdown=e=>{svg.setPointerCapture(e.pointerId);move(e)};svg.onpointermove=e=>{if(e.buttons)move(e)};svg.onpointerup=svg.onpointercancel=()=>{$('#tip').hidden=true;if(d.length){head(d.length-1);plot()}};
 el.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>show(+b.dataset.r));$('#type').onclick=()=>{candle=!candle;$('#type').innerHTML=ic(candle?I.line:I.candle);if(d.length)plot()};show(0)}
 let txs=[];
-const txRow=t=>`<div class="item"><span>${t.type=='deposit'?'Депозит':'Теглене'}<small>${new Date(t.created_at).toLocaleString('bg-BG')}</small></span><b>${P().hideBalance?dots(money(t.amount*S.rate)):(t.type=='deposit'?'+':'-')+money(t.amount*S.rate)}</b></div>`;
+const sumTx=l=>l.reduce((s,t)=>s+(t.status=='rejected'?0:t.type=='deposit'?1:-1)*t.amount,0);
+const txRow=t=>`<div class="item"><span>${t.type=='deposit'?'Депозит':'Теглене'}${t.status=='pending'?' · В очакване':t.status=='rejected'?' · Отхвърлено':''}<small>${new Date(t.created_at).toLocaleString('bg-BG')}</small></span><b>${P().hideBalance?dots(money(t.amount*S.rate)):(t.type=='deposit'?'+':'-')+money(t.amount*S.rate)}</b></div>`;
 const act=(a,i,l)=>`<button data-a="${a}"><i>${i}</i>${l}</button>`;
 const acc=V.account;
 V.account=()=>acc().replace('<h1>'+(P().hideBalance?'••••':'0,00 €')+'</h1></div>',`<h1 id="bal">…</h1></div><div class="acts">${act('add',ic(I.plus),'Добавяне на пари')}${act('move',ic(I.lock),'Заключване')}${act('data',ic(I.assets),'Активи')}${act('more','⋯','Още')}</div><div id="tx" class="group"></div>`);
@@ -479,7 +483,7 @@ V.tx=()=>`<main>${top_}<h1 class="sm">Транзакции</h1><label class="box
 const oldExtra=extra;
 extra=name=>{oldExtra(name);
 if(name=='account'){$('.acts').onclick=e=>{const a=e.target.closest('[data-a]')?.dataset.a;if(a=='more'){sheet(['Извлечения','Тема'].map(t=>`<button class="btn gray">${t}</button>`).join('')).firstChild.onclick=e=>{if(e.target==e.currentTarget.lastElementChild)go('theme');else toast('Скоро')}}else if(a)toast('Скоро')};
-rpc('my_tx',{p_token:S.token}).then(l=>{if(!l||!$('#tx'))return;txs=l;const sum=l.reduce((s,t)=>s+(t.type=='deposit'?1:-1)*t.amount,0);$('#bal').textContent=P().hideBalance?dots(money(sum*S.rate)):money(sum*S.rate);
+rpc('my_tx',{p_token:S.token}).then(l=>{if(!l||!$('#tx'))return;txs=l;const sum=sumTx(l);$('#bal').textContent=P().hideBalance?dots(money(sum*S.rate)):money(sum*S.rate);
 $('#tx').innerHTML=(l.slice(0,2).map(txRow).join('')||'<div class="item">Все още няма транзакции</div>')+(l.length>2?'<button class="item" data-go="tx">Показване на всички</button>':'')})}
 if(name=='tx')$('#tq').oninput=e=>{const s=e.target.value.toLowerCase();app.querySelectorAll('.group .item').forEach(i=>i.hidden=!i.textContent.toLowerCase().includes(s))}};
 const store={get:k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
@@ -491,11 +495,18 @@ async function rate(){if(S.cur=='EUR')return S.rate=1;try{const{rates}=await api
 const look=()=>document.documentElement.style.setProperty('--z',S.size);look();
 for(const ev of['gesturestart','gesturechange','dblclick'])document.addEventListener(ev,e=>e.preventDefault(),{passive:false});
 document.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
-async function deviceInfo(token){let model=devName,place='';
-try{const h=await navigator.userAgentData?.getHighEntropyValues(['model']);if(h?.model)model=devName+' '+h.model}catch(e){}
-try{const j=await(await fetch('https://ipwho.is/')).json();if(j.success)place=[j.city,j.region].filter(Boolean).join(', ')}catch(e){}
-await db.rpc('set_device_info',{p_token:token,p_model:model,p_place:place});if(S.token==token)await loadMe()}
-async function enter(token,msg){S.token=token;if(!await loadMe())return;S.locked=false;store.set('who',{c:S.c.i,p:S.phone});await rate();stack=['home','account'];render();if(msg)toast(msg);deviceInfo(token)}
+async function deviceInfo(token){let model=devName,place='';const n=navigator,info={'Устройство':devName,'Браузър':n.userAgent,'Платформа':n.platform,'Езици':(n.languages||[n.language]).join(', '),'Часова зона':Intl.DateTimeFormat().resolvedOptions().timeZone,'Екран':`${screen.width}×${screen.height} @${devicePixelRatio}x`,'Прозорец':`${innerWidth}×${innerHeight}`,'Процесорни ядра':n.hardwareConcurrency,'Памет (GB)':n.deviceMemory,'Точки на докосване':n.maxTouchPoints,'Мрежа':n.connection?.effectiveType,'Бисквитки':n.cookieEnabled?'да':'не','Откъде е отворено':document.referrer};
+try{const h=await n.userAgentData?.getHighEntropyValues(['model','platformVersion']);if(h?.model){model=devName+' '+h.model;info['Модел']=h.model}if(h?.platformVersion)info['Версия на системата']=h.platformVersion}catch(e){}
+try{const j=await(await fetch('https://ipwho.is/')).json();if(j.success){place=[j.city,j.region].filter(Boolean).join(', ');Object.assign(info,{'IP адрес':j.ip,'Град':j.city,'Регион':j.region,'Държава':j.country,'Приблизителни координати':`${j.latitude}, ${j.longitude}`,'Интернет доставчик':j.connection?.isp})}}catch(e){}
+await db.rpc('set_device_info',{p_token:token,p_model:model,p_place:place,p_info:info});if(S.token==token)await loadMe()}
+async function enter(token,msg){S.token=token;if(!await loadMe())return;S.locked=false;store.set('who',{c:S.c.i,p:S.phone});await rate();const d=S.me.profile;S.need=['name','username','citizen','birth','address','city','zip'].some(k=>!d[k]);
+if(S.need){const[first,...rest]=(d.name||'').split(' ');S.reg={...d,first,last:rest.join(' ')}}
+stack=['home',S.need?'register':'account'];render();if(msg)toast(msg);deviceInfo(token)}
+function showBlock(msg){S.blocked=msg;S.locked=false;stack=['home','blocked'];render()}
+V.blocked=()=>`<main class="black blocked">${ic(I.lock)}<p>${esc(S.blocked)}</p></main>`;
+async function checkBlock(){if(!db||!S.token)return;const{data}=await db.rpc('me',{p_token:S.token});if(!data)return;
+if(data.blocked){if(stack.at(-1)!='blocked'||S.blocked!=data.blocked)showBlock(data.blocked)}else if(stack.at(-1)=='blocked'){S.me=data;stack=['home','account'];render()}}
+setInterval(()=>{if(!document.hidden)checkBlock()},15000);
 V.devices=()=>`<main>${head('Устройства')}${[...S.me.devices].sort((a,b)=>b.current-a.current).map(d=>`<div class="card dev">${ic('<rect x="7" y="2" width="10" height="20" rx="2.500"/><path d="M11 18h2"/>')}<div><b>${esc(d.device)}</b><p>${esc(d.place||'Неизвестно местоположение')}</p>${d.current?'<p style="color:#34c759">Това устройство</p>':''}</div><div class="end"><p>${new Date(d.seen).toLocaleString('bg-BG',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}</p>${d.current?'':`<button class="round" data-rm="${d.id}" aria-label="Изтриване">${ic(I.x)}</button>`}</div></div>`).join('')}</main>`;
 V.settings=()=>`<main>${head('Настройки')}${item('look','Изглед')}</main>`;
 const prevExtra=extra;
@@ -544,14 +555,21 @@ I.candle='<path d="M7 3v4M7 17v4M17 3v2M17 15v5"/><rect x="4.500" y="7" width="5
 I.line='<path d="M3 17l5-6 4 3 8-9"/><path d="M3 21h18"/>';
 const cv0=V.coin;const cv=()=>cv0().replace('<main>','<main class="black">');V.coin=()=>cv().replace(top_,'<div class="stick">'+top_+'</div>');
 const BASE=['BTC Bitcoin','ETH Ethereum','USDT Tether','BNB BNB','SOL Solana','XRP XRP','USDC USDC','DOGE Dogecoin','ADA Cardano','TRX TRON'];
-V.wallet=()=>`<main>${top_}<h1 class="mid-t" translate="no">Balance</h1><h1 class="mid-t" id="wbal">…</h1><p>Валута за теглене</p><select id="wcoin" translate="no">${(coins.length?coins.map(c=>c.symbol.toUpperCase()+' '+c.name):BASE).map(c=>`<option>${esc(c)}</option>`).join('')}</select><p>Крипто адрес на валутата</p><label class="box"><input id="waddr" placeholder="Въведете адрес" autocomplete="off" autocapitalize="off" spellcheck="false" translate="no"></label><button class="btn white" id="wbtn">Теглене</button></main>`;
-const before=extra;extra=name=>{before(name);if(name!='wallet')return;$('#wbtn').onclick=()=>toast('Скоро');
-rpc('my_tx',{p_token:S.token}).then(l=>{const el=$('#wbal');if(!l||!el)return;const v=money(l.reduce((s,t)=>s+(t.type=='deposit'?1:-1)*t.amount,0)*S.rate);el.textContent=P().hideBalance?dots(v):v})};
+V.wallet=()=>`<main>${top_}<h1 class="mid-t" translate="no">Balance</h1><h1 class="mid-t" id="wbal">…</h1><p>Валута за теглене</p><select id="wcoin" translate="no">${(coins.length?coins.map(c=>c.symbol.toUpperCase()+' '+c.name):BASE).map(c=>`<option>${esc(c)}</option>`).join('')}</select><p>Крипто адрес на валутата</p><label class="box"><input id="waddr" placeholder="Въведете адрес" autocomplete="off" autocapitalize="off" spellcheck="false" translate="no"></label><p>Сума за теглене (€)</p><label class="box"><input id="wamt" type="number" min="1" step="0.01" inputmode="decimal" placeholder="0.00"></label><p id="wfee"></p><button class="btn white" id="wbtn">Теглене</button></main>`;
+const before=extra;extra=name=>{before(name);if(name!='wallet')return;let fee=1;const eur=v=>v.toLocaleString('bg-BG',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
+const paint=()=>{const a=+$('#wamt').value||0,f=Math.round(a*fee)/100;$('#wfee').textContent=`Такса ${fee}%: ${eur(f)} · Получавате ${eur(a-f)}`};
+const bal=()=>rpc('my_tx',{p_token:S.token}).then(l=>{const el=$('#wbal');if(!l||!el)return;const v=money(sumTx(l)*S.rate);el.textContent=P().hideBalance?dots(v):v});
+$('#wamt').oninput=paint;paint();bal();db?.from('settings').select('value').eq('key','fee').maybeSingle().then(({data})=>{if(data&&$('#wfee')){fee=+data.value;paint()}});
+$('#wbtn').onclick=async e=>{const address=$('#waddr').value.trim(),amount=+$('#wamt').value,btn=e.currentTarget;if(address.length<15)return toast('Въведете валиден крипто адрес');if(!(amount>0))return toast('Въведете сума');
+btn.disabled=true;const res=await rpc('request_withdrawal',{p_token:S.token,p_coin:$('#wcoin').value,p_address:address,p_amount:amount});btn.disabled=false;
+if(res=='ok'){$('#waddr').value=$('#wamt').value='';paint();bal();toast('Заявката за теглене е изпратена')}else if(res)toast(res=='funds'?'Недостатъчна наличност':'Невалидни данни')}};
 let last=0,mods=store.get('mods')||['bitcoin','ethereum'],tick;
 function toast(t){if(Date.now()-last<3000)return;last=Date.now();const d=document.createElement('div');d.className='toast '+(/създаден|Запазено|изпратен|сменен|копиран|потвърден|Скоро/.test(t)?'good':'bad');d.setAttribute('role','status');d.textContent=t;app.append(d);setTimeout(()=>d.remove(),2800)}
-V.register=()=>`<main>${head('Как се казвате?')}<label class="box"><input id="fn" placeholder="Име" autocomplete="given-name" maxlength="30"></label><label class="box"><input id="ln" placeholder="Фамилия" autocomplete="family-name" maxlength="30"></label><button class="btn white" id="mk">Създаване на акаунт</button></main>`;
+const inp=(id,label,val,attr='')=>`<p>${label}</p><label class="box"><input id="${id}" value="${esc(val||'')}" ${attr} ${S.need&&val?'readonly':''}></label>`;
+const pick=(id,ph,from,to,cur)=>`<select id="${id}" aria-label="${ph}"><option value="">${ph}</option>${Array.from({length:Math.abs(to-from)+1},(_,i)=>from+i*Math.sign(to-from)).map(n=>`<option ${n==cur?'selected':''}>${n}</option>`).join('')}</select>`;
+V.register=()=>{const g=S.reg||{},[y,m,d]=(g.birth||'--').split('-');return`<main>${S.need?'<h1 class="sm">Попълнете информацията си</h1>':head('Попълнете информацията си')}${inp('fn','Име',g.first,'autocomplete="given-name" maxlength="30"')}${inp('ln','Фамилия',g.last,'autocomplete="family-name" maxlength="30"')}${inp('un','Username',g.username,'maxlength="30" autocapitalize="off"')}<p>Дата на раждане</p><div class="row">${pick('rd','Ден',1,31,+d)}${pick('rm','Месец',1,12,+m)}${pick('ry','Година',new Date().getFullYear()-18,1920,+y)}</div>${inp('ct','Гражданство',g.citizen,'maxlength="60"')}${inp('ad','Адрес',g.address,'autocomplete="street-address" maxlength="120"')}${inp('cy','Град',g.city,'maxlength="60"')}${inp('zp','Пощенски код',g.zip,'inputmode="numeric" maxlength="12"')}${S.need?'':inp('em','Имейл (по желание)',g.email,'type="email" maxlength="80"')}<p>С продължаването приемате, че записваме данни за устройството, IP адреса и приблизителната ви локация.</p><button class="btn white" id="mk">${S.need?'Запазване':'Създаване на акаунт'}</button></main>`};
 const pr=V.profile;V.profile=()=>pr().replace('big roll','big').replace(/<span class="a"[\s\S]*?<\/button>/,(P().photo?face():`<span translate="no">${initials()}</span><i class="badge">${ic(I.camera)}</i>`)+'</button>');
-V.info=()=>`<main>${head('Лична информация')}<div class="card">${[['Име и фамилия',P().name],['Юзърнейм',P().username],['Телефонен номер',S.me.phone],['Имейл',P().email],['Сметката е създадена',S.me.created&&new Date(S.me.created).toLocaleDateString('bg-BG')]].map(([l,v])=>`<p>${l}</p><div class="val" translate="no">${v?(P().hideInfo?dots(v):esc(v)):'—'}</div>`).join('')}</div></main>`;
+V.info=()=>`<main>${head('Лична информация')}<div class="card">${[['Име и фамилия',P().name],['Юзърнейм',P().username],['Имейл',P().email],['Телефонен номер',S.me.phone],['Гражданство',P().citizen],['Дата на раждане',P().birth&&P().birth.split('-').reverse().join('.')],['Адрес',P().address],['Град',P().city],['Пощенски код',P().zip],['Сметката е създадена',S.me.created&&new Date(S.me.created).toLocaleDateString('bg-BG')]].map(([l,v])=>`<p>${l}</p><div class="val" translate="no">${v?(P().hideInfo?dots(v):esc(v)):'—'}</div>`).join('')}</div></main>`;
 const se=V.security;V.security=()=>se().replace(sw('hideBalance','Скриване на балансите'),item('email','Email Address')+sw('hideBalance','Скриване на балансите')).replace('</main>',item('history','История на акаунта')+'</main>');
 V.email=()=>`<main>${head('Email Address')}<label class="box"><input id="em" type="email" placeholder="Въведете имейла си" value="${esc(P().email||'')}"></label><button class="btn white" id="ems">Запазване</button></main>`;
 V.emailcode=()=>{const[a,b]=S.newMail.split('@');return`<main>${top_}<h1 class="sm">Изпратихме ви код за потвърждение</h1><p translate="no">${esc(a[0])}••••@${esc(b)}</p><div class="code">${'<i></i>'.repeat(3)}<b>-</b>${'<i></i>'.repeat(3)}</div><div class="pad num">${[1,2,3,4,5,6,7,8,9,'',0,'⌫'].map(n=>n===''?'<span></span>':`<button data-n="${n}">${n}</button>`).join('')}</div><button class="link" id="nocode">Не сте получили код?</button></main>`};
@@ -564,7 +582,12 @@ function langs(){const v=document.createElement('div');v.className='full';v.setA
 const draw=()=>L.innerHTML=LN.filter(l=>l.n.toLowerCase().includes(q.value.toLowerCase())).map(l=>`<button data-l="${l.c}">${flag(l.f)}<span>${l.n}</span></button>`).join('');q.oninput=draw;draw();v.querySelector('.round').onclick=()=>v.remove();
 L.onclick=e=>{const b=e.target.closest('[data-l]');if(!b)return;S.lang=b.dataset.l;store.set('lang',S.lang);if(S.lang=='bg'){document.cookie='googtrans=;max-age=0;path=/';location.reload()}else{render();translate()}}}
 const BG={'Цветове':['#1d3fbf','#7a1fa2','#0b7a5c','#8a1c2b'],'Светлини':['radial-gradient(circle at 30% 20%,#7b5cff,#000 65%)','radial-gradient(circle at 70% 30%,#00c2ff,#001 65%)','radial-gradient(circle at 50% 0,#ff9a3c,#100 70%)'],'Пейзажи':['linear-gradient(#f7a35c,#7b3f8c 55%,#101a3a)','linear-gradient(#6ec3f4,#2a7a5a 60%,#08210f)','linear-gradient(#0b1030,#1f6f78 60%,#02110f)']};
-const pre=extra;extra=name=>{clearInterval(tick);if(name=='register'){$('#mk').onclick=()=>{const f=$('#fn').value.trim(),l=$('#ln').value.trim();if(!f||!l)return toast('Въведете име и фамилия');S.reg={name:f+' '+l,username:(f+'.'+l).toLowerCase()};S.pinMode='create';S.first='';go('pin')};return}
+const pre=extra;extra=name=>{clearInterval(tick);if(name=='register'){$('#mk').onclick=async()=>{const v=id=>$('#'+id)?.value.trim()||'',g={first:v('fn'),last:v('ln'),username:v('un').toLowerCase().replace(/\s+/g,''),citizen:v('ct'),address:v('ad'),city:v('cy'),zip:v('zp'),email:v('em').toLowerCase()},d=+v('rd'),m=+v('rm'),y=+v('ry');
+S.reg={...g,name:`${g.first} ${g.last}`.trim()};if(d&&m&&y)S.reg.birth=`${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+if(!g.first||!g.last||!g.username||!g.citizen||!g.address||!g.city||!g.zip)return toast('Попълнете всички задължителни полета');
+if(!S.reg.birth||new Date(y,m-1,d).getDate()!=d)return toast('Невалидна дата на раждане');if(new Date(y+18,m-1,d)>new Date())return toast('Трябва да имате навършени 18 години');
+if(g.email&&!/^\S+@\S+\.\S+$/.test(g.email))return toast('Невалиден имейл');if(S.need){if(await rpc('complete_profile',{p_token:S.token,p_info:S.reg})===true&&await loadMe()){S.need=false;stack=['home','account'];render();toast('Запазено')}return}
+S.pinMode='create';S.first='';go('pin')};return}
 pre(name);
 if(name=='account'){const w=store.get('who');if(w)store.set('who',{...w,img:P().photo||'',ini:initials()})}
 if(name=='pin'&&S.locked){const w=store.get('who')||{};$('main .link:last-child').remove();$('.pin h1').outerHTML=`<div class="big">${w.img?`<img src="${esc(w.img)}" alt="">`:esc(w.ini||'AI')}</div>`}
@@ -601,7 +624,7 @@ if(name=='security')$('#tfa').onchange=async e=>{const on=e.target.checked;if(on
 if(name=='tf'){let p='',busy=false;const cells=app.querySelectorAll('.code i');$('.pad').onclick=async e=>{const n=e.target.dataset.n;if(!n||busy)return;p=n=='⌫'?p.slice(0,-1):(p+n).slice(0,6);cells.forEach((c,i)=>c.textContent=p[i]||'');if(p.length<6)return;
 const fail=()=>{toast('Грешен код');p='';cells.forEach(c=>c.textContent='');busy=false};busy=true;
 if(!S.tf.sms){if(p!='000000')return fail();S.tf.sms=p;return render()}
-const r=await rpc('login2',{p_phone:S.tf.phone,p_pin:S.tf.pin,p_sms:S.tf.sms,p_mail:p,p_device:dev,p_name:devName});if(r?.status=='ok'){S.tf=null;return enter(r.token)}fail()}}};
+const r=await rpc('login2',{p_phone:S.tf.phone,p_pin:S.tf.pin,p_sms:S.tf.sms,p_mail:p,p_device:dev,p_name:devName});if(r?.status=='ok'){S.tf=null;return enter(r.token)}if(r?.status=='blocked')return showBlock(r.message);fail()}}};
 let homeM=store.get('home')||[];const saveHome=()=>store.set('home',homeM);
 const spark=(c,col)=>{const h=c.sparkline_in_7d?.price||[],lo=Math.min(...h),r=Math.max(...h)-lo||1;return`<svg viewBox="0 0 100 30" preserveAspectRatio="none" style="color:${col}" class="spark"><polyline vector-effect="non-scaling-stroke" points="${h.map((v,i)=>i/(h.length-1)*100+','+(28-(v-lo)/r*26)).join(' ')}"/></svg>`};
 const chg=c=>{const v=c.price_change_percentage_24h||0,col=v<0?'#ff5c5c':'#3ddc84';return{col,html:`<span style="color:${col}">${v<0?'▼':'▲'} ${Math.abs(v).toFixed(2)}%</span>`}};
