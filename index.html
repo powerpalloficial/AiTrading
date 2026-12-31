@@ -398,6 +398,22 @@ select:focus{background:#ffffff33;box-shadow:inset 0 0 0 1px #ffffff26}
 .scan #snap{position:absolute;left:24px;right:24px;bottom:4%;width:auto}
 .scan #hint{bottom:14%}
 .ver{text-align:center;font-size:12px;opacity:.55;margin:0}
+.box,.val,#swap,.wcoins button,.wsum>div,.wtx{box-shadow:none!important;border:0!important}
+.home .btn.ghost{box-shadow:none;background:#ffffff1f}
+.wcoins button.on{background:#ffffff40}
+.full.cc{padding:0;gap:0}.cc .list{position:absolute;inset:0;padding:80px 18px 24px}
+.cc .row{position:absolute;left:0;right:0;top:12px;margin:0;padding:0 14px;z-index:2}
+.cc .row .box,.cc .row .round{background:#ffffff14!important;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+#none{justify-content:flex-start!important;padding-top:28px;min-height:0!important}.cc #none{padding-top:120px}
+#none svg{width:60px;height:60px;stroke-width:1.8}
+.box>svg{width:22px;height:22px}
+.pin h1{text-align:center}.pin .dots{margin:68px 0 20px}
+.pin .pad button,.pin .pad #del{border:0!important;background:#ffffff24!important}
+#hm .mod:not(.wide){aspect-ratio:1;align-content:space-between}#hm .wide{min-height:150px}
+.upg .gem{stroke:currentColor}
+.veil.err{z-index:30}.err .sheet{text-align:center}.err p{color:#fff;font-size:17px}
+.ex{width:64px;height:64px;margin:0 auto;border-radius:50%;background:#ff453a;display:grid;place-items:center}.ex svg{width:32px;height:32px}
+.shot{width:100%;border-radius:14px}
 </style>
 </head>
 <body>
@@ -421,7 +437,7 @@ shield:'<path d="M12 3 4 6v6c0 5 4 8 8 9 4-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4
 bars:'<path d="M6 19v-4M12 19v-9M18 19V5"/>',card:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18M7 15h3"/>',
 coin:'<circle cx="12" cy="12" r="10"/><path d="M9 7h4.500a2.300 2.300 0 0 1 0 5H9h5a2.500 2.500 0 0 1 0 5H9M9.500 7v10M11 5v2M11 17v2"/>',
 doc:'<path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7"/>',wallet:'<path d="M4 7h16v13H4a1 1 0 0 1-1-1V6a2 2 0 0 1 2-2h12v3"/><path d="M15 13.500h5"/>'};
-I.x=I.x.replace(/<path/g,'<path stroke-width="3"');
+I.x=I.x.replace(/<path/g,'<path stroke-width="3"');I.find=I.search.replace(/<(circle|path)/g,'<$1 stroke-width="3"');
 const mask=()=>{const n=S.phone.replace(/^0+/,'');return S.c.d+' '+'•'.repeat(Math.max(0,n.length-4))+' '+n.slice(-4)};
 const app=document.getElementById('app');
 let S={c:C[0],phone:'',email:'',mode:'phone'},stack=['home'],timer;
@@ -434,29 +450,32 @@ const full=()=>S.c.d+' '+S.phone.replace(/^0+/,'');
 const num=()=>full().replace(' ','');
 const phone=()=>`<div class="row"><button class="box" id="cc" style="flex:none">${flag(S.c.i)} ${S.c.d}</button><label class="box" style="flex:1"><input id="tel" type="tel" inputmode="numeric" maxlength="14" placeholder="Въведете телефона си" value="${S.phone}"></label></div>`;
 const mail=()=>`<label class="box"><input id="mail" type="email" placeholder="Въведете имейла си" value="${esc(S.email)}"></label>`;
+const CODE=`<label class="code">${'<i></i>'.repeat(3)}<b>-</b>${'<i></i>'.repeat(3)}<input class="hide" id="code" inputmode="numeric" maxlength="6" autocomplete="one-time-code" aria-label="Код"></label>`;
+function codeInput(done){const i=$('#code'),cells=app.querySelectorAll('.code i'),paint=()=>cells.forEach((c,n)=>{c.textContent=i.value[n]||'';c.className=n==i.value.length?'on':''});
+i.oninput=()=>{i.value=i.value.replace(/\D/g,'').slice(0,6);paint();if(i.value.length==6&&!i.readOnly){i.readOnly=true;done(i.value,()=>{i.value='';i.readOnly=false;paint();i.focus()})}};paint();i.focus()}
 const V={
 home:()=>`<main class="home">${videoUrl?`<video src="${esc(videoUrl)}" autoplay muted loop playsinline></video>`:''}<h1>AI Trading</h1><div class="b"><button class="btn white" data-go="signup">Създаване на акаунт</button><button class="btn ghost" data-go="login">Влизане</button><p class="ver" translate="no">Версия 31.12</p></div></main>`,
 signup:()=>`<main>${top_}<h1 class="sm">Създайте сметката си в AI Trading</h1><p class="one">Въведете телефонния си номер, за да започнете</p>${phone()}<button class="link" data-go="login">Вече имате сметка в AI Trading?</button><button class="btn white" id="next" data-ask="phone:otp">Продължаване</button></main>`,
 login:()=>`<main>${top_}<h1 class="sm">Добре дошли отново</h1><p>${S.mode=='phone'?'Въведете телефонния си номер, свързан с вашата AI Trading сметка':'Въведете имейла, свързан с вашата сметка в AI Trading'}</p>${S.mode=='phone'?phone():mail()}<button class="link" data-go="${S.mode=='phone'?'lostPhone':'lostMail'}">Загубих достъп до ${S.mode=='phone'?'телефонния си номер':'имейла си'}</button><button class="btn white" id="next" data-ask="${S.mode}:pin">Потвърждение</button><div class="or">ИЛИ</div><button class="btn gray" id="swap">${S.mode=='phone'?ic(I.mail)+'Продължаване с имейл':ic(I.phone)+'Продължаване с телефон'}</button></main>`,
-lostPhone:()=>`<main>${top_}<h1>Въведете телефонния си номер</h1><p>Уверете се, че това е номерът, който използвате за акаунта в AI Trading, до който сте загубили достъп.</p>${phone()}<button class="btn white" id="next" data-ask="phone:pin">Потвърждение</button></main>`,
-lostMail:()=>`<main>${top_}<h1>Въведете имейла си</h1><p>Въведете имейла, който използвате за акаунта си в AI Trading. Можете да възстановите достъпа само ако имейлът ви е потвърден.</p>${mail()}<button class="btn white" id="next" data-ask="email:pin">Продължаване</button></main>`,
+lostPhone:()=>`<main>${top_}<h1>Въведете телефонния си номер</h1><p>Уверете се, че това е номерът, който използвате за акаунта в AI Trading, до който сте загубили достъп.</p>${phone()}<button class="btn white" id="next" data-ask="phone:lost">Потвърждение</button></main>`,
+lostMail:()=>`<main>${top_}<h1>Въведете имейла си</h1><p>Въведете имейла, който използвате за акаунта си в AI Trading. Можете да възстановите достъпа само ако имейлът ви е потвърден.</p>${mail()}<button class="btn white" id="next" data-ask="email:lost">Продължаване</button></main>`,
 otp:()=>`<main>${top_}<h1>Проверете съобщенията си</h1><p>Въведете кода, изпратен на ${mask()}</p><label class="code">${'<i></i>'.repeat(3)}<b>-</b>${'<i></i>'.repeat(3)}<input class="hide" id="code" inputmode="numeric" maxlength="6" autocomplete="one-time-code" aria-label="Код"></label><button class="link" id="resend" disabled></button></main>`,
 selfie:()=>`<main>${top_}<h1 class="sm">Потвърдете самоличността си с бърза снимка</h1><div class="frame">${ic(I.user)}</div><div class="tip">Поддържайте неутрално изражение и избягвайте да се усмихвате</div><div class="note">${ic(I.nocam)}<p>Няма да е вашата профилна снимка</p></div><div class="note">${ic(I.shield)}<p>Снимката ви е защитена и използвана само за целите на проверката</p></div><button class="btn white">Направете снимка</button></main>`,
 pin:()=>`<main class="pin">${top_}<h1>Въведете паролата</h1><div class="dots">${'<i></i>'.repeat(6)}</div><div class="pad">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-k="${n}">${n}</button>`).join('')}<span></span><button data-k="0">0</button><button data-k="x" id="del" style="visibility:hidden" aria-label="Изтриване">⌫</button></div><button class="link" data-go="recover">Забравен PIN код</button><p class="ver" translate="no">Версия 31.12</p></main>`};
 function sheet(html){const v=document.createElement('div');v.className='veil';v.innerHTML=`<div class="sheet">${html}</div>`;v.onclick=e=>{if(e.target==v)v.remove()};app.append(v);return v}
-function countries(){const v=document.createElement('div');v.className='full';v.innerHTML=`<div class="row cs"><label class="box" style="flex:1">${ic(I.search)}<input id="q" placeholder="Търсене по държава или код"></label><button class="round" id="close" aria-label="Затвори">${ic(I.x)}</button></div><div class="list"></div>${nothing()}`;app.append(v);v.querySelector('#close').onclick=()=>v.remove();
+function countries(){const v=document.createElement('div');v.className='full cc';v.innerHTML=`<div class="row cs"><label class="box" style="flex:1">${ic(I.find)}<input id="q" placeholder="Търсене по държава или код"></label><button class="round" id="close" aria-label="Затвори">${ic(I.x)}</button></div><div class="list"></div>${nothing()}`;app.append(v);v.querySelector('#close').onclick=()=>v.remove();
 const q=v.querySelector('#q'),l=v.querySelector('.list');
 const draw=()=>{const s=q.value.toLowerCase().trim(),f=C.filter(c=>(c.n+' '+c.d).toLowerCase().includes(s)),n=v.querySelector('#none');
 l.innerHTML=f.map(c=>`<button data-i="${c.i}">${flag(c.i)}<b>${c.d}</b><span>${c.n}</span></button>`).join('');l.hidden=!f.length;n.hidden=!!f.length;
 n.querySelector('b').textContent='Няма намерени резултати';n.querySelector('p').textContent=`Не е намерена държава „${q.value.trim()}“`};
 q.oninput=draw;draw();l.onclick=e=>{const b=e.target.closest('[data-i]');if(b){S.c=C.find(c=>c.i==b.dataset.i);render()}}}
 function confirmBox(kind,next){const ph=kind=='phone';const v=sheet(`<div class="who" translate="no">${ph?flag(S.c.i):ic(I.mail)}<b>${ph?full():esc(S.email)}</b></div><p>${ph?'Верен ли е този номер?':'Това ли е вашият имейл?'}${next=='otp'?' Ще ви изпратим код за потвърждение на него.':''}</p><button class="btn white" id="ok">Потвърждение</button><button class="btn gray" id="no">Назад</button>`);
-v.classList.add('mid');const ok=v.querySelector('#ok');ok.onclick=async()=>{S.mode=kind;if(!ph&&next=='pin'){const f=await rpc('account_by_email',{p_email:S.email});if(f!==true){if(f===false){v.remove();toast('Имейлът не е свързан с профил')}return}}if(ph&&next=='pin'){ok.disabled=true;const found=await rpc('account_exists',{p_phone:num()});ok.disabled=false;if(found!==true){if(found===false){v.remove();toast('Няма акаунт с този номер')}return}}S.pinMode='login';go(next)};v.querySelector('#no').onclick=()=>v.remove()}
+v.classList.add('mid');const ok=v.querySelector('#ok');ok.onclick=async()=>{S.mode=kind;if(!ph&&next!='otp'){const f=await rpc('account_by_email',{p_email:S.email});if(f!==true){if(f===false){v.remove();toast('Имейлът не е свързан с профил')}return}}if(ph&&next!='otp'){ok.disabled=true;const found=await rpc('account_exists',{p_phone:num()});ok.disabled=false;if(found!==true){if(found===false){v.remove();toast('Няма акаунт с този номер')}return}}S.pinMode=next=='lost'?'lost':'login';S.rec=null;go(next=='lost'?'pin':next)};v.querySelector('#no').onclick=()=>v.remove()}
 async function verify(i){i.disabled=true;const res=await rpc('check_code',{p_phone:num(),p_code:i.value});
 if(res=='ok'){S.reg={};S.need=false;S.code=i.value;S.mode='phone';stack=['home','register'];render()}
 else if(res=='exists'){S.mode='phone';S.pinMode='login';stack=['home','login'];render();toast('Този номер вече има акаунт')}
 else{if(res)toast('Грешен код');i.disabled=false;i.value='';i.oninput();i.focus()}}
-function render(){clearInterval(timer);const name=stack[stack.length-1];app.innerHTML=V[name]();document.body.classList.toggle('bg',['account','profile','pin','theme','dash'].includes(name));
+function render(){clearInterval(timer);const name=stack[stack.length-1];app.innerHTML=V[name]();document.body.classList.toggle('bg',['account','profile','pin','theme','dash','wallet'].includes(name));
 const vid=$('video');if(vid){vid.muted=true;vid.play().catch(()=>{})}
 const next=$('#next'),tel=$('#tel'),ml=$('#mail');
 if(tel){const f=()=>{tel.value=S.phone=tel.value.replace(/\D/g,'');next.disabled=S.phone.length<7};tel.oninput=f;f();$('#cc').onclick=countries}
@@ -468,6 +487,7 @@ r.onclick=()=>{const v=sheet(`<b style="text-align:center">Проверка на
 if(name=='pin')pinScreen();
 extra(name);
 }
+app.addEventListener('input',e=>{const t=e.target;if(t.matches('#fn,#ln,[data-f]'))t.value=t.value.replace(t.matches('#fn,#ln,[data-f=first],[data-f=last]')?/[^A-Za-z '-]/g:/[^\x20-\x7E]/g,'')},true);
 app.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
 if('back'in d)back();else if(d.tab)tab(d.tab);else if(d.go=='export')pinSheet(()=>go('export'));else if(d.go){if(d.go=='login')S.mode='phone';go(d.go)}else if(d.ask)confirmBox(...d.ask.split(':'));else if(d.msg)toast(d.msg);else if(t.id=='swap'){S.mode=S.mode=='phone'?'email':'phone';render()}});
 const dev=(()=>{let d;try{d=localStorage.getItem('dev')}catch(e){}if(!d){d=Date.now().toString(36)+Math.random().toString(36).slice(2);try{localStorage.setItem('dev',d)}catch(e){}}return d})();
@@ -490,7 +510,7 @@ let coins=[],coinsAt=0,page=0,busy=false;
 const row=c=>`<button class="item" data-coin="${esc(c.id)}"><img src="${esc(c.image||c.thumb||'')}" alt=""><span class="nm"><span class="cn">${esc(c.name)}</span><small>${esc(c.symbol.toUpperCase())}</small></span><span class="pr">${c.current_price!=null?c.current_price.toLocaleString('bg-BG',{maximumFractionDigits:8})+' '+sym():''}<small style="color:${c.price_change_percentage_24h<0?'#ff5c5c':'#3ddc84'}">${c.price_change_percentage_24h!=null?(c.price_change_percentage_24h<0?'▼ ':'▲ ')+Math.abs(c.price_change_percentage_24h).toFixed(2)+'%':''}</small></span></button>`;
 const api=async u=>{const r=await fetch('https://api.coingecko.com/api/v3/'+u);if(!r.ok)throw 0;return r.json()};
 function pinScreen(){const m=S.pinMode,set=m=='create'||m=='new',dots=app.querySelectorAll('.dots i');let p='',lock=false;
-const title={create:S.first?'Повторете PIN кода':'Създайте PIN код',new:S.first?'Повторете новия PIN код':'Въведете новия PIN код',old:'Въведете сегашния PIN код'}[m];
+const title={create:S.first?'Повторете PIN кода':'Създайте PIN код',new:S.first?'Повторете новия PIN код':'Въведете новия PIN код',old:'Въведете сегашния PIN код',lost:'Въведете PIN кода си'}[m];
 if(title)$('.pin h1').textContent=title;if(set)$('.pin .link').remove();
 const paint=()=>{dots.forEach((d,n)=>d.className=n<p.length?'on':'');$('#del').style.visibility=p?'visible':'hidden'};
 const fail=t=>{if(t)toast(t);p='';lock=false;paint()};
@@ -498,6 +518,7 @@ const why=r=>r=='locked'?'Твърде много опити. Опитайте �
 $('.pad').onclick=async e=>{const k=e.target.dataset.k;if(!k||lock)return;p=k=='x'?p.slice(0,-1):(p+k).slice(0,6);paint();if(p.length<6)return;
 if(set&&!S.first){S.first=p;render();return}
 if(set&&S.first!=p){S.first='';render();toast('Кодовете не съвпадат');return}
+if(m=='lost'){lock=true;const login=S.mode=='email'?S.email:num(),r=await rpc('recovery_check',{p_login:login,p_pin:p});if(r=='ok'){S.rec={lost:login,pin:p};stack.pop();return go('recdoc')}return fail(r&&why(r))}
 if(S.mode=='email'&&m=='login'){lock=true;const r=await rpc('login_email',{p_email:S.email,p_pin:p,p_device:dev,p_name:devName});if(r?.status=='ok'){S.c=C.find(c=>r.phone.startsWith(c.d))||C[0];S.phone=r.phone.slice(S.c.d.length);return enter(r.token)}if(r?.status=='blocked')return showBlock(r.message);if(r?.status=='2fa'){S.c=C.find(c=>r.phone.startsWith(c.d))||C[0];S.phone=r.phone.slice(S.c.d.length);return twofa(r.phone,p)}return fail(r&&(r.status=='locked'?'Твърде много опити':'Грешен PIN'))}
 lock=true;
 if(m=='create'){const r=await rpc('register',{p_phone:num(),p_code:S.code,p_info:S.reg,p_pin:p,p_device:dev,p_name:devName});
@@ -634,22 +655,24 @@ const cv0=V.coin;const cv=()=>cv0().replace('<main>','<main class="black">');V.c
 V.wallet=()=>`<main class="home2"><div class="scroll"><h1 class="mid-t" translate="no">Balance</h1><h1 class="mid-t" id="wbal">…</h1><p class="mid-t" id="wbal2"></p><p>Валута за теглене</p><div class="wcoins" translate="no">${WCOINS.map(([v,s,n])=>`<button data-wc="${v}"${v==(S.wd?.c||WCOINS[0][0])?' class="on"':''}><b>${s}</b><small>${n}</small></button>`).join('')}</div><p>Крипто адрес на валутата</p><label class="box"><input id="waddr" placeholder="Въведете адрес" autocomplete="off" autocapitalize="off" spellcheck="false" translate="no"></label><p>Сума за теглене (€)</p><label class="box"><input id="wamt" type="text" inputmode="decimal" placeholder="0,00" autocomplete="off"></label><div class="wsum"><div><small>Такса <span id="wpct">1</span>%</small><b id="wfee">0,00 €</b></div><div><small>Ще получите</small><b id="wget">0,00 €</b></div></div><button class="btn white" id="wbtn" disabled>Теглене</button><div id="wlist"></div></div>${dock('wallet')}</main>`;
 const before=extra;extra=name=>{before(name);if(name=='wallet')walletScreen()};
 let last=0,lastT='',tick;
-function toast(t){if(t==lastT&&Date.now()-last<3000)return;lastT=t;last=Date.now();app.querySelectorAll('.toast').forEach(x=>x.remove());const d=document.createElement('div');d.className='toast '+(/създаден|Запазено|изпратен|сменен|копиран|потвърден|заключен|поръчана|готова|Скоро/.test(t)?'good':'bad');d.setAttribute('role','status');d.textContent=t;app.append(d);setTimeout(()=>d.remove(),2800)}
-const inp=(id,label,val,attr='')=>`<p>${label}</p><label class="box"><input id="${id}" value="${esc(val||'')}" ${attr} ${S.need&&val?'readonly':''}></label>`;
+function toast(t){if(t==lastT&&Date.now()-last<3000)return;lastT=t;last=Date.now();const good=/създаден|Запазено|изпратен|сменен|копиран|потвърден|заключен|поръчана|готова|Скоро/.test(t);app.querySelectorAll('.toast,.err').forEach(x=>x.remove());
+if(!good){const v=sheet(`<div class="ex">${ic(I.x)}</div><p>${esc(t)}</p><button class="btn white">Разбрах</button>`);v.classList.add('err');v.querySelector('button').onclick=()=>{v.remove();lastT=''};return}
+const d=document.createElement('div');d.className='toast good';d.setAttribute('role','status');d.textContent=t;app.append(d);setTimeout(()=>d.remove(),2800)}
+const inp=(id,label,val,attr='')=>`<label class="box"><input id="${id}" placeholder="${label}" aria-label="${label}" value="${esc(val||'')}" ${attr} ${S.need&&val?'readonly':''}></label>`;
 const pick=(id,ph,from,to,cur)=>`<select id="${id}" aria-label="${ph}"><option value="">${ph}</option>${Array.from({length:Math.abs(to-from)+1},(_,i)=>from+i*Math.sign(to-from)).map(n=>`<option ${n==cur?'selected':''}>${n}</option>`).join('')}</select>`;
-V.register=()=>{const g=S.reg||{};return`<main>${S.need?'<h1 class="sm">Попълнете информацията си</h1>':head('Попълнете информацията си')}${inp('fn','Име',g.first,'autocomplete="given-name" maxlength="30"')}${inp('ln','Фамилия',g.last,'autocomplete="family-name" maxlength="30"')}<p>С продължаването приемате, че записваме данни за устройството, IP адреса и приблизителната ви локация.</p><button class="btn white" id="mk">Продължаване</button></main>`};
+V.register=()=>{const g=S.reg||{};return`<main>${S.need?'<h1 class="sm">Попълнете информацията си</h1>':head('Попълнете информацията си')}${inp('fn','Име',g.first,'autocomplete="given-name" maxlength="30"')}${inp('ln','Фамилия',g.last,'autocomplete="family-name" maxlength="30"')}<button class="btn white" id="mk">Продължаване</button></main>`};
 V.info=()=>{const p=P(),rows=[['Име и фамилия',p.name],['Юзърнейм',p.username],['Имейл',p.email],['Телефонен номер',S.me.phone],
 ...(S.st?.kyc=='approved'?[['Държава',p.country],['Гражданство',p.citizen],['Дата на раждане',p.birth&&p.birth.split('-').reverse().join('.')],['Адрес',p.address],['Град',p.city],['Пощенски код',p.zip]]:[]),
 ['Сметката е създадена',S.me.created&&new Date(S.me.created).toLocaleDateString('bg-BG')]].filter(r=>r[1]);
 return`<main>${head('Лична информация')}<div class="card">${rows.map(([l,v])=>`<p>${l}</p><div class="val" translate="no">${p.hideInfo?dots(v):esc(v)}</div>`).join('')}</div></main>`};
 const se=V.security;V.security=()=>se().replace(sw('hideBalance','Скриване на балансите'),item('email','Email Address')+sw('hideBalance','Скриване на балансите')).replace('</main>',item('history','История на акаунта')+'</main>');
 V.email=()=>`<main>${head('Email Address')}<label class="box"><input id="em" type="email" placeholder="Въведете имейла си" value="${esc(P().email||'')}"></label><button class="btn white" id="ems">Запазване</button></main>`;
-V.emailcode=()=>{const[a,b]=S.newMail.split('@');return`<main>${top_}<h1 class="sm">Изпратихме ви код за потвърждение</h1><p translate="no">${esc(a[0])}••••@${esc(b)}</p><div class="code">${'<i></i>'.repeat(3)}<b>-</b>${'<i></i>'.repeat(3)}</div><div class="pad num">${[1,2,3,4,5,6,7,8,9,'',0,'⌫'].map(n=>n===''?'<span></span>':`<button data-n="${n}">${n}</button>`).join('')}</div><button class="link" id="nocode">Не сте получили код?</button></main>`};
+V.emailcode=()=>{const[a,b]=S.newMail.split('@');return`<main>${top_}<h1 class="sm">Изпратихме ви код за потвърждение</h1><p translate="no">${esc(a[0])}••••@${esc(b)}</p>${CODE}<button class="link" id="nocode">Не сте получили код?</button></main>`};
 V.history=()=>`<main>${head('История на акаунта')}<div id="hist" class="group"></div></main>`;
 const sf=V.selfie;V.selfie=()=>sf().replace('<div class="tip">','<div class="card"><div class="tip">').replace('<button class="btn white">','</div><button class="btn white">');
 const LN='bg Български|gb:en English|de Deutsch|es Español|fr Français|it Italiano|gr:el Ελληνικά|ro Română|tr Türkçe|ru Русский|ua:uk Українська|pl Polski|pt Português|nl Nederlands|rs:sr Српски|mk Македонски|al:sq Shqip|cz:cs Čeština|hu Magyar|se:sv Svenska|dk:da Dansk|no Norsk|fi Suomi|cn:zh-CN 中文|jp:ja 日本語|kr:ko 한국어|in:hi हिन्दी|sa:ar العربية|il:iw עברית'.split('|').map(x=>{const i=x.indexOf(' '),[f,c]=x.slice(0,i).split(':');return{f:f.toUpperCase(),c:c||f,n:x.slice(i+1)}});
 const lk=V.look;V.look=()=>{const l=LN.find(x=>x.c==S.lang)||LN[0];return lk().replace(/<div class="chips lang"[\s\S]*?<\/div>/,`<button class="item" id="lang" translate="no">${flag(l.f)}<span style="flex:1">${l.n}</span></button>`)};
-function langs(){const v=document.createElement('div');v.className='full';v.setAttribute('translate','no');v.innerHTML=`<div class="row"><label class="box" style="flex:1">${ic(I.search)}<input id="lq" placeholder="Търсене"></label><button class="round" aria-label="Затвори">${ic(I.x)}</button></div><div class="list"></div>`;app.append(v);const q=v.querySelector('#lq'),L=v.querySelector('.list');
+function langs(){const v=document.createElement('div');v.className='full';v.setAttribute('translate','no');v.innerHTML=`<div class="row"><label class="box" style="flex:1">${ic(I.find)}<input id="lq" placeholder="Търсене"></label><button class="round" aria-label="Затвори">${ic(I.x)}</button></div><div class="list"></div>`;app.append(v);const q=v.querySelector('#lq'),L=v.querySelector('.list');
 const draw=()=>L.innerHTML=LN.filter(l=>l.n.toLowerCase().includes(q.value.toLowerCase())).map(l=>`<button data-l="${l.c}">${flag(l.f)}<span>${l.n}</span></button>`).join('');q.oninput=draw;draw();v.querySelector('.round').onclick=()=>v.remove();
 L.onclick=e=>{const b=e.target.closest('[data-l]');if(!b)return;S.lang=b.dataset.l;store.set('lang',S.lang);if(S.lang=='bg'){document.cookie='googtrans=;max-age=0;path=/';location.reload()}else{render();translate()}}}
 const pre=extra;extra=name=>{clearInterval(tick);if(name=='register'){$('#mk').onclick=async()=>{const v=id=>$('#'+id)?.value.trim()||'',g={first:v('fn'),last:v('ln')};
@@ -661,9 +684,8 @@ pre(name);
 if(name=='account'){const w=store.get('who');if(w)store.set('who',{...w,img:P().photo||'',ini:initials()})}
 if(name=='pin'&&S.locked){const w=store.get('who')||{};$('.pin h1').outerHTML=`<div class="big">${w.img?`<img src="${esc(w.img)}" alt="">`:esc(w.ini||'AI')}</div>`}
 if(name=='email')$('#ems').onclick=()=>{const v=$('#em').value.trim().toLowerCase();if(!/^\S+@\S+\.\S+$/.test(v))return toast('Невалиден имейл');S.newMail=v;go('emailcode')};
-if(name=='emailcode'){let p='',busy=false;const cells=app.querySelectorAll('.code i');
-$('.pad').onclick=async e=>{const n=e.target.dataset.n;if(!n||busy)return;p=n=='⌫'?p.slice(0,-1):(p+n).slice(0,6);cells.forEach((c,i)=>c.textContent=p[i]||'');if(p.length<6)return;busy=true;const r=await rpc('set_email',{p_token:S.token,p_email:S.newMail,p_code:p});
-if(r=='ok'){await loadMe();stack.splice(-2);render();toast('Имейлът е потвърден')}else{if(r)toast(r=='used'?'Имейлът е свързан с друг профил':'Грешен код');p='';cells.forEach(c=>c.textContent='');busy=false}};
+if(name=='emailcode'){codeInput(async(p,reset)=>{const r=await rpc('set_email',{p_token:S.token,p_email:S.newMail,p_code:p});
+if(r=='ok'){await loadMe();stack.splice(-2);render();toast('Имейлът е потвърден')}else{if(r)toast(r=='used'?'Имейлът е свързан с друг профил':'Грешен код');reset()}});
 $('#nocode').onclick=()=>{const v=sheet(`<b>Не сте получили нашия имейл?</b><p>Не забравяйте да проверите входящата си поща, включително папките спам и нежелана поща.</p><button class="btn white">Повторно изпращане на имейл</button>`);v.querySelector('button').onclick=()=>{v.remove();toast('Тестов режим: кодът е изпратен условно (000000)')}}}
 if(name=='history')rpc('my_history',{p_token:S.token}).then(l=>{const el=$('#hist');if(l&&el)el.innerHTML=l.map(h=>`<div class="item"><span>${esc(h.what)}<small>${new Date(h.at).toLocaleString('bg-BG')}</small></span></div>`).join('')||'<div class="item">Няма записи</div>'});
 if(name=='look')$('#lang').onclick=langs;
@@ -685,16 +707,15 @@ if(!ok)since=0;else if(!since)since=Date.now();else if(Date.now()-since>900){con
 if(shots.length==3){stop();await sendKyc(shots);return}}
 setTimeout(tickCam,120)};tickCam()}
 function twofa(phone,pin){S.tf={phone,pin};go('tf')}
-V.tf=()=>`<main>${top_}<h1 class="sm">${S.tf.sms?'Код от имейла':'Код от SMS'}</h1><p>Двуфакторна защита: въведете 6-цифрения код.</p><div class="code">${'<i></i>'.repeat(3)}<b>-</b>${'<i></i>'.repeat(3)}</div><div class="pad num">${[1,2,3,4,5,6,7,8,9,'',0,'⌫'].map(n=>n===''?'<span></span>':`<button data-n="${n}">${n}</button>`).join('')}</div></main>`;
+V.tf=()=>`<main>${top_}<h1 class="sm">${S.tf.sms?'Код от имейла':'Код от SMS'}</h1><p>Двуфакторна защита: въведете 6-цифрения код.</p>${CODE}</main>`;
 const sec=V.security;V.security=()=>sec().replace('<label class="item">Скриване на балансите',`<label class="item"><span>Двуфакторна автентификация<small>SMS, имейл и PIN код</small></span><input type="checkbox" id="tfa" ${S.me.twofa?'checked':''}></label>$&`);
 const prior=extra;extra=name=>{prior(name);
 if(name=='selfie')$('main .btn').onclick=faceCamera;
 if(name=='security')$('#tfa').onchange=async e=>{const on=e.target.checked;if(on&&!P().emailOk){e.target.checked=false;return toast('Първо потвърдете имейл адрес')}if(await rpc('set_2fa',{p_token:S.token,p_on:on})===true){S.me.twofa=on;toast('Запазено')}else e.target.checked=!on};
-if(name=='tf'){let p='',busy=false;const cells=app.querySelectorAll('.code i');$('.pad').onclick=async e=>{const n=e.target.dataset.n;if(!n||busy)return;p=n=='⌫'?p.slice(0,-1):(p+n).slice(0,6);cells.forEach((c,i)=>c.textContent=p[i]||'');if(p.length<6)return;
-const fail=()=>{toast('Грешен код');p='';cells.forEach(c=>c.textContent='');busy=false};busy=true;
+if(name=='tf')codeInput(async(p,reset)=>{const fail=()=>{toast('Грешен код');reset()};
 if(!S.tf.sms){if(p!='000000')return fail();S.tf.sms=p;return render()}
-const r=await rpc('login2',{p_phone:S.tf.phone,p_pin:S.tf.pin,p_sms:S.tf.sms,p_mail:p,p_device:dev,p_name:devName});if(r?.status=='ok'){S.tf=null;return enter(r.token)}if(r?.status=='blocked')return showBlock(r.message);fail()}}};
-let homeM=store.get('home')||[];const saveHome=()=>store.set('home',homeM);
+const r=await rpc('login2',{p_phone:S.tf.phone,p_pin:S.tf.pin,p_sms:S.tf.sms,p_mail:p,p_device:dev,p_name:devName});if(r?.status=='ok'){S.tf=null;return enter(r.token)}if(r?.status=='blocked')return showBlock(r.message);fail()})};
+let homeM=store.get('home3112')||[{id:'bitcoin',wide:false},{id:'ethereum',wide:false},{id:'tether',wide:true}];const saveHome=()=>store.set('home3112',homeM);
 const spark=(c,col)=>{const h=c.sparkline_in_7d?.price||[],lo=Math.min(...h),r=Math.max(...h)-lo||1;return`<svg viewBox="0 0 100 30" preserveAspectRatio="none" style="color:${col}" class="spark"><polyline vector-effect="non-scaling-stroke" points="${h.map((v,i)=>i/(h.length-1)*100+','+(28-(v-lo)/r*26)).join(' ')}"/></svg>`};
 const chg=c=>{const v=c.price_change_percentage_24h||0,col=v<0?'#ff5c5c':'#3ddc84';return{col,html:`<span style="color:${col}">${v<0?'▼':'▲'} ${Math.abs(v).toFixed(2)}%</span>`}};
 const markets=ids=>api(`coins/markets?vs_currency=${S.cur.toLowerCase()}&sparkline=true&ids=${ids.join()}`);
@@ -726,12 +747,12 @@ return[...got.values()].sort((a,b)=>(a.market_cap_rank||1e9)-(b.market_cap_rank|
 function load300(){if(coins.length&&Date.now()-coinsAt<120000)return Promise.resolve();const cur=S.cur.toLowerCase();
 return loading||=topCoins(cur).then(l=>{if(cur==S.cur.toLowerCase()){coins=l;coinsAt=Date.now()}}).finally(()=>loading=null)}
 function cryptoScreen(){const box=$('#coins'),sb=$('#sortBtn');
-const draw=()=>{sb.textContent=S.key?KEYS.find(k=>k[0]==S.key)[1]+(S.desc?' ↓':' ↑'):'Сортиране';
-const list=S.fv?coins.filter(c=>favs.includes(c.id)):[...coins];app.querySelectorAll('[data-fv]').forEach(b=>{b.classList.toggle('on',!b.dataset.fv==!S.fv);b.onclick=()=>{S.fv=b.dataset.fv;draw()}});$('#nofav').hidden=!(S.fv&&coins.length&&!list.length);box.hidden=!list.length;
+const draw=()=>{sb.textContent=S.fv?'★ Любими':S.key?KEYS.find(k=>k[0]==S.key)[1]+(S.desc?' ↓':' ↑'):'Сортиране';
+const list=S.fv?coins.filter(c=>favs.includes(c.id)):[...coins];$('#nofav').hidden=!(S.fv&&coins.length&&!list.length);box.hidden=!list.length;
 box.innerHTML=list.sort((a,b)=>(score(b)-score(a))*(S.desc?1:-1)).map(row).join('');box.querySelectorAll('[data-coin]').forEach(e=>e.classList.toggle('fav',favs.includes(e.dataset.coin)));
 $('#count').textContent=coins.length?list.length:'…'};
-sb.onclick=()=>{let key=S.key,desc=S.desc;const v=sheet('');v.classList.add('glass');const paint=()=>{v.firstChild.innerHTML=`<i class="grab"></i><b>Сортиране по</b>${KEYS.map(k=>`<button class="bar" data-k="${k[0]}" style="color:${k[0]==key?'#fff':'var(--mut)'}"><span>${k[1]}</span><span>${k[0]==key?dirT(desc)+(desc?' ↓':' ↑'):''}</span></button>`).join('')}<button class="btn white" id="apply">Прилагане</button>`};paint();swipe(v);
-v.firstChild.onclick=e=>{const b=e.target.closest('button');if(!b)return;e.stopPropagation();if(b.id=='apply'){S.key=key;S.desc=desc;v.remove();draw()}else{desc=b.dataset.k==key?!desc:true;key=b.dataset.k;paint()}}};
+sb.onclick=()=>{let key=S.key,desc=S.desc;const v=sheet('');v.classList.add('glass');const paint=()=>{v.firstChild.innerHTML=`<i class="grab"></i><b>Сортиране по</b>${KEYS.map(k=>`<button class="bar" data-k="${k[0]}" style="color:${k[0]==key?'#fff':'var(--mut)'}"><span>${k[1]}</span><span>${k[0]==key?dirT(desc)+(desc?' ↓':' ↑'):''}</span></button>`).join('')}<button class="btn white" id="apply">Прилагане</button><button class="bar" data-fav style="color:${S.fv?'#fff':'var(--mut)'}"><span>★ Любими</span><span>${S.fv?'✓':''}</span></button>`};paint();swipe(v);
+v.firstChild.onclick=e=>{const b=e.target.closest('button');if(!b)return;e.stopPropagation();if('fav'in b.dataset){S.fv=!S.fv;v.remove();draw()}else if(b.id=='apply'){S.key=key;S.desc=desc;v.remove();draw()}else{desc=b.dataset.k==key?!desc:true;key=b.dataset.k;paint()}}};
 box.onclick=e=>{const b=e.target.closest('[data-coin]');if(b){S.coin=b.dataset.coin;go('coin')}};
 draw();load300().then(()=>{if(box.isConnected)draw()}).catch(()=>{if(!coins.length)toast('Данните не се заредиха. Опитайте след минута')})}
 const PICK=[['bitcoin',1],['ethereum',1],['binancecoin',0],['tether',0]];
@@ -751,7 +772,7 @@ last0(name);
 if(name=='coin'){const b=document.createElement('button');b.className='round star';b.setAttribute('aria-label','Любими');const paint=()=>{const on=favs.includes(S.coin);b.innerHTML=ic(STAR);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)};b.onclick=()=>{favs=favs.includes(S.coin)?favs.filter(f=>f!=S.coin):[...favs,S.coin];store.set('favs',favs);paint()};paint();$('.stick').append(b)}};
 {const t=store.get('theme');if(t&&!/^(url\(|video:)/.test(t))store.del('theme')}
 applyTheme();
-V.csearch=()=>`<main class="black"><div class="row stickrow"><label class="box glassy" style="flex:1">${ic(I.search)}<input id="sq" placeholder="Търсене" autocomplete="off" value="${esc(S.sq||'')}"><button id="sclr" aria-label="Изчистване">${ic(I.x)}</button></label><button class="round" data-back aria-label="Затвори">${ic(I.x)}</button></div><div id="found2" class="group"></div><div id="none" hidden>${ic(I.search)}<b>Няма намерени резултати</b><p></p></div></main>`;
+V.csearch=()=>`<main class="black"><div class="row stickrow"><label class="box glassy" style="flex:1">${ic(I.find)}<input id="sq" placeholder="Търсене" autocomplete="off" value="${esc(S.sq||'')}"><button id="sclr" aria-label="Изчистване">${ic(I.x)}</button></label><button class="round" data-back aria-label="Затвори">${ic(I.x)}</button></div><div id="found2" class="group"></div><div id="none" hidden>${ic(I.find)}<b>Няма намерени резултати</b><p></p></div></main>`;
 function csearch(){const q=$('#sq'),box=$('#found2'),none=$('#none'),clr=$('#sclr');
 const draw=()=>{const s=q.value.toLowerCase().trim(),l=coins.filter(c=>(c.name+' '+c.symbol).toLowerCase().includes(s));S.sq=q.value;clr.hidden=!q.value;box.innerHTML=l.map(row).join('');box.querySelectorAll('[data-coin]').forEach(e=>e.classList.toggle('fav',favs.includes(e.dataset.coin)));box.hidden=!l.length;none.hidden=!coins.length||!!l.length;none.querySelector('p').textContent=`Не е намерена криптовалута „${q.value.trim()}“`};
 q.oninput=draw;clr.onclick=()=>{q.value='';draw();q.focus()};box.onclick=e=>{const b=e.target.closest('[data-coin]');if(b){S.coin=b.dataset.coin;go('coin')}};
@@ -793,7 +814,7 @@ const PLANS=['Plus','Premium','Metal','Ultra'];let cards=[];
 function swipe(v){const s=v.firstChild;let y=null,dy=0;s.onpointerdown=e=>{y=e.clientY;dy=0;s.style.transition=''};
 s.onpointermove=e=>{if(y==null)return;dy=Math.max(0,e.clientY-y);if(dy>8){s.setPointerCapture(e.pointerId);s.style.translate=`0 ${dy}px`}};
 s.onpointerup=s.onpointercancel=()=>{if(y==null)return;y=null;s.style.transition='translate .25s';if(dy>80){s.style.translate='0 100%';setTimeout(()=>v.remove(),250)}else s.style.translate='0 0'}}
-V.crypto=()=>`<main class="black cry"><div class="ctop">${top_}<b class="mini">Всички криптовалути</b></div><h1 class="ctitle">Всички криптовалути</h1><div class="csbar"><button class="box glassy" data-go="csearch">${ic(I.search)}Търсене</button></div><div class="bar"><span>Криптовалути <b id="count"></b></span><button id="sortBtn"></button></div><div id="coins" class="group"></div><p class="mid-t" id="nofav" hidden>Нямате любими криптовалути. Отворете валута и натиснете звездата.</p><div class="favbar"><button data-fv="">Всички</button><button data-fv="1">★ Любими</button></div></main>`;
+V.crypto=()=>`<main class="black cry"><div class="ctop">${top_}<b class="mini">Всички криптовалути</b></div><h1 class="ctitle">Всички криптовалути</h1><div class="csbar"><button class="box glassy" data-go="csearch">${ic(I.find)}Търсене</button></div><div class="bar"><span>Криптовалути <b id="count"></b></span><button id="sortBtn"></button></div><div id="coins" class="group"></div><p class="mid-t" id="nofav" hidden>Нямате любими криптовалути. Отворете валута и натиснете звездата.</p></main>`;
 function fit(i){const w=i.naturalWidth,h=i.naturalHeight,box=i.parentNode;box.style.aspectRatio=Math.min(w,h)/Math.max(w,h);if(w>h){box.classList.add('turn');i.style.width=w/h*100+'%'}}
 const cardFace=(c,side)=>c[side]?`<span class="vc"><img src="${esc(c[side])}" alt="" onload="fit(this)"></span>`:`<span class="vc none" translate="no">${side=='front'?esc(c.name):''}</span>`;
 const inPlan=p=>cards.filter(c=>c.plan==p);
@@ -818,8 +839,8 @@ const hideV=v=>P().hideBalance?'••••':v;
 const PR=p=>PLANS.indexOf(p)+1,myPlan=()=>S.st?.plan||'';
 const chead=t=>`<div class="ctop">${top_}<b class="mini">${t}</b></div><h1 class="ctitle">${t}</h1>`;
 function collapse(){const m=$('main.cry');if(!m)return;m.onscroll=()=>{const p=Math.min(1,m.scrollTop/40);m.style.setProperty('--p',p);m.classList.toggle('small',p==1)};m.onscroll()}
-const sbox=(id,ph)=>`<label class="box glassy">${ic(I.search)}<input id="${id}" placeholder="${ph}" autocomplete="off"><button type="button" class="clr" aria-label="Изчистване" hidden>${ic(I.x)}</button></label>`;
-const nothing=()=>`<div id="none" hidden>${ic(I.search)}<b></b><p></p></div>`;
+const sbox=(id,ph)=>`<label class="box glassy">${ic(I.find)}<input id="${id}" placeholder="${ph}" autocomplete="off"><button type="button" class="clr" aria-label="Изчистване" hidden>${ic(I.x)}</button></label>`;
+const nothing=()=>`<div id="none" hidden>${ic(I.find)}<b></b><p></p></div>`;
 function notFound(show,title,text){const n=$('#none');n.hidden=!show;n.querySelector('b').textContent=title;n.querySelector('p').textContent=text}
 function wire(input,onInput,close){const clr=input.parentNode.querySelector('.clr'),change=()=>{clr.hidden=!input.value;onInput(input.value.trim())};
 input.oninput=change;clr.onclick=()=>{input.value='';change();input.focus()};
@@ -875,25 +896,23 @@ const v2=extra;extra=name=>{v2(name);if(name=='kyc')kycScreen();if(name=='dash')
 const dobRow=(v,p,top)=>{const[y,m,d]=(v||'--').split('-');return`<div class="row">${pick(p+'d','Ден',1,31,+d)}${pick(p+'m','Месец',1,12,+m)}${pick(p+'y','Година',top,1920,+y)}</div>`};
 const readDob=p=>{const d=+$('#'+p+'d').value,m=+$('#'+p+'m').value,y=+$('#'+p+'y').value;return d&&m&&y&&new Date(y,m-1,d).getDate()==d?`${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`:''};
 const DOCS=['Лична карта','Паспорт','Акт за раждане','Шофьорска книжка'];
-V.recover=()=>{const g=S.rec||={phone:S.phone?full():''},f=(k,l,a)=>`<p>${l}</p><label class="box"><input data-f="${k}" aria-label="${l}" value="${esc(g[k])}" ${a}></label>`;
-return`<main class="black">${head('Възстановяване на достъп')}<p>Попълнете данните си, за да проверим самоличността ви.</p>${f('first','Име','autocomplete="given-name" maxlength="30"')}${f('last','Фамилия','autocomplete="family-name" maxlength="30"')}${f('citizen','Гражданство','maxlength="60"')}${f('country','Държава','autocomplete="country-name" maxlength="60"')}${f('city','Град','maxlength="60"')}${f('zip','Пощенски код','maxlength="12"')}<p>Дата на раждане</p>${dobRow(g.birth,'r',new Date().getFullYear())}${f('email','Имейл','type="email" autocomplete="email" maxlength="80"')}${f('phone','Телефонен номер','type="tel" autocomplete="tel" maxlength="20"')}<button class="btn white" id="rnext">Продължаване</button></main>`};
+V.recover=()=>{const g=S.rec&&!S.rec.lost?S.rec:(S.rec={}),f=(k,l,a)=>`<p>${l}</p><label class="box"><input data-f="${k}" aria-label="${l}" value="${esc(g[k])}" ${a}></label>`;
+return`<main class="black">${head('Възстановяване на достъп')}<p>Попълнете данните си, за да проверим самоличността ви.</p>${f('first','Име','autocomplete="given-name" maxlength="30"')}${f('last','Фамилия','autocomplete="family-name" maxlength="30"')}${f('citizen','Гражданство','maxlength="60"')}${f('country','Държава','autocomplete="country-name" maxlength="60"')}${f('city','Град','maxlength="60"')}${f('zip','Пощенски код','maxlength="12"')}<p>Дата на раждане</p>${dobRow(g.birth,'r',new Date().getFullYear())}<button class="btn white" id="rnext">Продължаване</button></main>`};
 function recoverScreen(){const g=S.rec,keep=()=>{app.querySelectorAll('[data-f]').forEach(i=>g[i.dataset.f]=i.value.trim());g.birth=readDob('r')};
 app.querySelectorAll('[data-f]').forEach(i=>i.oninput=keep);app.querySelectorAll('main select').forEach(s=>s.onchange=keep);
-$('#rnext').onclick=()=>{keep();if(!['first','last','citizen','country','city','zip','email','phone'].every(k=>g[k]))return toast('Попълнете всички полета');
-if(!g.birth)return toast('Невалидна дата на раждане');if(!/^\S+@\S+\.\S+$/.test(g.email))return toast('Невалиден имейл');
-if(!/^\+?[0-9]{7,15}$/.test(g.phone.replace(/[^0-9+]/g,'')))return toast('Невалиден телефонен номер');go('recdoc')}}
-V.recdoc=()=>{const g=S.rec||{};return`<main class="black">${head('Потвърждение на самоличността')}<p>Изберете документ и добавете негова снимка.</p><div class="group">${DOCS.map(d=>`<button class="item" data-doc="${d}"><span>${d}</span><span>${g.doc==d?'✓':''}</span></button>`).join('')}</div><label class="item"><span>Снимка на документа</span><span id="dprev">${g.photo?`<img class="idimg" src="${g.photo}" alt="">`:'+'}</span><input type="file" accept="image/*" id="dfile" hidden></label><button class="btn white" id="rsend">Изпращане</button></main>`};
+$('#rnext').onclick=()=>{keep();if(!['first','last','citizen','country','city','zip'].every(k=>g[k]))return toast('Попълнете всички полета');
+if(!g.birth)return toast('Невалидна дата на раждане');go('recdoc')}}
+V.recdoc=()=>{const g=S.rec||{};return`<main class="black">${head('Потвърждение на самоличността')}<p>Изберете документ, за да го снимате.</p><div class="group">${(g.lost?['Лична карта']:DOCS).map(d=>`<button class="item" data-doc="${d}"><span>${d}</span><span>${g.doc==d&&g.photo?'✓':'›'}</span></button>`).join('')}</div>${g.photo?`<img class="shot" src="${g.photo}" alt="Документ"><button class="btn white" id="rsend">Изпращане</button>`:''}</main>`};
 function recdocScreen(){const g=S.rec;if(!g)return;
-app.querySelectorAll('[data-doc]').forEach(b=>b.onclick=()=>{g.doc=b.dataset.doc;app.querySelectorAll('[data-doc]').forEach(x=>x.lastElementChild.textContent=x==b?'✓':'')});
-$('#dfile').onchange=async e=>{try{g.photo=await idShot(e.target.files[0]);$('#dprev').innerHTML=`<img class="idimg" src="${g.photo}" alt="">`}catch(x){toast('Снимката не може да се отвори')}};
-$('#rsend').onclick=async e=>{if(!g.doc)return toast('Изберете документ');if(!g.photo)return toast('Добавете снимка на документа');const btn=e.currentTarget;btn.disabled=true;
-const r=await rpc('submit_recovery',{p_info:{first:g.first,last:g.last,citizen:g.citizen,country:g.country,city:g.city,zip:g.zip,birth:g.birth,email:g.email,phone:g.phone},p_doc_type:g.doc,p_photo:g.photo});
-if(r!='ok'){btn.disabled=false;if(r=='limit')toast('Вече има подадена заявка. Ще се свържем с вас');return}
-const ret=stack.slice(0,stack.indexOf('recover'));S.rec=null;
+app.querySelectorAll('[data-doc]').forEach(b=>b.onclick=()=>{g.doc=b.dataset.doc;g.photo='';scanDoc(g.doc,shots=>{g.photo=shots[0];render()})});
+const btn=$('#rsend');if(btn)btn.onclick=async()=>{btn.disabled=true;
+const r=g.lost?await rpc('submit_recovery_lost',{p_login:g.lost,p_pin:g.pin,p_doc_type:g.doc,p_photo:g.photo}):await rpc('submit_recovery',{p_info:{first:g.first,last:g.last,citizen:g.citizen,country:g.country,city:g.city,zip:g.zip,birth:g.birth,phone:S.mode=='phone'&&S.phone?num():'',email:S.mode=='email'?S.email:''},p_doc_type:g.doc,p_photo:g.photo});
+if(r!='ok'){btn.disabled=false;if(r)toast(r=='limit'?'Вече има подадена заявка. Ще се свържем с вас':'Проверката не беше успешна');return}
+const ret=g.lost?['home','login']:stack.slice(0,stack.indexOf('recover'));S.rec=null;
 const v=sheet('<b>Заявката е изпратена</b><p>Скоро ще се свържем с вас за съдействие.</p><button class="btn white">Добре</button>');v.classList.add('mid');
 const done=()=>{stack=ret.length?ret:['home'];render()};v.querySelector('button').onclick=done;v.onclick=ev=>{if(ev.target==v)done()}}}
 const v3=extra;extra=name=>{v3(name);if(name=='recover')recoverScreen();if(name=='recdoc')recdocScreen()};
-const GEM='<svg class="gem" viewBox="0 0 24 22" aria-hidden="true"><path fill="#d8f7ff" d="M6 1h12l-2 7H8z"/><path fill="#8fe3ff" d="M6 1 1 8h7zM18 1l5 7h-7z"/><path fill="#47b9ff" d="M1 8h7l4 13z"/><path fill="#7fd6ff" d="M8 8h8l-4 13z"/><path fill="#2f86e8" d="M16 8h7L12 21z"/></svg>';
+const GEM='<svg class="gem" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12l4 5-10 12L2 9zM2 9h20M9 4 7.500 9 12 21l4.500-12L15 4"/></svg>';
 const NAV=[['account','AI','<path d="M11 3l1.9 5.6L18.5 10l-5.6 1.9L11 17.5l-1.9-5.6L3.5 10l5.6-1.4zM18.5 14.5l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z"/>'],
 ['dash','Табло','<path d="M3 3v18h18M7 15l4-5 3 3 6-7M15 6h5v5"/>'],['crypto','Крипто','<path d="M7 5h7a3.5 3.5 0 0 1 0 7H7m0 0h8a3.5 3.5 0 0 1 0 7H7M8.5 5v14M10 2.5V5m4-2.5V5m-4 14v2.5m4-2.5v2.5"/>'],['wallet','Портфейл']];
 const dock=on=>`<div class="dock"><nav class="tabs">${NAV.map(([v,t,i])=>`<button data-tab="${v}" aria-label="${t}"${v==on?' class="on" aria-current="page"':''}>${ic(i||I.wallet)}</button>`).join('')}</nav></div>`;
@@ -947,8 +966,8 @@ btn.disabled=true;const res=await rpc('request_withdrawal',{p_token:S.token,p_co
 if(res=='ok'){addr.value=amt.value='';toast('Заявката за теглене е изпратена');load()}else if(res=='kyc'){S.st.kyc='none';return kyc()}else if(res)toast(res=='funds'?'Недостатъчна наличност':'Невалидни данни');paint()}}
 const KDOCS=['Лична карта','Международен паспорт','Шофьорска книжка','Разрешение за пребиваване'];
 V.kycdoc=()=>`<main class="black">${head('Изберете документ')}<p>Снимайте оригиналния документ на светло място.</p><div class="group">${KDOCS.map(d=>`<button class="item" data-kdoc="${d}"><span>${d}</span><span>›</span></button>`).join('')}</div><p>С продължаването приемате да съхраняваме данните и снимките, за да проверим самоличността ви.</p></main>`;
-async function scanDoc(){const passport=S.kyc.doc=='Международен паспорт',sides=passport?['Страницата със снимката']:['Лицевата страна','Обратната страна'],shots=[];
-const o=document.createElement('div');o.className='faceid scan';o.innerHTML=`<video autoplay muted playsinline></video><div class="frame" style="--ar:${passport?1.42:1.586}"></div><button class="round" aria-label="Затвори">${ic(I.x)}</button><b id="side">${sides[0]}</b><p id="hint">Зареждане на камерата...</p><button class="btn white" id="snap" hidden>Снимай</button>`;app.append(o);
+async function scanDoc(doc=S.kyc.doc,cb){const passport=/паспорт/i.test(doc),birth=doc=='Акт за раждане',sides=passport?['Страницата със снимката']:birth?['Целият документ']:cb?['Лицевата страна']:['Лицевата страна','Обратната страна'],shots=[];
+const o=document.createElement('div');o.className='faceid scan';o.innerHTML=`<video autoplay muted playsinline></video><div class="frame" style="--ar:${birth?.72:passport?1.42:1.586}"></div><button class="round" aria-label="Затвори">${ic(I.x)}</button><b id="side">${sides[0]}</b><p id="hint">Зареждане на камерата...</p><button class="btn white" id="snap" hidden>Снимай</button>`;app.append(o);
 const vid=o.querySelector('video'),frame=o.querySelector('.frame'),hint=o.querySelector('#hint'),snap=o.querySelector('#snap'),cv=document.createElement('canvas'),g=cv.getContext('2d',{willReadFrequently:true});
 let stream,box,prev,taken,since=0,wait=0,start=Date.now(),done=false;const stop=()=>{done=true;stream?.getTracks().forEach(t=>t.stop());o.remove()};o.querySelector('.round').onclick=stop;
 try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}}});if(done||!o.isConnected)return stream.getTracks().forEach(t=>t.stop());vid.muted=true;vid.srcObject=stream;await vid.play()}catch(e){stop();return toast('Камерата не се отвори. Разрешете достъпа до нея')}
@@ -965,7 +984,7 @@ return{L,light:sum/n,sides:sides4,ink:ink/n,sharp:lap2/n-(lap/n)**2,motion,chang
 const shoot=()=>{const m=.03,sw=box.w*(1+2*m),sh=box.h*(1+2*m),c=document.createElement('canvas');let k=Math.min(1,1600/sw),q=.85,u;
 do{c.width=Math.round(sw*k);c.height=Math.round(sh*k);c.getContext('2d').drawImage(vid,box.x-box.w*m,box.y-box.h*m,sw,sh,0,0,c.width,c.height);u=c.toDataURL('image/jpeg',q);k*=.85;q=Math.max(.5,q-.07)}while(u.length>500000);return u};
 const take=()=>{if(!box)return;shots.push(shoot());taken=prev;navigator.vibrate?.(80);since=0;
-if(shots.length==sides.length){stop();S.kyc.idf=shots[0];S.kyc.idb=shots[1]||null;return go('selfie')}
+if(shots.length==sides.length){stop();if(cb)return cb(shots);S.kyc.idf=shots[0];S.kyc.idb=shots[1]||null;return go('selfie')}
 o.querySelector('#side').textContent=sides[shots.length];hint.textContent='Обърнете документа';frame.classList.remove('ok');snap.hidden=true;wait=Date.now()+2500;start=wait};
 snap.onclick=take;
 const tick=()=>{if(done)return;if(!o.isConnected)return stop();
