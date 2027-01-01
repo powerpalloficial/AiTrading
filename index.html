@@ -437,6 +437,10 @@ select:focus{background:#ffffff33;box-shadow:inset 0 0 0 1px #ffffff26}
 .trade{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;padding:14px;border-radius:22px;background:#ffffff0f}
 .tleg{display:flex;align-items:center;gap:8px;min-width:0}.tleg.r{flex-direction:row-reverse;text-align:right}.tleg b{display:block;font-size:14px}.tleg small{display:block;color:var(--mut);font-size:12px}
 .trade p{grid-column:1/-1;display:flex;justify-content:space-between;gap:8px;margin:0;font-size:12px;color:var(--mut)}
+[data-fav]{order:-1}.warn{color:#ffd60a}
+main.dep{background:transparent}.deplist{display:grid;gap:14px}.deplist .item{border-radius:20px}.risk{margin-top:auto;text-align:center;font-size:12px;color:var(--mut)}
+.amt{display:flex;gap:8px}.amt input{flex:1;min-width:0}.amt select{width:auto}#dbox{display:grid;gap:12px;justify-items:center}#dbox[hidden]{display:none}#dqr{width:220px;padding:8px;border-radius:14px;background:#fff}#daddr{word-break:break-all;width:100%}ol.how{padding-left:20px;display:grid;gap:8px;line-height:1.4}
+.chart svg{width:100%;height:140px;margin-top:8px}.chart path{fill:none;stroke-width:2.5;vector-effect:non-scaling-stroke}.stc{padding:16px;border-radius:22px;display:grid;gap:6px;flex:none}.per{display:flex;gap:6px}.per button{flex:1;white-space:nowrap;padding:9px 2px;border-radius:18px;background:#ffffff14;font-size:11.5px}.per button.on{background:#fff;color:#000}#st{display:grid;gap:12px}
 </style>
 </head>
 <body>
@@ -498,7 +502,7 @@ async function verify(i){i.disabled=true;const res=await rpc('check_code',{p_pho
 if(res=='ok'){S.reg={};S.need=false;S.code=i.value;S.mode='phone';stack=['home','register'];render()}
 else if(res=='exists'){S.mode='phone';S.pinMode='login';stack=['home','login'];render();toast('Този номер вече има акаунт')}
 else{if(res)toast('Грешен код');i.disabled=false;i.value='';i.oninput();i.focus()}}
-function render(){clearInterval(timer);const name=stack[stack.length-1];app.innerHTML=V[name]();document.body.classList.toggle('bg',['account','profile','pin','theme','dash','wallet','crypto','csearch','sim','assets'].includes(name));
+function render(){clearInterval(timer);const name=stack[stack.length-1];app.innerHTML=V[name]();document.body.classList.toggle('bg',['account','profile','pin','theme','dash','wallet','crypto','csearch','assets','addmoney','coindep','stats'].includes(name));
 const vid=$('video');if(vid){vid.muted=true;vid.play().catch(()=>{})}
 const next=$('#next'),tel=$('#tel'),ml=$('#mail');
 if(tel){const f=()=>{tel.value=S.phone=tel.value.replace(/\D/g,'');next.disabled=S.phone.length<7};tel.oninput=f;f();$('#cc').onclick=countries}
@@ -524,7 +528,7 @@ const head=t=>`${top_}<h1 class="sm">${t}</h1>`;
 const item=(go,t)=>`<button class="item" data-go="${go}">${t}<span>›</span></button>`;
 const sw=(k,l)=>`<label class="item">${l}<input type="checkbox" data-sw="${k}" ${P()[k]?'checked':''}></label>`;
 Object.assign(V,{
-account:()=>`<main class="home2"><div class="top"><button class="round av" data-go="profile" aria-label="Профил">${P().photo?face():`<b translate="no">${initials()}</b>`}</button><button class="box" data-go="find">${ic(I.search)}Търсене</button><button class="round" aria-label="Статистика">${ic(I.bars)}</button><button class="round" data-go="cards" aria-label="Карти">${ic(I.card)}</button></div><div class="scroll"><div style="text-align:center;margin-top:30px"><p>Баланс</p><h1 id="bal">…</h1></div><div class="acts">${act('add',ic(I.plus),'Добавяне на пари')}${act('data',ic(I.assets),'Активи')}${act('move',ic(I.lock),'Заключване')}${act('more','⋯','Още')}</div><div id="tx" class="group"></div><div id="hm"></div><button class="addm" data-go="modules">+ Добавяне на динамичен модул</button></div>${dock('account')}</main>`,
+account:()=>`<main class="home2"><div class="top"><button class="round av" data-go="profile" aria-label="Профил">${P().photo?face():`<b translate="no">${initials()}</b>`}</button><button class="box" data-go="find">${ic(I.search)}Търсене</button><button class="round" data-go="stats" aria-label="Статистика">${ic(I.bars)}</button><button class="round" data-go="cards" aria-label="Карти">${ic(I.card)}</button></div><div class="scroll"><div style="text-align:center;margin-top:30px"><p>Баланс</p><h1 id="bal">…</h1></div><div class="acts">${act('add',ic(I.plus),'Добавяне на пари')}${act('data',ic(I.assets),'Активи')}${act('move',ic(I.lock),'Заключване')}${act('more','⋯','Още')}</div><div id="tx" class="group"></div><div id="hm"></div><button class="addm" data-go="modules">+ Добавяне на динамичен модул</button></div>${dock('account')}</main>`,
 security:()=>`<main>${head('Сигурност')}<button class="item" id="chg">Промяна на PIN<span>›</span></button>${sw('hideBalance','Скриване на балансите')}${sw('hideInfo','Скриване на информацията за сметката')}${item('devices','Устройства')}</main>`,
 invite:()=>`<main>${head('Поканете приятели')}<p>Споделете AI Trading с приятелите си. И спечелете пари</p><button class="btn white" id="share" disabled>Споделяне</button><div class="wsum"><div class="stat"><b id="rn">0</b><small>Поканени</small></div><div class="stat"><b id="re">…</b><small>Спечелено</small></div></div><div id="refs" class="group"></div></main>`,
 export:()=>`<main>${head('Изтеглете информацията си')}<p>Ще получите файл с данните от профила и списъка с устройствата.</p><button class="btn white" id="dl">Изтегляне на информацията</button><div id="reqs" style="display:grid;gap:12px"></div></main>`,
@@ -593,15 +597,15 @@ svg.onpointerdown=e=>{svg.setPointerCapture(e.pointerId);move(e)};svg.onpointerm
 el.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>show(+b.dataset.r));$('#type').onclick=()=>{candle=!candle;$('#type').innerHTML=ic(candle?I.line:I.candle);if(d.length)plot()};show(0)}
 let txs=[];
 function showBal(){rpc('my_balance',{p_token:S.token}).then(b=>{const el=$('#bal');if(b&&el){const v=fiat(b.ai);el.textContent=P().hideBalance?dots(v):v}})}
-function lockSheet(){const v=sheet(`<b>Заключване на баланс</b><p>Заключената сума отива в портфейла и оттам може да се изтегли. Налични: <b id="lmax">…</b></p><label class="box"><input id="lamt" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="Сума в ${sym()}"></label><button class="btn white">Заключване</button>`),b=v.querySelector('.btn');
- rpc('my_balance',{p_token:S.token}).then(l=>{if(l)v.querySelector('#lmax').textContent=hideV(eurTxt(l.ai))});
+function lockSheet(){const v=sheet(`<b>Заключване на баланс</b><p class="warn">Внимание: заключеният баланс не може да се върне в сметката за търгуване – може само да се тегли.</p><p>Заключената сума отива в портфейла и оттам може да се изтегли. Налични: <b id="lmax">…</b></p><label class="box"><input id="lamt" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="Сума в ${sym()}"></label><button class="btn white">Заключване</button>`),b=v.querySelector('.btn');
+ rpc('my_balance',{p_token:S.token}).then(l=>{if(!l)return;v.querySelector('#lmax').textContent=hideV(eurTxt(l.ai));const i=v.querySelector('#lamt'),max=Math.floor(l.ai*S.rate*100)/100;i.max=max;i.oninput=()=>{if(+i.value>max)i.value=max}});
 b.onclick=async()=>{const a=Math.round(v.querySelector('input').value/S.rate*100)/100;if(!(a>0))return toast('Въведете сума');b.disabled=true;const res=await rpc('lock_balance',{p_token:S.token,p_amount:a});b.disabled=false;if(res=='ok'){v.remove();showBal();toast('Балансът е заключен')}else if(res)toast(res=='funds'?'Недостатъчна наличност':'Невалидна сума')}}
 const sumTx=l=>l.reduce((s,t)=>s+(t.status=='rejected'?0:t.type=='deposit'?1:-1)*t.amount,0);
 const txRow=t=>t.side?tradeRow(t):`<div class="item"><span>${t.type=='deposit'?'Депозит':'Теглене'}${t.status=='pending'?' · В очакване':t.status=='rejected'?' · Отхвърлено':''}<small>${new Date(t.created_at).toLocaleString('bg-BG')}</small></span><b>${P().hideBalance?dots(money(t.amount*S.rate)):(t.type=='deposit'?'+':'-')+money(t.amount*S.rate)}</b></div>`;
 const act=(a,i,l)=>`<button data-a="${a}"><i>${i}</i>${l}</button>`;
 const oldExtra=extra;
 extra=name=>{oldExtra(name);
-if(name=='account'){$('.acts').onclick=e=>{const a=e.target.closest('[data-a]')?.dataset.a;if(a=='more'){sheet(['Извлечения','Демо търговия','Тема'].map(t=>`<button class="btn gray">${t}</button>`).join('')).firstChild.onclick=e=>{const n=e.target.textContent;if(n=='Тема')go('theme');else if(n=='Демо търговия')go('sim');else toast('Скоро')}}else if(a)toast('Скоро')};
+if(name=='account'){$('.acts').onclick=e=>{const a=e.target.closest('[data-a]')?.dataset.a;if(a=='more'){sheet(['Тема'].map(t=>`<button class="btn gray">${t}</button>`).join('')).firstChild.onclick=e=>{const n=e.target.textContent;if(n=='Тема')go('theme');else if(n=='Демо търговия')go('sim');else toast('Скоро')}}else if(a)toast('Скоро')};
 myTx().then(l=>{if(!l||!$('#tx'))return;txs=l;showBal();
 $('#tx').innerHTML=(l.slice(0,2).map(txRow).join('')||'<div class="item">Все още няма транзакции</div>')+(l.length>2?'<button class="item all" data-go="tx">Показване на всички</button>':'')})}
 if(name=='tx')txScreen()};
@@ -748,7 +752,6 @@ const markets=ids=>api(`coins/markets?vs_currency=${S.cur.toLowerCase()}&sparkli
 V.find=()=>`<main class="black"><div class="srow">${sbox('fq','Търсене на криптовалута')}<button class="round" data-back aria-label="Затвори">${ic(I.x)}</button></div><div id="found" class="found"></div>${nothing()}</main>`;
 function findScreen(){const q=$('#fq');coinSearch(q,$('#found'),null,id=>{S.coin=id;go('coin')});q.focus()}
 const CG='https://assets.coingecko.com/coins/images/',IM={btc:CG+'1/small/bitcoin.png',eth:CG+'279/small/ethereum.png',sol:CG+'4128/small/solana.png',bnb:CG+'825/small/bnb-icon2_2x.png',usdt:CG+'325/small/Tether.png',trx:CG+'1094/small/tron-logo.png'};
-V.addmoney=()=>`<main class="black">${top_}<h1 class="sm">Добавяне на пари</h1><div class="group">${[['Bitcoin','btc'],['Ethereum','eth'],['Solana','sol'],['BNB Smart Chain','bnb'],['BEP20-USDT','usdt','bnb'],['TRC20-USDT','usdt','trx'],['ETH-USDT','usdt','eth']].map(([n,c,net])=>`<div class="item"><span class="ci" translate="no"><img src="${IM[c]}" alt="">${net?`<img class="net" src="${IM[net]}" alt="">`:''}</span><span class="nm" translate="no">${n}</span><span>›</span></div>`).join('')}</div></main>`;
 const step=extra;extra=name=>{step(name);
 if(name=='account'){const acts=$('.acts'),old=acts.onclick;acts.onclick=e=>e.target.closest('[data-a="add"]')?go('addmoney'):e.target.closest('[data-a="move"]')?lockSheet():old(e);homeEvents();drawHome();clearInterval(tick);tick=setInterval(drawHome,60000)}
 if(name=='find')findScreen();
@@ -823,11 +826,11 @@ if(rz&&d){if(Math.abs(e.clientX-start.x)<10)resize(d.dataset.id,!d.classList.con
 else if(d?.classList.contains('moving')){const from=d.style.translate;d.classList.remove('moving');d.style.translate='';d.animate?.([{translate:from},{translate:'0px 0px'}],{duration:250,easing:'ease-out'});const o=[...el.children].map(n=>n.dataset.id);homeM.sort((a,b)=>o.indexOf(a.id)-o.indexOf(b.id));saveHome()}start=null};
 el.onclick=e=>{const c=e.target.closest('.mod');if(c&&!used&&!edit){S.coin=c.dataset.id;go('coin')}};
 $('main').addEventListener('click',e=>{if(edit&&!e.target.closest('#hm'))set(false)})}
-function applyTheme(){const t=store.get('theme')||'';document.getElementById('bgv')?.remove();app.style.background='';if(!t)return;const d=document.createElement('div');d.id='bgv';
+function applyTheme(){const t=store.get('theme')||store.get('defTheme')||'';document.getElementById('bgv')?.remove();app.style.background='';if(!t)return;const d=document.createElement('div');d.id='bgv';
 if(t.startsWith('video:')){const v=document.createElement('video');v.src=t.slice(6);v.muted=v.loop=v.autoplay=v.playsInline=true;d.append(v);setTimeout(()=>v.play().catch(()=>{}))}else d.style.background=t;document.body.prepend(d)}
 const themeList=()=>themes.filter(t=>t.kind!='css');
 V.theme=()=>{const all=themeList(),cats=['Снимки',...new Set(all.map(t=>t.category))],cat=cats.includes(S.cat)?S.cat:cats[1]||cats[0],mine=store.get('myBg')||[];
-return`<main><div class="thead"><button class="round" data-back aria-label="Затвори">${ic(I.x)}</button><h1>Фон</h1></div><div class="tabs2">${cats.map(c=>`<button data-cat="${esc(c)}" class="${c==cat?'on':''}">${esc(c)}</button>`).join('')}</div><div class="sw big3">${cat=='Снимки'?`<button id="up" aria-label="Качване от галерия">+</button>${mine.map((u,i)=>`<button data-mine="${i}" style="background:url(${u}) center/cover" aria-label="Моя снимка"></button>`).join('')}`:all.filter(t=>t.category==cat).map(themeTile).join('')}</div><input type="file" id="bgf" accept="image/*" hidden><button class="link" data-bg="">Черен фон по подразбиране</button></main>`};
+return`<main><div class="thead"><button class="round" data-back aria-label="Затвори">${ic(I.x)}</button><h1>Фон</h1></div><div class="tabs2">${cats.map(c=>`<button data-cat="${esc(c)}" class="${c==cat?'on':''}">${esc(c)}</button>`).join('')}</div><div class="sw big3">${cat=='Снимки'?`<button id="up" aria-label="Качване от галерия">+</button>${mine.map((u,i)=>`<button data-mine="${i}" style="background:url(${u}) center/cover" aria-label="Моя снимка"></button>`).join('')}`:all.filter(t=>t.category==cat).map(themeTile).join('')}</div><input type="file" id="bgf" accept="image/*" hidden></main>`};
 function themeScreen(){const set=(v,need='')=>{store.set('theme',v);store.set('themePlan',need);applyTheme()};
 app.querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>{S.cat=b.dataset.cat;render()});
 app.querySelectorAll('[data-bg]').forEach(b=>b.onclick=()=>set(b.dataset.bg,b.dataset.need));app.querySelectorAll('[data-locked]').forEach(b=>b.onclick=()=>{S.plan=b.dataset.locked;go('upgrade');toast('Нужен е план '+b.dataset.locked)});app.querySelectorAll('[data-mine]').forEach(b=>b.onclick=()=>set(`url(${store.get('myBg')[b.dataset.mine]}) center/cover`));
@@ -912,10 +915,7 @@ const DASH=[['plan','Plan',STAR],['balance','Balance',I.wallet],['invest','Total
 ['team','Team Bonus','<circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M16 4a4 4 0 0 1 0 8M18 15c3 .5 4 2.5 4 6"/>'],
 ['y24','24H Yield','<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'],['p7','Profit 7 day','<path d="M5 19v-6M10 19V9M15 19v-8M20 19V5"/>'],
 ['paid','Paid out','<path d="M12 15V3m-5 5 5-5 5 5M4 14v7h16v-7"/>']];
-V.dash=()=>`<main class="home2"><div class="scroll"><h1 class="sm">Табло</h1>${DASH.map(([k,l,i])=>`<div class="dcard"><i>${ic(i)}</i><span><small translate="no">${l}</small><b id="d-${k}" translate="no">${k=='plan'?esc(myPlan()||'Без план'):hideV(fiat(0))}</b></span></div>`).join('')}<p class="mid-t">Търговията с криптовалути носи риск от загуби.</p></div>${dock('dash')}</main>`;
-async function dashScreen(){const d=await rpc('my_dashboard',{p_token:S.token});if(!d||stack.at(-1)!='dash')return;
-const put=(k,v)=>$('#d-'+k).textContent=v;put('plan',d.plan||'Без план');put('balance',hideV(fiat(d.balance)));put('invest',hideV(fiat(d.invest)));put('paid',hideV(fiat(d.paid)))}
-const v2=extra;extra=name=>{v2(name);if(name=='kyc')kycScreen();if(name=='dash')dashScreen()};
+const v2=extra;extra=name=>{v2(name);if(name=='kyc')kycScreen()};
 const dobRow=(v,p,top)=>{const[y,m,d]=(v||'--').split('-');return`<div class="row">${pick(p+'d','Ден',1,31,+d)}${pick(p+'m','Месец',1,12,+m)}${pick(p+'y','Година',top,1920,+y)}</div>`};
 const readDob=p=>{const d=+$('#'+p+'d').value,m=+$('#'+p+'m').value,y=+$('#'+p+'y').value;return d&&m&&y&&new Date(y,m-1,d).getDate()==d?`${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`:''};
 const DOCS=['Лична карта','Паспорт','Акт за раждане','Шофьорска книжка'];
@@ -1021,30 +1021,6 @@ lock();
 render();
 if(db)db.from('settings').select('value').eq('key','intro_video').maybeSingle().then(({data})=>{if(data?.value){videoUrl=data.value;if(stack.length==1)render()}});
 
-const SIM=['BTC','ETH'];
-async function candles(c,from){const out=[];let t=from-36e5;for(let i=0;i<30;i++){const r=await fetch(`https://api.binance.com/api/v3/klines?symbol=${c}EUR&interval=1h&limit=1000&startTime=${t}`);if(!r.ok)throw 0;const k=await r.json();out.push(...k);if(k.length<1000)break;t=k[k.length-1][0]+1}return out}
-function replay(k,cap,from){let cash=cap,qty=0,cost=0,lv=0,peak=0;const log=[];
-for(const x of k){const p=+x[4],t=x[6];if(t<=from||t>Date.now())continue;
-if(qty){const avg=cost/qty;if(p>=avg*1.04||p<=avg*.85){const got=qty*p*.999;log.push({t,side:'Продажба',p,q:qty,sum:got,res:got-cost});cash+=got;qty=cost=lv=0;peak=p;continue}}else peak=Math.max(peak,p);
-if(lv<2&&p<=peak*(lv?.93:.97)){const s=Math.min(cash,cap*(lv?.25:.1));qty+=s*.999/p;cost+=s;cash-=s;lv++;log.push({t,side:'Покупка',p,q:s*.999/p,sum:s})}}
-const last=+k[k.length-1][4],first=+k.find(x=>x[6]>from)[4];return{value:cash+qty*last,hold:cap*last/first,qty,cost,last,log}}
-V.sim=()=>`<main>${head('Демо търговия')}<div class="simw"><b>СИМУЛАЦИЯ</b><br>Виртуални сделки по реални цени. Балансът ви не се променя.</div><p>BTC и ETH: купува при спад 3% (с 10%) и 7% (с още 25%), продава при +4% или −15% спрямо средната цена. Такса 0,1%.</p><div class="seg"><button data-sp="" class="${S.sp?'':'on'}">От старта</button><button data-sp="1" class="${S.sp?'on':''}">Тест: 90 дни назад</button></div><div id="simbox">Зареждане…</div></main>`;
-async function simStart(){const b=await rpc('my_balance',{p_token:S.token});if(!b)return;const sum=+b.ai>0?+b.ai:1000;await save({sim:{t:Date.now(),sum,demo:!(+b.ai>0)}});render()}
-async function simScreen(){app.querySelectorAll('[data-sp]').forEach(b=>b.onclick=()=>{S.sp=b.dataset.sp;render()});
-const el=$('#simbox'),s=P().sim;if(!s){el.innerHTML='<button class="btn white" id="sgo">Стартирай симулацията</button>';$('#sgo').onclick=simStart;return}
-const from=S.sp?Date.now()-90*864e5:s.t;let r;
-try{r=(await Promise.all(SIM.map(c=>candles(c,from)))).map(k=>replay(k,s.sum/SIM.length,from))}catch(e){if(el.isConnected)el.textContent='Цените не се заредиха. Опитайте отново.';return}
-if(!el.isConnected)return;
-const sum=f=>r.reduce((n,x)=>n+x[f],0),sign=v=>`<b style="color:${v<0?'#ff453a':'#3ddc84'}">${v<0?'−':'+'}${fiat(Math.abs(v))}</b>`,when=t=>new Date(t).toLocaleString('bg-BG',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
-const log=r.flatMap((x,i)=>x.log.map(l=>({...l,c:SIM[i]}))).sort((x,y)=>y.t-x.t);
-const coin=c=>`<img class="sci" src="${IM[c.toLowerCase()]}" alt="${c}">`,money=`<i class="sci">${sym()}</i>`,amt=v=>v.toLocaleString('bg-BG',{maximumFractionDigits:6});
-const held=r.map((x,i)=>x.qty?`<div>${coin(SIM[i])}<b>${SIM[i]}</b><small>${fiat(x.qty*x.last)}</small>${sign(x.qty*x.last-x.cost)}</div>`:'').join('');
-const rows=log.slice(0,50).map(l=>{const buy=l.res==null,m=`<span><b>${fiat(l.sum)}</b><small>${S.cur}</small></span>`,c=`<span><b>${amt(l.q)}</b><small>${l.c}</small></span>`;
-return`<div class="trade"><div class="tleg">${buy?money+m:coin(l.c)+c}</div><span>→</span><div class="tleg r">${buy?coin(l.c)+c:money+m}</div><p><span>${l.side} · ${when(l.t)} · цена ${fiat(l.p)}</span>${buy?'':sign(l.res)}</p></div>`}).join('');
-el.innerHTML=`<div class="wsum"><div><small>${s.demo?'Демо сума':'Сума от AI'}</small><b>${fiat(s.sum)}</b></div><div><small>Стойност сега</small><b>${fiat(sum('value'))}</b></div><div><small>Резултат</small>${sign(sum('value')-s.sum)}</div><div><small>Само държане</small>${sign(sum('hold')-s.sum)}</div></div>
-<p>Купени в момента</p><div class="held">${held||'<small>Няма купени валути</small>'}</div><p>Транзакции</p>${rows||'<div class="item">Още няма сделки. Системата чака спад от 3%.</div>'}<button class="btn gray" id="sgo">Започни отначало</button>`;
-$('#sgo').onclick=simStart}
-const beforeSim=extra;extra=name=>{beforeSim(name);if(name=='sim')simScreen()};
 async function myTx(){const[t,r]=await Promise.all([rpc('my_tx',{p_token:S.token}),rpc('my_trades',{p_token:S.token})]);return t&&t.concat((r||[]).map(x=>({...x,type:x.side=='sell'?'deposit':'withdrawal',amount:x.eur,status:'approved',created_at:x.at}))).sort((x,y)=>new Date(y.created_at)-new Date(x.created_at))}
 const coinQty=v=>(+v).toLocaleString('bg-BG',{maximumFractionDigits:8}),coinIcon=c=>`<img class="sci" src="${IM[c.toLowerCase()]}" alt="">`;
 function tradeRow(t){const buy=t.side=='buy',m=`<i class="sci">${sym()}</i><span><b>${hideV(fiat(t.eur))}</b><small>${S.cur}</small></span>`,c=`${coinIcon(t.coin)}<span><b>${hideV(coinQty(t.qty))}</b><small>${t.coin}</small></span>`;
@@ -1056,6 +1032,43 @@ const rows=await Promise.all(Object.entries(h).filter(([,x])=>x.q>1e-7).map(asyn
 return`<div class="item"><span class="who">${coinIcon(c)}<span>${c}<small>${hideV(coinQty(x.q))}</small></span></span><b>${v==null?'—':hideV(fiat(v))+'<br><small>'+signed(v-x.c)+'</small>'}</b></div>`}));
 if(el.isConnected)el.innerHTML=rows.join('')||'<div class="item">В момента няма купени активи</div>'}
 const beforeAssets=extra;extra=name=>{beforeAssets(name);if(name=='assets')assetsScreen();if(name=='account'){const b=$('.acts [data-a=data]');if(b)b.onclick=e=>{e.stopPropagation();go('assets')}}};
+
+const NETS=[['Bitcoin','btc','btc'],['Ethereum','eth','eth'],['Solana','sol','sol'],['BNB Smart Chain','bnb','bnb'],['BEP20-USDT','usdt-bnb','usdt','bnb'],['TRC20-USDT','usdt-trx','usdt','trx'],['ETH-USDT','usdt-eth','usdt','eth']],GID={btc:'bitcoin',eth:'ethereum',sol:'solana',bnb:'binancecoin',usdt:'tether'},RISK='<p class="risk">Търговията с криптовалути носи риск от загуби.</p>';
+V.addmoney=()=>`<main class="dep">${top_}<div class="deplist">${NETS.map(([n,k,c,net])=>`<button class="item" data-dep="${k}"><span class="ci"><img src="${IM[c]}" alt="">${net?`<img class="net" src="${IM[net]}" alt="">`:''}</span><span class="nm" translate="no">${n}</span><span>›</span></button>`).join('')}</div>${RISK}</main>`;
+V.coindep=()=>{const[n,,c]=NETS.find(x=>x[1]==S.dep)||NETS[0],C=c.toUpperCase(),label=c=='usdt'?n:`${n} (${C})`;
+return`<main class="dep">${top_}<ol class="how" translate="no"><li>Copy the address above or scan the QR code and select the ${label} network to deposit ${C}</li><li>Please do not recharge other non-${label} assets, the funds will arrive in your account in about 1 to 3 minutes after recharging</li><li>If it does not arrive for a long time, please refresh the page or contact customer service</li></ol>
+<label class="box amt"><input id="damt" inputmode="decimal" placeholder="Сума"><select id="dcur"><option value="eur">€</option><option value="usd">$</option><option value="gbp">£</option></select></label>
+<div id="dbox" hidden><img id="dqr" alt="QR код" hidden><button class="box" id="daddr" translate="no">…</button><span class="who"><img src="${IM[c]}" alt=""><b id="dq">…</b></span><small>Време за изпращане: <b id="dt">10:00</b></small></div>${RISK}</main>`};
+function depScreen(){const[,k,c]=NETS.find(x=>x[1]==S.dep)||NETS[0],inp=$('#damt'),cur=$('#dcur'),box=$('#dbox');let price,end=0,iv,addr='';
+rpc('deposit_info',{p_token:S.token}).then(d=>{if(!box.isConnected)return;const x=d?.[k]||{};addr=x.addr||'';$('#daddr').textContent=addr||'Адресът още не е добавен';if(x.qr){$('#dqr').src=x.qr;$('#dqr').hidden=false}});
+const val=()=>+inp.value.replace(',','.'),paint=()=>{if(!box.isConnected)return clearInterval(iv);$('#dq').textContent=price?(val()/price).toFixed(8)+' '+c.toUpperCase():'…';const s=Math.max(0,Math.round((end-Date.now())/1000));$('#dt').textContent=!price?'…':`${s/60|0}:${String(s%60).padStart(2,'0')}`;if(end&&!s)load()};
+const load=async()=>{end=0;price=0;const v=cur.value,r=await fetch(`https://api.coingecko.com/api/v3/simple/price?ids=${GID[c]}&vs_currencies=${v}`).then(r=>r.json()).catch(()=>({}));price=r[GID[c]]?.[v];end=Date.now()+(price?6e5:3e4);paint()};
+let busy;const start=()=>{box.hidden=!(val()>0);if(val()>0){if(!busy){busy=1;load()}else paint()}};
+inp.oninput=start;cur.onchange=()=>{busy=0;start()};iv=setInterval(()=>{if(busy)paint()},1000);
+$('#daddr').onclick=()=>{if(addr)navigator.clipboard.writeText(addr).then(()=>toast('Текстът е копиран'))}}
+const DB=[['plan','Plan'],['invest','Total Invest'],['bonus','Total Bonus'],['balance','Balance'],['teambonus','Team Bonus'],['team','My Team'],['y24','24H Yield'],['p7','Profit 7 day'],['paid','Paid out']];
+V.dash=()=>`<main class="home2"><div class="scroll">${DB.map(([k,l])=>`<div class="dcard"><i>${ic(Object.fromEntries(DASH.map(x=>[x[0],x[2]]))[{bonus:'p7',teambonus:'team'}[k]||k])}</i><span><small translate="no">${l}</small><b id="db-${k}" translate="no">…</b></span></div>`).join('')}</div>${dock('dash')}</main>`;
+async function dashScreen(){const d=await rpc('my_dashboard',{p_token:S.token});if(!d||!$('#db-plan'))return;for(const[k]of DB)$('#db-'+k).textContent=k=='plan'?d.plan||'—':k=='team'?d.team:hideV(fiat(d[k]))}
+const prev0=extra;extra=name=>{try{prev0(name)}catch(e){console.error(e)}
+if(name=='dash')dashScreen();if(name=='coindep')depScreen();if(name=='addmoney')app.querySelectorAll('[data-dep]').forEach(b=>b.onclick=()=>{S.dep=b.dataset.dep;go('coindep')})};
+
+V.stats=()=>`<main>${head('Статистика')}<div id="st">Зареждане…</div></main>`;
+async function statsScreen(){const el=$('#st'),ev=await rpc('my_stats',{p_token:S.token});if(!ev||!el.isConnected)return;
+const days=S.per??1,now=Date.now(),time=x=>+new Date(x.at),from=days==1?new Date().setHours(0,0,0,0):days?now-days*864e5:(ev.length?time(ev[0])-36e5:now-864e5);
+let bal=ev.filter(x=>time(x)<from).reduce((n,x)=>n+(+x.d||0),0),gain=0,loss=0,count=0;const start=bal,pts=[[from,bal]],coins=new Set();
+for(const x of ev){const t=time(x);if(t<from)continue;if(x.d!=null){pts.push([t,bal]);bal+=+x.d;pts.push([t,bal])}if(x.pl>0)gain+=+x.pl;if(x.pl<0)loss-=x.pl;if(x.d==null&&x.coin){coins.add(x.coin);count++}}
+pts.push([now,bal]);const vals=pts.map(p=>p[1]),lo=Math.min(...vals),hi=Math.max(...vals),
+line='M'+pts.map(([t,v])=>((t-from)/(now-from||1)*300).toFixed(1)+' '+(hi==lo?60:115-(v-lo)/(hi-lo)*110).toFixed(1)).join('L');
+el.innerHTML=`<div class="card stc chart"><small>Баланс</small><b>${hideV(fiat(bal))}</b><svg viewBox="0 0 300 120" preserveAspectRatio="none"><path d="${line}" stroke="${bal<start?'#ff453a':'#3ddc84'}"/></svg></div>
+<div class="per">${[[1,'1 ден'],[7,'1 седмица'],[30,'1 месец'],[365,'1 година'],[0,'Всичко']].map(([k,l])=>`<button data-p="${k}" class="${k==days?'on':''}">${l}</button>`).join('')}</div>
+<div class="wsum"><div><small>Загуби</small><b style="color:#ff453a">${hideV(fiat(loss))}</b></div><div><small>Печалба</small><b style="color:#3ddc84">${hideV(fiat(gain))}</b></div></div>
+<div class="card stc"><small>Общо търгувани криптовалути</small><b>${coins.size}</b><span class="who">${[...coins].map(coinIcon).join('')}</span><small>${count} ${count==1?'сделка':'сделки'}</small></div>`;
+el.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{S.per=+b.dataset.p;statsScreen()})}
+if(db)db.from('themes').select('kind,url').eq('is_default',true).limit(1).then(({data,error})=>{if(error)return;const d=data?.[0],v=d?(d.kind=='video'?'video:'+d.url:`url("${d.url}") center/cover`):'';if(v!=(store.get('defTheme')||'')){store.set('defTheme',v);if(!store.get('theme'))applyTheme()}});
+const prevSt=extra;extra=name=>{prevSt(name);if(name=='stats')statsScreen();if(name=='theme'){const el=$('main');let x,y;
+$('[data-cat].on')?.scrollIntoView({inline:'center',block:'nearest'});
+el.ontouchstart=e=>{x=e.touches[0].clientX;y=e.touches[0].clientY};
+el.ontouchend=e=>{const dx=e.changedTouches[0].clientX-x,dy=e.changedTouches[0].clientY-y;if(Math.abs(dx)<60||Math.abs(dx)<Math.abs(dy))return;const c=[...app.querySelectorAll('[data-cat]')];c[c.findIndex(b=>b.classList.contains('on'))+(dx<0?1:-1)]?.click()}}};
 </script>
 </body>
 </html>
