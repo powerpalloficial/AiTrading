@@ -429,6 +429,9 @@ select:focus{background:#ffffff33;box-shadow:inset 0 0 0 1px #ffffff26}
 .tl>div{position:relative}.tl>div:before{content:'';position:absolute;left:-26px;top:4px;width:12px;height:12px;border-radius:50%;background:#fff}.tl small,.who small{display:block;color:var(--mut)}
 .stat{align-items:center;justify-content:center;aspect-ratio:1.3}.stat b{font-size:28px}
 .who{display:flex;gap:12px;align-items:center}.who img,.who i{width:46px;height:46px;border-radius:50%;object-fit:cover;background:#ffffff24;display:grid;place-items:center;font-style:normal;flex:none}
+.simw{padding:12px 16px;border-radius:18px;box-shadow:inset 0 0 0 1px #ffd60a80;color:#ffd60a;text-align:center}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}.seg button{padding:10px;border-radius:20px;background:#ffffff14}.seg button.on{background:#fff;color:#000}
+#simbox{display:grid;gap:12px}
 </style>
 </head>
 <body>
@@ -490,7 +493,7 @@ async function verify(i){i.disabled=true;const res=await rpc('check_code',{p_pho
 if(res=='ok'){S.reg={};S.need=false;S.code=i.value;S.mode='phone';stack=['home','register'];render()}
 else if(res=='exists'){S.mode='phone';S.pinMode='login';stack=['home','login'];render();toast('Този номер вече има акаунт')}
 else{if(res)toast('Грешен код');i.disabled=false;i.value='';i.oninput();i.focus()}}
-function render(){clearInterval(timer);const name=stack[stack.length-1];app.innerHTML=V[name]();document.body.classList.toggle('bg',['account','profile','pin','theme','dash','wallet','crypto','csearch'].includes(name));
+function render(){clearInterval(timer);const name=stack[stack.length-1];app.innerHTML=V[name]();document.body.classList.toggle('bg',['account','profile','pin','theme','dash','wallet','crypto','csearch','sim'].includes(name));
 const vid=$('video');if(vid){vid.muted=true;vid.play().catch(()=>{})}
 const next=$('#next'),tel=$('#tel'),ml=$('#mail');
 if(tel){const f=()=>{tel.value=S.phone=tel.value.replace(/\D/g,'');next.disabled=S.phone.length<7};tel.oninput=f;f();$('#cc').onclick=countries}
@@ -516,7 +519,7 @@ const head=t=>`${top_}<h1 class="sm">${t}</h1>`;
 const item=(go,t)=>`<button class="item" data-go="${go}">${t}<span>›</span></button>`;
 const sw=(k,l)=>`<label class="item">${l}<input type="checkbox" data-sw="${k}" ${P()[k]?'checked':''}></label>`;
 Object.assign(V,{
-account:()=>`<main class="home2"><div class="top"><button class="round av" data-go="profile" aria-label="Профил">${P().photo?face():`<b translate="no">${initials()}</b>`}</button><button class="box" data-go="find">${ic(I.search)}Търсене</button><button class="round" aria-label="Статистика">${ic(I.bars)}</button><button class="round" data-go="cards" aria-label="Карти">${ic(I.card)}</button></div><div class="scroll"><div style="text-align:center;margin-top:30px"><p>Баланс</p><h1 id="bal">…</h1></div><div class="acts">${act('add',ic(I.plus),'Добавяне на пари')}${act('data',ic(I.assets),'Активи')}${act('move',ic(I.lock),'Заключване')}${act('more','⋯','Още')}</div><div id="tx" class="group"></div><div id="hm"></div><button class="addm" data-go="modules">+ Добавяне на динамичен модул</button></div>${dock('account')}</main>`,
+account:()=>`<main class="home2"><div class="top"><button class="round av" data-go="profile" aria-label="Профил">${P().photo?face():`<b translate="no">${initials()}</b>`}</button><button class="box" data-go="find">${ic(I.search)}Търсене</button><button class="round" aria-label="Статистика">${ic(I.bars)}</button><button class="round" data-go="cards" aria-label="Карти">${ic(I.card)}</button></div><div class="scroll"><div style="text-align:center;margin-top:30px"><p>Баланс</p><h1 id="bal">…</h1></div><div class="acts">${act('add',ic(I.plus),'Добавяне на пари')}${act('data',ic(I.assets),'Активи')}${act('move',ic(I.lock),'Заключване')}${act('more','⋯','Още')}</div><div id="tx" class="group"></div><div id="hm"></div><button class="item" data-go="sim"><span>AI симулация</span><span>›</span></button><button class="addm" data-go="modules">+ Добавяне на динамичен модул</button></div>${dock('account')}</main>`,
 security:()=>`<main>${head('Сигурност')}<button class="item" id="chg">Промяна на PIN<span>›</span></button>${sw('hideBalance','Скриване на балансите')}${sw('hideInfo','Скриване на информацията за сметката')}${item('devices','Устройства')}</main>`,
 invite:()=>`<main>${head('Поканете приятели')}<p>Споделете AI Trading с приятелите си. И спечелете пари</p><button class="btn white" id="share" disabled>Споделяне</button><div class="wsum"><div class="stat"><b id="rn">0</b><small>Поканени</small></div><div class="stat"><b id="re">…</b><small>Спечелено</small></div></div><div id="refs" class="group"></div></main>`,
 export:()=>`<main>${head('Изтеглете информацията си')}<p>Ще получите файл с данните от профила и списъка с устройствата.</p><button class="btn white" id="dl">Изтегляне на информацията</button><div id="reqs" style="display:grid;gap:12px"></div></main>`,
@@ -1012,6 +1015,27 @@ const v5=extra;extra=name=>{v5(name);if(name=='kycdoc')app.querySelectorAll('[da
 lock();
 render();
 if(db)db.from('settings').select('value').eq('key','intro_video').maybeSingle().then(({data})=>{if(data?.value){videoUrl=data.value;if(stack.length==1)render()}});
+
+const SIM=['BTC','ETH'];
+async function candles(c,from){const out=[];let t=from-36e5;for(let i=0;i<30;i++){const r=await fetch(`https://api.binance.com/api/v3/klines?symbol=${c}EUR&interval=1h&limit=1000&startTime=${t}`);if(!r.ok)throw 0;const k=await r.json();out.push(...k);if(k.length<1000)break;t=k[k.length-1][0]+1}return out}
+function replay(k,cap,from){let cash=cap,qty=0,cost=0,lv=0,peak=0;const log=[];
+for(const x of k){const p=+x[4],t=x[6];if(t<=from||t>Date.now())continue;
+if(qty){const avg=cost/qty;if(p>=avg*1.04||p<=avg*.85){const got=qty*p*.999;log.push({t,side:'Продажба',p,sum:got,res:got-cost});cash+=got;qty=cost=lv=0;peak=p;continue}}else peak=Math.max(peak,p);
+if(lv<2&&p<=peak*(lv?.93:.97)){const s=Math.min(cash,cap*(lv?.25:.1));qty+=s*.999/p;cost+=s;cash-=s;lv++;log.push({t,side:'Покупка',p,sum:s})}}
+const last=+k[k.length-1][4],first=+k.find(x=>x[6]>from)[4];return{value:cash+qty*last,hold:cap*last/first,qty,cost,last,log}}
+V.sim=()=>`<main>${head('AI симулация')}<div class="simw"><b>СИМУЛАЦИЯ</b><br>Виртуални сделки по реални цени. Балансът ви не се променя.</div><p>BTC и ETH: купува при спад 3% (с 10%) и 7% (с още 25%), продава при +4% или −15% спрямо средната цена. Такса 0,1%.</p><div class="seg"><button data-sp="" class="${S.sp?'':'on'}">От старта</button><button data-sp="1" class="${S.sp?'on':''}">Тест: 90 дни назад</button></div><div id="simbox">Зареждане…</div></main>`;
+async function simStart(){const b=await rpc('my_balance',{p_token:S.token});if(!b)return;const sum=+b.ai>0?+b.ai:1000;await save({sim:{t:Date.now(),sum,demo:!(+b.ai>0)}});render()}
+async function simScreen(){app.querySelectorAll('[data-sp]').forEach(b=>b.onclick=()=>{S.sp=b.dataset.sp;render()});
+const el=$('#simbox'),s=P().sim;if(!s){el.innerHTML='<button class="btn white" id="sgo">Стартирай симулацията</button>';$('#sgo').onclick=simStart;return}
+const from=S.sp?Date.now()-90*864e5:s.t;let r;
+try{r=(await Promise.all(SIM.map(c=>candles(c,from)))).map(k=>replay(k,s.sum/SIM.length,from))}catch(e){if(el.isConnected)el.textContent='Цените не се заредиха. Опитайте отново.';return}
+if(!el.isConnected)return;
+const sum=f=>r.reduce((n,x)=>n+x[f],0),sign=v=>`<b style="color:${v<0?'#ff453a':'#3ddc84'}">${v<0?'−':'+'}${fiat(Math.abs(v))}</b>`,when=t=>new Date(t).toLocaleString('bg-BG',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+const log=r.flatMap((x,i)=>x.log.map(l=>({...l,c:SIM[i]}))).sort((x,y)=>y.t-x.t);
+el.innerHTML=`<div class="wsum"><div><small>${s.demo?'Демо сума':'Сума от AI'}</small><b>${fiat(s.sum)}</b></div><div><small>Стойност сега</small><b>${fiat(sum('value'))}</b></div><div><small>Резултат</small>${sign(sum('value')-s.sum)}</div><div><small>Само държане</small>${sign(sum('hold')-s.sum)}</div></div>
+<div class="group">${r.map((x,i)=>x.qty?`<div class="item"><span>Отворена позиция ${SIM[i]}<small>${fiat(x.qty*x.last)}</small></span>${sign(x.qty*x.last-x.cost)}</div>`:'').join('')}${log.slice(0,50).map(l=>`<div class="item"><span>${l.side} ${l.c}<small>${when(l.t)} · цена ${fiat(l.p)}</small></span>${l.res==null?`<b>${fiat(l.sum)}</b>`:sign(l.res)}</div>`).join('')||'<div class="item">Още няма сделки. Системата чака спад от 3%.</div>'}</div><button class="btn gray" id="sgo">Започни отначало</button>`;
+$('#sgo').onclick=simStart}
+const beforeSim=extra;extra=name=>{beforeSim(name);if(name=='sim')simScreen()};
 </script>
 </body>
 </html>
